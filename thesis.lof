@@ -1,0 +1,235 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Example Feynman diagrams contributing to SM $t\bar {t}$\xspace production.}}{3}{figure.1.1}%
+ {\vskip 0.4em} 
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Example Feynman diagrams containing EFT vertices (shown in red) which modify $t\bar {t}$\xspace production. The top row shows diagrams with an insertion of the $Q_{tG}$ operator. The bottom row shows diagrams corresponding to the insertion of a four-quark operator.}}{11}{figure.2.1}%
+ {\vskip 0.4em} 
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Schematic of the LHC accelerator complex \cite {LHCschematic}.}}{15}{figure.3.1}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Schematic of the CMS detector \cite {CMSschematic}.}}{17}{figure.3.2}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Schematic of the CMS coordinate system \cite {tikz_vphi}.}}{18}{figure.3.3}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Schematic of the CMS Tracker \cite {Tracker_slice}.}}{19}{figure.3.4}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Schematic of the CMS ECAL \cite {TheCMSpaper}.}}{21}{figure.3.5}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Schematic of the CMS HCAL \cite {HCAL_Run2}.}}{22}{figure.3.6}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Schematic of the CMS Muon Chambers \cite {CMS_muonsRun2}.}}{23}{figure.3.7}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Schematic of the CMS Level 1 Trigger \cite {L1_Run2}.}}{25}{figure.3.8}%
+ {\vskip 0.4em} 
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Event weight distributions at multiple EFT reweight points. The log of the event weight is plotted on the x-axis. The number of simulated events with that event weight is plotted on the y-axis. The SM distribution corresponds to all WCs set to zero. EFT Reweight 1 corresponds to the all four quark operators set to 3.0 and the $c_{tG}$ operators set to 1.0. EFT Reweight 2 and EFT Reweight 3 set the WC values to larger values ranging from 3 to 12.}}{36}{figure.4.1}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Validation plots of the EFT sample reweighted to the SM. TT01j2l is the EFT sample, TTJets\_Dilep\_mgMLM is the TTJets\_LO\xspace sample, TTJets\_centralUL17 is the TTJets\_NLO\xspace sample, and TTTo2L2Nu\_powheg is the TT\_Powheg\xspace sample. }}{38}{figure.4.2}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {$\Delta R$ between the two leading leptons.}}}{38}{subfigure.2.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {$p_T$ of the leading lepton.}}}{38}{subfigure.2.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {Invariant mass of the leading 2 leptons.}}}{38}{subfigure.2.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {Invariant mass of the 2 top quarks.}}}{38}{subfigure.2.4}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {4.3}{\ignorespaces DJR plots reweighted to the SM (left), the starting point of the EFT sample (center), and a set of WC values larger than the starting point (right).}}{39}{figure.4.3}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {4.4}{\ignorespaces EFT Parameterization cross section plots, showing the change of the cross section compared to the SM cross section as a function of the WC value. The "Dedicated Point" is calculated directly by MadGraph, while "LO(sample1)" and "LO(sample2)" are EFT samples. LO (sample2) corresponds to the settings used for this analysis. }}{40}{figure.4.4}%
+ {\vskip 0.4em} 
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Visualization of the unique signatures left by each type of particle interacting with the magnetic field and CMS sub-detectors. A diagram of signatures from a photon, electron, charged hadron, neutral hadron, and a muon are shown. This diagram illustrates the main concepts of the Particle Flow algorithm, and is taken from Ref. \cite {ParticleFlow}.}}{44}{figure.5.1}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Diagram of the components of a b-tagged jet, including the displaced secondary vertex (SV) relative to the primary vertex (PV) and the corresponding impact parameter \cite {heavyjets}.}}{47}{figure.5.2}%
+ {\vskip 0.4em} 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7.1}{\ignorespaces b-tagging MC efficiency histograms for 2018 datasets}}{61}{figure.7.1}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {7.2}{\ignorespaces Reweighting function to correct the MG LO $t\bar {t}$\xspace sample to match Powheg NLO $t\bar {t}$\xspace sample. The x-axis is the average $p_T$\xspace of the two top quarks and the y-axis is the ratio between the NLO distribution and the LO distribution. The error bars show the statistical uncertainty on each ratio point. The rational function fit to this distribution is shown on the plot.}}{63}{figure.7.2}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {7.3}{\ignorespaces mllbb distributions for the EFT sample before (red) and after (blue) reweighting compared to the NLO Powheg sample (black). The ratio plot is LO/NLO. Uncertainty bands depict the combined systematic and statistical uncertainty for the reweighted EFT sample.}}{65}{figure.7.3}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {$ee\_2b\_2j$\xspace channel}}}{65}{subfigure.3.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {$ee\_2b\_3j$\xspace channel}}}{65}{subfigure.3.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {$e\mu \_2b\_2j$\xspace channel}}}{65}{subfigure.3.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {$e\mu \_2b\_3j$\xspace channel}}}{65}{subfigure.3.4}%
+\contentsline {subfigure}{\numberline {(e)}{\ignorespaces {$\mu \mu \_2b\_2j$\xspace channel}}}{65}{subfigure.3.5}%
+\contentsline {subfigure}{\numberline {(f)}{\ignorespaces {$\mu \mu \_2b\_3j$\xspace channel}}}{65}{subfigure.3.6}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {7.4}{\ignorespaces Angular distributions for the $e\mu \_2b\_2j$\xspace channel for the EFT sample before (red) and after (blue) reweighting compared to the NLO Powheg sample (black). The ratio plot is LO/NLO. Uncertainty bands depict the combined systematic and statistical uncertainty on the reweighted EFT sample.}}{66}{figure.7.4}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {Leading lepton $\eta $}}}{66}{subfigure.4.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {Leading lepton $\phi $}}}{66}{subfigure.4.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {Leading jet $\eta $}}}{66}{subfigure.4.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {Leading jet $\phi $}}}{66}{subfigure.4.4}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {7.5}{\ignorespaces Kinematic distributions in CRs using 2018 MC and data. The shaded band shows the statistical and systematic uncertainty on MC.}}{71}{figure.7.5}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {Invariant Mass of dileptons, $ee\_0b$ CR}}}{71}{subfigure.5.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {Leading lepton $\eta $, $\mu \mu \_0b$ CR}}}{71}{subfigure.5.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {Missing $p_T$\xspace , $e\mu \_0b$ CR}}}{71}{subfigure.5.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {Leading jet $p_T$\xspace , $e\mu \_0b$ CR}}}{71}{subfigure.5.4}%
+ {\vskip 0.4em} 
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {8.1}{\ignorespaces The $e\mu $\xspace channels are plotted. The EFT LO sample (blue) and the NLO Powheg sample (orange) are plotted with all top $p_T$\xspace reweighting applied. The left column of plots shows the total theory uncertainty for the EFT sample. The right column of plots shows the total uncertainty with the additional "LOtoNLO" uncertainty included.}}{76}{figure.8.1}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {8.2}{\ignorespaces The $ee$\xspace channels are plotted. The EFT LO sample (blue) and the NLO Powheg sample (orange) are plotted with all top $p_T$\xspace reweighting applied. The left column of plots shows the total theory uncertainty for the EFT sample. The right column of plots shows the total uncertainty with the additional "LOtoNLO" uncertainty included.}}{77}{figure.8.2}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {8.3}{\ignorespaces The $\mu \mu $\xspace channels are plotted. The EFT LO sample (blue) and the NLO Powheg sample (orange) are plotted with all top $p_T$\xspace reweighting applied. The left column of plots shows the total theory uncertainty for the EFT sample. The right column of plots shows the total uncertainty with the additional "LOtoNLO" uncertainty included.}}{78}{figure.8.3}%
+ {\vskip 0.4em} 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {10.1}{\ignorespaces Expected -2$\Delta \ln $L\xspace values from one-dimensional scans of Re$C_{tG}$\xspace and Im$C_{tG}$\xspace . The red line shows the -2$\Delta \ln $L\xspace values where all other WC are set to their SM value of zero. The black line shows the -2$\Delta \ln $L\xspace values where all other WC are profiled.}}{88}{figure.10.1}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {10.2}{\ignorespaces Expected -2$\Delta \ln $L\xspace values from one-dimensional scans of color singlet WCs. The red line shows the -2$\Delta \ln $L\xspace values where all other WC are set to their SM value of zero. The black line shows the -2$\Delta \ln $L\xspace values where all other WC are profiled.}}{89}{figure.10.2}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {10.3}{\ignorespaces Expected -2$\Delta \ln $L\xspace values from one-dimensional scans of color octet WCs. The red line shows the -2$\Delta \ln $L\xspace values where all other WC are set to their SM value of zero. The black line shows the -2$\Delta \ln $L\xspace values where all other WC are profiled.}}{90}{figure.10.3}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {10.4}{\ignorespaces Expected Confidence Intervals from 1D Scans. The $1\sigma $ CIs (thick line) and $2\sigma $ (thin line) CIs are shown for the case where other WCs are fixed to zero (red), and the case where other WCs are profiled (black).}}{92}{figure.10.4}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {10.5}{\ignorespaces Expected impact plot for ctGRe.}}{94}{figure.10.5}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {10.6}{\ignorespaces Expected impact plot for ctu1.}}{95}{figure.10.6}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {10.7}{\ignorespaces Expected impact plot for ctu8.}}{95}{figure.10.7}%
+ {\vskip 0.4em} 
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {A.1}{\ignorespaces EFT parameterization cross section plots. The dedicated point is calculated by MadGraph. LO (sample1) and LO (sample2) are EFT samples. LO (sample2) corresponds to the settings used for this analysis.}}{97}{figure.A.1}%
+ {\vskip 0.4em} 
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {B.1}{\ignorespaces b-tagging MC efficiencies for 2016APV. The efficiencies for light jets (top), c-quark jets(middle). b-quark jets(bottom) are calculated separately.}}{99}{figure.B.1}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {B.2}{\ignorespaces b-tagging MC efficiencies for 2016. The efficiencies for light jets (top), c-quark jets(middle). b-quark jets(bottom) are calculated separately.}}{100}{figure.B.2}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {B.3}{\ignorespaces b-tagging MC efficiencies for 2017. The efficiencies for light jets (top), c-quark jets(middle). b-quark jets(bottom) are calculated separately.}}{101}{figure.B.3}%
+ {\vskip 0.4em} 
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {C.1}{\ignorespaces mllbb distributions for the EFT sample before (red) and after (blue) reweighting compared to the NLO Powheg sample (black). The ratio plot is with respect to the NLO Powheg sample. Uncertainty bands depict the combined systematic and statistical uncertaitnty for the reweighted EFT sample.}}{103}{figure.C.1}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {C.2}{\ignorespaces Leading lepton $p_T$\xspace distributions for the EFT sample before (red) and after (blue) reweighting compared to the NLO Powheg sample (black). The ratio plot is with respect to the NLO Powheg sample. Uncertainty bands depict the combined systematic and statistical uncertaitnty for the reweighted EFT sample.}}{104}{figure.C.2}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {C.3}{\ignorespaces Leading lepton $\eta $ distributions for the EFT sample before (red) and after (blue) reweighting compared to the NLO Powheg sample (black). The ratio plot is with respect to the NLO Powheg sample. Uncertainty bands depict the combined systematic and statistical uncertaitnty for the reweighted EFT sample.}}{105}{figure.C.3}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {C.4}{\ignorespaces Leading jet $p_T$\xspace distributions for the EFT sample before (red) and after (blue) reweighting compared to the NLO Powheg sample (black). The ratio plot is with respect to the NLO Powheg sample. Uncertainty bands depict the combined systematic and statistical uncertaitnty for the reweighted EFT sample.}}{106}{figure.C.4}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {C.5}{\ignorespaces Leading jet $\eta $ distributions for the EFT sample before (red) and after (blue) reweighting compared to the NLO Powheg sample (black). The ratio plot is with respect to the NLO Powheg sample. Uncertainty bands depict the combined systematic and statistical uncertaitnty for the reweighted EFT sample.}}{107}{figure.C.5}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {C.6}{\ignorespaces $p_T$\xspace of the dilepton system distributions for the EFT sample before (red) and after (blue) reweighting compared to the NLO Powheg sample (black). The ratio plot is with respect to the NLO Powheg sample. Uncertainty bands depict the combined systematic and statistical uncertaitnty for the reweighted EFT sample.}}{108}{figure.C.6}%
+ {\vskip 0.4em} 
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {D.1}{\ignorespaces Distributions for the $ee\_0b$ CR using 2016APV MC and data. The shaded band shows the statistical and systematic uncertainty on MC.}}{110}{figure.D.1}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{110}{subfigure.1.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{110}{subfigure.1.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {}}}{110}{subfigure.1.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {}}}{110}{subfigure.1.4}%
+\contentsline {subfigure}{\numberline {(e)}{\ignorespaces {}}}{110}{subfigure.1.5}%
+\contentsline {subfigure}{\numberline {(f)}{\ignorespaces {}}}{110}{subfigure.1.6}%
+\contentsline {subfigure}{\numberline {(g)}{\ignorespaces {}}}{110}{subfigure.1.7}%
+\contentsline {subfigure}{\numberline {(h)}{\ignorespaces {}}}{110}{subfigure.1.8}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {D.2}{\ignorespaces Distributions for the $ee\_0b$ CR using 2016 MC and data. The shaded band shows the statistical and systematic uncertainty on MC.}}{111}{figure.D.2}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{111}{subfigure.2.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{111}{subfigure.2.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {}}}{111}{subfigure.2.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {}}}{111}{subfigure.2.4}%
+\contentsline {subfigure}{\numberline {(e)}{\ignorespaces {}}}{111}{subfigure.2.5}%
+\contentsline {subfigure}{\numberline {(f)}{\ignorespaces {}}}{111}{subfigure.2.6}%
+\contentsline {subfigure}{\numberline {(g)}{\ignorespaces {}}}{111}{subfigure.2.7}%
+\contentsline {subfigure}{\numberline {(h)}{\ignorespaces {}}}{111}{subfigure.2.8}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {D.3}{\ignorespaces Distributions for the $ee\_0b$ CR using 2017 MC and data. The shaded band shows the statistical and systematic uncertainty on MC.}}{112}{figure.D.3}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{112}{subfigure.3.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{112}{subfigure.3.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {}}}{112}{subfigure.3.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {}}}{112}{subfigure.3.4}%
+\contentsline {subfigure}{\numberline {(e)}{\ignorespaces {}}}{112}{subfigure.3.5}%
+\contentsline {subfigure}{\numberline {(f)}{\ignorespaces {}}}{112}{subfigure.3.6}%
+\contentsline {subfigure}{\numberline {(g)}{\ignorespaces {}}}{112}{subfigure.3.7}%
+\contentsline {subfigure}{\numberline {(h)}{\ignorespaces {}}}{112}{subfigure.3.8}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {D.4}{\ignorespaces Distributions for the $ee\_0b$ CR using 2018 MC and data. The shaded band shows the statistical and systematic uncertainty on MC.}}{113}{figure.D.4}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{113}{subfigure.4.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{113}{subfigure.4.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {}}}{113}{subfigure.4.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {}}}{113}{subfigure.4.4}%
+\contentsline {subfigure}{\numberline {(e)}{\ignorespaces {}}}{113}{subfigure.4.5}%
+\contentsline {subfigure}{\numberline {(f)}{\ignorespaces {}}}{113}{subfigure.4.6}%
+\contentsline {subfigure}{\numberline {(g)}{\ignorespaces {}}}{113}{subfigure.4.7}%
+\contentsline {subfigure}{\numberline {(h)}{\ignorespaces {}}}{113}{subfigure.4.8}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {D.5}{\ignorespaces Distributions for the $\mu \mu \_0b$ CR using 2016APV MC and data. The shaded band shows the statistical and systematic uncertainty on MC.}}{114}{figure.D.5}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{114}{subfigure.5.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{114}{subfigure.5.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {}}}{114}{subfigure.5.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {}}}{114}{subfigure.5.4}%
+\contentsline {subfigure}{\numberline {(e)}{\ignorespaces {}}}{114}{subfigure.5.5}%
+\contentsline {subfigure}{\numberline {(f)}{\ignorespaces {}}}{114}{subfigure.5.6}%
+\contentsline {subfigure}{\numberline {(g)}{\ignorespaces {}}}{114}{subfigure.5.7}%
+\contentsline {subfigure}{\numberline {(h)}{\ignorespaces {}}}{114}{subfigure.5.8}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {D.6}{\ignorespaces Distributions for the $\mu \mu \_0b$ CR using 2016 MC and data. The shaded band shows the statistical and systematic uncertainty on MC.}}{115}{figure.D.6}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{115}{subfigure.6.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{115}{subfigure.6.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {}}}{115}{subfigure.6.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {}}}{115}{subfigure.6.4}%
+\contentsline {subfigure}{\numberline {(e)}{\ignorespaces {}}}{115}{subfigure.6.5}%
+\contentsline {subfigure}{\numberline {(f)}{\ignorespaces {}}}{115}{subfigure.6.6}%
+\contentsline {subfigure}{\numberline {(g)}{\ignorespaces {}}}{115}{subfigure.6.7}%
+\contentsline {subfigure}{\numberline {(h)}{\ignorespaces {}}}{115}{subfigure.6.8}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {D.7}{\ignorespaces Distributions for the $\mu \mu \_0b$ CR using 2017 MC and data. The shaded band shows the statistical and systematic uncertainty on MC.}}{116}{figure.D.7}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{116}{subfigure.7.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{116}{subfigure.7.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {}}}{116}{subfigure.7.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {}}}{116}{subfigure.7.4}%
+\contentsline {subfigure}{\numberline {(e)}{\ignorespaces {}}}{116}{subfigure.7.5}%
+\contentsline {subfigure}{\numberline {(f)}{\ignorespaces {}}}{116}{subfigure.7.6}%
+\contentsline {subfigure}{\numberline {(g)}{\ignorespaces {}}}{116}{subfigure.7.7}%
+\contentsline {subfigure}{\numberline {(h)}{\ignorespaces {}}}{116}{subfigure.7.8}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {D.8}{\ignorespaces Distributions for the $\mu \mu \_0b$ CR using 2018 MC and data. The shaded band shows the statistical and systematic uncertainty on MC.}}{117}{figure.D.8}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{117}{subfigure.8.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{117}{subfigure.8.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {}}}{117}{subfigure.8.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {}}}{117}{subfigure.8.4}%
+\contentsline {subfigure}{\numberline {(e)}{\ignorespaces {}}}{117}{subfigure.8.5}%
+\contentsline {subfigure}{\numberline {(f)}{\ignorespaces {}}}{117}{subfigure.8.6}%
+\contentsline {subfigure}{\numberline {(g)}{\ignorespaces {}}}{117}{subfigure.8.7}%
+\contentsline {subfigure}{\numberline {(h)}{\ignorespaces {}}}{117}{subfigure.8.8}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {D.9}{\ignorespaces Distributions for the $e\mu \_0b$ CR using 2016APV MC and data. The shaded band shows the statistical and systematic uncertainty on MC.}}{118}{figure.D.9}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{118}{subfigure.9.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{118}{subfigure.9.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {}}}{118}{subfigure.9.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {}}}{118}{subfigure.9.4}%
+\contentsline {subfigure}{\numberline {(e)}{\ignorespaces {}}}{118}{subfigure.9.5}%
+\contentsline {subfigure}{\numberline {(f)}{\ignorespaces {}}}{118}{subfigure.9.6}%
+\contentsline {subfigure}{\numberline {(g)}{\ignorespaces {}}}{118}{subfigure.9.7}%
+\contentsline {subfigure}{\numberline {(h)}{\ignorespaces {}}}{118}{subfigure.9.8}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {D.10}{\ignorespaces Distributions for the $e\mu \_0b$ CR using 2016 MC and data. The shaded band shows the statistical and systematic uncertainty on MC.}}{119}{figure.D.10}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{119}{subfigure.10.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{119}{subfigure.10.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {}}}{119}{subfigure.10.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {}}}{119}{subfigure.10.4}%
+\contentsline {subfigure}{\numberline {(e)}{\ignorespaces {}}}{119}{subfigure.10.5}%
+\contentsline {subfigure}{\numberline {(f)}{\ignorespaces {}}}{119}{subfigure.10.6}%
+\contentsline {subfigure}{\numberline {(g)}{\ignorespaces {}}}{119}{subfigure.10.7}%
+\contentsline {subfigure}{\numberline {(h)}{\ignorespaces {}}}{119}{subfigure.10.8}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {D.11}{\ignorespaces Distributions for the $e\mu \_0b$ CR using 2017 MC and data. The shaded band shows the statistical and systematic uncertainty on MC.}}{120}{figure.D.11}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{120}{subfigure.11.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{120}{subfigure.11.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {}}}{120}{subfigure.11.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {}}}{120}{subfigure.11.4}%
+\contentsline {subfigure}{\numberline {(e)}{\ignorespaces {}}}{120}{subfigure.11.5}%
+\contentsline {subfigure}{\numberline {(f)}{\ignorespaces {}}}{120}{subfigure.11.6}%
+\contentsline {subfigure}{\numberline {(g)}{\ignorespaces {}}}{120}{subfigure.11.7}%
+\contentsline {subfigure}{\numberline {(h)}{\ignorespaces {}}}{120}{subfigure.11.8}%
+ {\vskip 0.4em} 
+\contentsline {figure}{\numberline {D.12}{\ignorespaces Distributions for the $e\mu \_0b$ CR using 2018 MC and data. The shaded band shows the statistical and systematic uncertainty on MC.}}{121}{figure.D.12}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {}}}{121}{subfigure.12.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {}}}{121}{subfigure.12.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {}}}{121}{subfigure.12.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {}}}{121}{subfigure.12.4}%
+\contentsline {subfigure}{\numberline {(e)}{\ignorespaces {}}}{121}{subfigure.12.5}%
+\contentsline {subfigure}{\numberline {(f)}{\ignorespaces {}}}{121}{subfigure.12.6}%
+\contentsline {subfigure}{\numberline {(g)}{\ignorespaces {}}}{121}{subfigure.12.7}%
+\contentsline {subfigure}{\numberline {(h)}{\ignorespaces {}}}{121}{subfigure.12.8}%
+ {\vskip 0.4em} 

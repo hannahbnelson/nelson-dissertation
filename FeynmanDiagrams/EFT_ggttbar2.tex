@@ -1,0 +1,24 @@
+\begin{tikzpicture}
+  \begin{feynman}
+    % Incoming gluons
+    \vertex (g1) at (-4,  1.5) {$g$};
+    \vertex (g2) at (-4, -1.5) {$g$};
+    \vertex [
+        draw=red!75!black,
+        fill=red!75!black,
+        circle,
+        inner sep=2.5pt % dot size
+    ] (v) at (-2,0) {};
+    % % tops
+    \vertex (t)  at (0,  1.5){$t$};
+    \vertex (tb) at (0, -1.5){$\bar{t}$};
+    \diagram*{
+    % gg -> g
+    (g1) -- [gluon] (v),
+    (g2) -- [gluon] (v),
+    % g -> ttbar EFT vertex
+    (v) -- [fermion] (t),
+    (tb) -- [fermion] (v),
+    };
+  \end{feynman}
+\end{tikzpicture}

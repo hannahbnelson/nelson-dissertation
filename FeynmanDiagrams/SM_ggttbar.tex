@@ -1,0 +1,22 @@
+\begin{tikzpicture}
+  \begin{feynman}
+    % Incoming gluons
+    \vertex (g1) at (-5,  1.5) {$g$};
+    \vertex (g2) at (-5, -1.5) {$g$};
+    % % s-channel gluon
+    \vertex (gmid1) at (-3.5,0);
+    \vertex (v) at (-1.5,0);
+    % % tops
+    \vertex (t)  at (0,  1.5){$t$};
+    \vertex (tb) at (0, -1.5){$\bar{t}$};
+    \diagram*{
+    % gg -> g
+    (g1) -- [gluon] (gmid1),
+    (g2) -- [gluon] (gmid1),
+    % g -> ttbar EFT vertex
+    (gmid1) -- [gluon] (v),
+    (v) -- [fermion] (t),
+    (tb) -- [fermion] (v),
+    };
+  \end{feynman}
+\end{tikzpicture}

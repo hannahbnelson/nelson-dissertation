@@ -1,0 +1,41 @@
+\begin{tikzpicture}
+  \begin{feynman}
+
+    % Incoming particles
+    \vertex (q1) at (-5,  1.5) {$q$};
+    \vertex (g)  at (-5, -1.5) {$g$};
+
+    % Internal propagator
+    \vertex (qmid) at (-3.5,0);
+
+    % EFT vertex
+    \vertex [
+        draw=red!75!black,
+        fill=red!75!black,
+        circle,
+        inner sep=2.5pt
+    ] (v) at (-1.5,0) {};
+
+    % Outgoing particles
+    \vertex (t)  at (0,  1.5) {$t$};
+    \vertex (tb) at (0,  0) {$\bar t$};
+    \vertex (q2) at (0, -1.5) {$q$};
+
+    \diagram*{
+
+      % Initial state
+      (q1) -- [fermion] (qmid),
+      (g)  -- [gluon]   (qmid),
+
+      % Propagator into EFT vertex
+      (qmid) -- [fermion, edge label=$q$] (v),
+
+      % EFT contact interaction
+      (v) -- [fermion] (t),
+      (tb) -- [fermion] (v),
+      (v) -- [fermion] (q2),
+
+    };
+
+  \end{feynman}
+\end{tikzpicture}

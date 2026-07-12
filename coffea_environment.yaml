@@ -1,0 +1,16 @@
+name: coffea2025
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - conda-forge::python
+  - awkward=2.8.7
+  - coffea=2025.7.3
+  - numpy
+  - coffea
+  - ndcctools
+  - conda-pack
+  - dill
+  - xrootd
+  - git
+  - pyyaml

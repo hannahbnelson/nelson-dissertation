@@ -1,0 +1,30 @@
+\graphicspath{{Results/figures/}}
+\chapter{Impacts of Uncertainties}\label{app:Impacts}
+
+As seen in Figure \ref{fig:ObsImpactsctu8}, the pileup nuisance parameter (PU), the correlated b-tagging nuisance paramter for heavy jets (btagSFbc\_correlated), and the 2017 b-tagging nuisance paramter for heavy jets (btagSFbc_2017) all show one-sided impacts and one-sided uncertainties on the pull. Many of the color octet WCs showed the same behavior, including  ctj8, ctu8, ctd8, cQu8, cQd8, and cQj18.
+To check the behavior of these nuisance parameters, a one-dimensional scan was performed of of the nuisance parameter, using a similar approach as the one-dimensional scans of the WCs. For these scans, all other nuisance parameters are profiled, the WC from the impact plot is profiled (in this case, ctu8), and all other WC are set to zero. The scans in Figure \ref{fig:ObsImpact_ctu8DNLL} show that \dnll for the nuisance parameters follows a smooth function without any discontinuities.
+
+The best fit value of the nuisance parameter versus as a function of WC value was plotted to check for discontinuities. 
+This is done by performing a one-dimensional scan of the WC with all other WCs frozen while recording the best fit value of the nuisance parameter at each WC point. 
+The resulting plots are shown in Figure \ref{fig:WCvsNu_ctu8} for the three one-sided nuisance parameters. 
+There are no discontinuities observed in the b-tagging nuisances. Initially it appears there are discontinuities in the PU plot, but additional scans using 3,000 points between ctu8=[1,2] indicates that at that point, the slope is vertical, not discontinuous. The conclusion is that the one-sided impacts and one-sided uncertainties are artifacts of how these values are calculated by the Combine software, not indications that the fit of the nuisance parameters is incorrect. 
+
+\begin{figure}
+	\centering
+	\subfloat[]{\includegraphics[width=0.4\columnwidth]{unblind/btagSFbc_correlated1DNLL.png}}
+	\subfloat[]{\includegraphics[width=0.4\columnwidth]{unblind/PU1DNLL.png}}
+	\caption{Individual nuisance parameters for ctu8.\\
+			All other nuisances are profiled and all other WCs are set to zero.
+	}
+	\label{fig:ObsImpact_ctu8DNLL}
+\end{figure}
+
+\begin{figure}
+	\centering
+	\subfloat[b-tagging nuisance for heavy jets, correlated]{\includegraphics[width=0.32\columnwidth]{unblind/ctu8_btagSFbc_correlated.pdf}}
+	\subfloat[b-tagging nuisance for heavy jets, 2017]{\includegraphics[width=0.32\columnwidth]{unblind/ctu8_btagSFbc_2017.pdf}}
+	\subfloat[]{\includegraphics[width=0.32\columnwidth]{unblind/ctu8_PU.pdf}}
+	\caption{Nuisance paramter values as a function of WC value.\\
+			All other nuisances are profiled and all other WCs are set to zero.}
+	\label{fig:WCvsNu_ctu8}
+\end{figure}

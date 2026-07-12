@@ -1,0 +1,78 @@
+This is BibTeX, Version 0.99d (TeX Live 2025)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: thesis.aux
+A level-1 auxiliary file: abstract.aux
+A level-1 auxiliary file: acknowledgement.aux
+A level-1 auxiliary file: Introduction/Introduction.aux
+A level-1 auxiliary file: Theory/Theory.aux
+A level-1 auxiliary file: AcceleratorAndDetector/AcceleratorAndDetector.aux
+A level-1 auxiliary file: DataAndMonteCarlo/DataAndMonteCarlo.aux
+A level-1 auxiliary file: ObjectReconstruction/ObjectReconstruction.aux
+A level-1 auxiliary file: EventSelection/EventSelection.aux
+A level-1 auxiliary file: DataToMcCorrections/DataToMcCorrections.aux
+A level-1 auxiliary file: Systematics/Systematics.aux
+A level-1 auxiliary file: StatisticalMethods/StatisticalMethods.aux
+A level-1 auxiliary file: Results/Results.aux
+A level-1 auxiliary file: Appendices/EFTparam1D.aux
+A level-1 auxiliary file: Appendices/BtagMCEff.aux
+A level-1 auxiliary file: Appendices/LOtoNLOreweighting.aux
+A level-1 auxiliary file: Appendices/ControlRegions.aux
+The style file: nddiss2e.bst
+Database file #1: bibliography.bib
+Warning--string name "sept" is undefined
+--line 38 of file bibliography.bib
+Warning--entry type for "tikz_vphi" isn't style-file defined
+--line 96 of file bibliography.bib
+Warning--string name "june" is undefined
+--line 170 of file bibliography.bib
+Warning--string name "sept" is undefined
+--line 195 of file bibliography.bib
+Warning--string name "june" is undefined
+--line 252 of file bibliography.bib
+Warning--empty journal in ECAL_TDR
+Warning--empty journal in HCAL_TDR
+Warning--empty journal in Tracker_TDR
+Warning--empty journal in LHCschematic
+Warning--empty journal in CMSschematic
+You've used 56 entries,
+            2773 wiz_defined-function locations,
+            1010 strings with 16784 characters,
+and the built_in function-call counts, 26652 in all, are:
+= -- 2405
+> -- 1623
+< -- 41
++ -- 574
+- -- 510
+* -- 2279
+:= -- 4294
+add.period$ -- 273
+call.type$ -- 56
+change.case$ -- 337
+chr.to.int$ -- 48
+cite$ -- 117
+duplicate$ -- 1035
+empty$ -- 2029
+format.name$ -- 573
+if$ -- 5476
+int.to.chr$ -- 9
+int.to.str$ -- 1
+missing$ -- 39
+newline$ -- 393
+num.names$ -- 224
+pop$ -- 601
+preamble$ -- 1
+purify$ -- 281
+quote$ -- 0
+skip$ -- 832
+stack$ -- 0
+substring$ -- 779
+swap$ -- 90
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 616
+warning$ -- 5
+while$ -- 193
+width$ -- 0
+write$ -- 918
+(There were 10 warnings)

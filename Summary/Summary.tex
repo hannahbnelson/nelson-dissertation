@@ -1,0 +1,70 @@
+\chapter{Conclusion}\label{ch:Conclusion}
+
+This thesis presented a search for new physics in top quark pair production using an Effective Field Theory framework. The search is performed using proton-proton collision data collected at the CMS detector between 2016-2018, corresponding to an integrated luminosity of 138 fb$^{-1}$. This analysis is the first to simultaneously fit 15 EFT operators corresponding to 16 WCs in the dilepton \ttbar final state. All results are consistent with the SM prediction.  
+
+\section{Summary}
+This analysis focuses on top quark pair production events with a final state of exactly two b-tagged jets and exactly two opposite sign leptons from the W boson decays. Six event channels are constructed based on lepton flavor and jet multiplicity. The events in these channels are binned in the kinematic distribution of the invariant mass of the combined two b-tagged jets and two charged leptons. All processes which contribute to the final state but are not strongly affected by the studied WC are considered background. The \ttbar signal MC sample is produced at leading order with an additional jet using MadGraph. The EFT effects are incorporated via the SMEFTsim topU3l model. The predicted event yields are parameterized as a function of the 16 WCs. 
+
+A likelihood fit is performed to find the values of the WCs which maximize the probability of observing the number of events in data and the associated $1\sigma$ and $2\sigma$ CIs. All $2\sigma$ CIs include the value of zero, meaning the results are consistent with the SM prediction. Additionally, using two-dimensional scans, some pairs of WCs indicate correlation, while most appear largely uncorrelated. 
+
+\section{Comparison with Existing Results}
+% https://www.hepdata.net/record/ins2835035
+% https://indico.cern.ch/event/1419878/contributions/6447201/attachments/3062336/5415574/CMS%20EFT%20Combinations.pdf
+
+A comparison between the limits on WCs in this analysis with limits from two other CMS analyses is presented in Table \ref{tab:CIcomps}. 
+The SMP-24-003 analysis is a CMS combination which combined the EFT results from eight CMS analyses, each of which studied different processes \cite{SMP-24-003}. In this combination, six of the analyses performed differential cross section measurements, one performed a pseudo-observables measurements, and one performed a direct EFT measurement (TOP-22-006). The TOP-22-006 analysis is a CMS analysis which studied EFT operators top quarks produced with additional leptons in the final state. The TOP-17-020 analysis is a CMS analysis that set frozen limits on six operators in dilepton final states of top quark pair production and single top production \cite{TOP-17-020}, with one operator in common with this analysis. TOP-17-020 used a machine learning-based discriminating variable to separate the operators which affect \ttbar from $tW$. 
+
+While this analysis did not set tighter limits on the WCs compared to the other analyses shown in Table \ref{tab:CIcomps}, it is the first to perform a simultaneous fit of the 16 WCs studied in the dilepton \ttbar final state. Is is also the first analysis to set limits on Im$c_{tG}$ using the \ttbar dilepton final state. Additionally, this analysis derived limits which are competitive enough to be useful for a future combination with TOP-22-006, which would be expected to yield improved sensitivity to the seven operators the analyses have in common. 
+
+\begin{table}
+    \centering
+    \caption{Comparison of $2\sigma$ CIs from Other Analyses}
+    \label{tab:CIcomps}
+    \begin{threeparttable}
+	    \begin{tabular}{c|c|c|c|c}
+	        \multirow{2}{*}{WC} & $2\sigma$ CI\tnote{a} & SMP-24-003\tnote{b} 	& TOP-22-006\tnote{c}	& TOP-17-020\tnote{d} \\
+	           				    &  (Frozen)	 	        & (Frozen) 	   	        & (Frozen)	 		  	& (Frozen) 			 \\
+	        \hline
+		    ctGRe 				& [-0.08, 0.58] 		&   [-0.19,0.074]		& 	[-0.22, 0.25] 		& [-0.41, 0.17] \\	
+		    ctGIm 				& [-1.01, 0.99] 		& 						& 						& \\
+		    cQj11 				& [-0.34, 0.43] 		& 	[-0.075,0.075] 		& 	[-0.19, 0.20] 		& \\
+		    cQj31 				& [-0.38, 0.39] 		& 	[-0.062,0.049] 		& 	[-0.08, 0.07]		& \\
+		    ctu1 				& [-0.44, 0.51] 		& 	[-0.091,0.086] 		& 				 		& \\
+		    ctd1 				& [-0.64, 0.69] 		& 	[-0.11,0.13] 		& 						& \\
+		    ctj1 				& [-0.42, 0.38] 		& 	[-0.078,0.066] 		& 	[-0.22, 0.20]		& \\
+		    cQu1 				& [-0.61, 0.56] 		& 	[-0.1,0.093] 		& 						& \\
+		    cQd1 				& [-0.82, 0.76] 		& 	[-0.14,0.13] 		& 						& \\
+		    cQj18 				& [-0.06, 0.90] 		& 	[-0.29,0.075] 		& 	[-0.67, 0.21] 		& \\
+			cQj38 				& [-0.96, 1.13] 		& 	[-0.14,0.12] 		& 	[-0.17, 0.16] 		& \\
+			ctu8 				& [0.00, 1.01] 			& 	[-0.34,0.11] 		& 						& \\
+		    ctd8 				& [-0.01, 1.35] 		& 	[-0.41,0.18] 		& 						& \\
+		    ctj8 				& [-0.09, 0.67] 		& 	[-0.26,0.066] 		& 	[-0.68, 0.24]		& \\
+		    cQu8 				& [-0.37, 1.15] 		& 	[-0.34,0.12] 		& 						& \\
+		    cQd8 				& [-0.38, 1.63] 		& 	[-0.42,0.19] 		& 						& \\
+	    \end{tabular}
+	 	\begin{tablenotes}
+			\fontsize{10}{12}\selectfont
+	        \item[a] Results from this analysis. 
+			\item[b] Results from Ref. \cite{SMP-24-003}.
+			\item[c] Results from Ref. \cite{TOP-22-006}. 
+			\item[d] Results from Ref. \cite{TOP-17-020}.
+		\end{tablenotes}
+    \end{threeparttable}
+\end{table}
+
+
+\FloatBarrier
+\section{Conclusion}
+There are many ways this analysis could be expanded upon in the future as well as some limitations. Firstly, including EFT effects in the $tW$, $ttZ$, $ttW$, and $tt\gamma$ MC samples would be computationally expensive, but could impro ve the sensitivity of this analysis. The main limiting factor for future analyses would be the modeling of \ttbar, specifically the lack of higher order corrections. The LHC has recorded a large number of \ttbar events and will only continue to record larger datasets in future data-taking runs, so the disagreement between LO MC and data will become a larger hindrance to an analysis. Ideally, it would be possible to create NLO EFT MC samples. The LO EFT MC could also be improved by including up to two additional jets, compared to the one additional jet in the MC used for this analysis. If improved MC is not computationally feasible, it's likely that other techniques to account for the differences in simulation such as machine learning methods would need to be implemented. 
+
+Additionally, producing a discriminating quantity that is sensitive to EFT effects across all kinematic observables would be very beneficial in future studies.
+This idea has been proposed, called simulation-based inference (SBI), where a neural network is trained to estimate the likelihood ratio based on the full kinematics and EFT dependence of each event \cite{SBI}. The learned likelihood ratio can then be used as a more powerful discriminating variable than a single observable.  
+However, this technique has not yet been applied to multi-object hadronic final states. 
+While the limits set by the CMS EFT combination analysis SMP-24-003 \cite{SMP-24-003} are tighter than the limits set by this analysis, the method to perform the EFT combination is not compatible with an SBI approach. This analysis provides important progress as a direct EFT measurement in the dilepton \ttbar final state, which is compatible with an SBI approach and has the potential to greatly improve sensitivity. 
+
+The next phase of the LHC is the High Luminosity LHC (HL-LHC) and is projected to produce 3000 fb$^{-1}$ of integrated luminosity, approximately 20 times the dataset used in this analysis. 
+This will reduce the statistical uncertainties by a factor of approximately 4.5. This large increase in statistics will require improved modeling and novel multivariate techniques to create powerful discriminating variables to set even more precise limits on EFT. 
+While the results from this analysis are consistent with the SM, the large quantity of data from the HL-LHC will provide more sensitivity to search for new physics, particularly in the high-energy tails of top quark processes where EFT effects are strongest. 
+
+
+

@@ -1,0 +1,14 @@
+# Fdb version 4
+["pdflatex"] 1780289153.55001 "Summary.tex" "Summary.pdf" "Summary" 1780289153.92503 2
+  "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
+  "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm" 1136768653 1328 c834bbb027764024c09d3d2bf908b5f0 ""
+  "/usr/local/texlive/2025/texmf-dist/web2c/texmf.cnf" 1739380943 42148 61becc7c670cd061bb319c643c27fdd4 ""
+  "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1741450574 3345740 46b66fdb0378f7bf5921b5eabf1762b8 ""
+  "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
+  "Summary.aux" 1780289148.54763 2076 8e5ba1f8f61a23535509039e4c3e39ca "pdflatex"
+  "Summary.tex" 1780289136.48148 10695 af4071575d7452d6e2eb715d1e379c14 ""
+  (generated)
+  "Summary.aux"
+  "Summary.log"
+  "Summary.pdf"
+  (rewritten before read)

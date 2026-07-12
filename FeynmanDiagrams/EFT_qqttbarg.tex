@@ -1,0 +1,32 @@
+\begin{tikzpicture}
+  \begin{feynman}
+    % Incoming gluons
+    \vertex (qb)  at (-5,  1.5) {$\bar{q}$};
+    \vertex (q) at (-5, -1.5) {$q$};
+    
+    % Internal t-channel vertices
+    \vertex [
+        draw=red!75!black,
+        fill=red!75!black,
+        circle,
+        inner sep=2.5pt % dot size
+    ] (v1) at (-2.5,  1.5) {};
+    % \vertex (v1) at (-2.5,  1.5);
+    \vertex (v2) at (-2.5, -1.5);
+    
+    % Outgoing tops
+    \vertex (t)  at (0,  1.5) {$t$};
+    \vertex (tb) at (0, 0) {$\bar{t}$};
+    \vertex (g) at (0, -1.5) {$g$};
+    
+    \diagram*{
+      % Initial state q-qbar
+      (v1)  -- [fermion] (qb),
+      (q) -- [fermion] (v2),
+      (v2) -- [fermion, edge label=$q$] (v1),
+      (v2) -- [gluon] (g),
+      (v1) -- [fermion] (t),
+      (tb) -- [fermion] (v1), 
+    };
+  \end{feynman}
+\end{tikzpicture}

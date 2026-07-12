@@ -1,0 +1,40 @@
+\chapter{Introduction}\label{ch:Intro}
+
+The goal of this thesis is to search for new physics which is not directly observable at the energy scale of current collider experiments. This analysis uses an Effective Field Theory framework to search for indirect evidence of new physics in top quark pair production decaying to two bottom quarks, two charged leptons, and two neutrinos in the final state. 
+
+The Standard Model (SM) describes all known fundamental particles and their interactions. This includes the matter particles: leptons and quarks, as well as the force carriers for the electromagnetic, strong, and weak forces. The SM also includes the Higgs boson, the most recently discovered fundamental particle. 
+While the predictions of the SM have been tested experimentally and found to be very accurate, there are many physics phenomena which the SM does not explain. 
+For example, the SM does not include gravity and does not predict dark matter or dark energy, which together make up over 75\% of the energy content of the universe. It has been experimentally observed that neutrinos have a nonzero mass, but the SM does not include a mechanism for this. Additionally, the SM does not explain why there is substantially more matter than antimatter in the Universe \cite{Feng_2010, Porter_2011,Peebles_2003}. 
+
+The SM has been directly tested to great precision at many previous experiments and currently at the Large Hadron Collider (LHC) using proton-proton collisions up to a center of mass of 13.6 TeV. While many searches have been performed at the LHC, there has not been a discovery of a fundamental particle since the Higgs boson in 2012. This naturally leads to the question, 
+what if new physics is too massive to be produced on-shell at the current energy of the LHC? 
+There is no a priori reason  to think new physics is directly producible with the current experimental setup.
+If new physics exists beyond the current energy level, it may be possible to indirectly observe the effects of physics at higher energies in current experimental data. 
+
+Effective Field Theory (EFT) is a framework that treats a quantum field theory as a low energy approximation of a more complete, higher energy theory. In Standard Model Effective Field Theory (SMEFT), the SM is treated as the lowest order in an expansion of higher dimensional operators which characterize potential new physics at a mass scale, $\Lambda$. The strength of the operators is described by dimensionless Wilson Coefficients (WCs). Crucially, the SMEFT framework assumes that the SM Lagrangian correctly describes the particles which are light enough to be produced on-shell in current experiments. Using an SMEFT framework, this analysis indirectly probes the effects of potential higher energy physics by measuring the values of the WCs which best fit experimental data. 
+This is accomplished by parameterizing the number of predicted events using the EFT model as a function of the WC values. 
+Then, a likelihood fit is performed to determine the values of the WCs that maximize the probability of observing the number of events seen in data. Additionally, the confidence intervals (CI) for the best fit WC values are extracted. If the WC value of zero lies inside the CI, the data is consistent with the SM. If there is a deviation from zero, there is some evidence for new physics.
+
+Top quarks are a particularly good candidate for EFT searches, as the top quark is the heaviest fundamental particle with a mass of 172.5 GeV, over thirty-five times the mass of the next largest quark \cite{PDG}. Compared to the other quarks, the top quark has the largest coupling to the Higgs boson and has a mass close to the electroweak symmetry breaking scale. As a result, many new physics models predict the top quark to play a unique roll in new physics. Instead of creating a shower of particles in the detector, the top quark decays to a W boson and bottom quark, where the W boson then decays into either two quarks or a charged lepton and neutrino. This analysis focuses on the dilepton final state of top quark pair production, where both W bosons decay leptonically, resulting in a final state of two charged leptons, two neutrinos, and two bottom quarks. The Feynman diagrams for the main production modes of top quark pair production are shown in Figure \ref{fig:SMttbar}. 
+% https://indico.cern.ch/event/1419878/contributions/6447201/attachments/3062336/5415574/CMS%20EFT%20Combinations.pdf
+Compared to previous studies, this analysis is the first to study sixteen WCs simultaneously in dilepton top quark pair production.
+\begin{figure}[htbp]
+    \centering
+    % add [] right after subloat to add labels (a), (b), (c) automatically 
+    % optionally add in subfigure labels there
+    \subfloat{
+        \resizebox{0.3\columnwidth}{!}{\input{FeynmanDiagrams/SM_ggttbar}}
+    }
+    \hfill
+    \subfloat{
+        \resizebox{0.3\columnwidth}{!}{\input{FeynmanDiagrams/SM_ggttbar_tchan}}
+    }
+    \subfloat{
+        \resizebox{0.3\columnwidth}{!}{\input{FeynmanDiagrams/SM_qqttbar}}
+    }
+    \caption{Example Feynman diagrams contributing to SM \ttbar production.}
+    \label{fig:SMttbar}
+\end{figure}
+
+
+The thesis is organized as follows. Chapter 2 explains the theoretical concepts of the SM and the EFT Framework as well as how the the WCs are parameterized to search for new physics. Chapter 3 describes the experimental setup of the LHC and the Compact Muon Solenoid detector. Chapter 4 describes the data and simulated Monte Carlo samples used in the analysis. Chapter 5 explains how the detector signals are identified and reconstructed as particles to produce a global reconstruction of proton-proton collision events. The particle and event selections used to identify dilepton top quark pair events is described in Chapter 6. Chapter 7 describes the corrections applied to simulated Monte Carlo datasets to improve agreement with data. The systematic uncertainties present in the analysis and how they are quantified are described in Chapter 8. Chapter 9 explains the statistical methods used to perform the likelihood fit and determine the confidence intervals. The results of the analysis are then discussed in Chapter 10. Finally, Chapter 11 provides a summary and conclusion for the thesis.

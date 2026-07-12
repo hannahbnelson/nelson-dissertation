@@ -1,0 +1,62 @@
+\section{The Standard Model}
+
+\section{Notes}
+
+The action $S = \int d^4x\mathcal{L}$ must be dimensionless. So $\mathcal{L}$ must be dimension 4. 
+Dimension > 4 is nonrenormalizable. 
+Fermion field is dimension 3/2 
+scalar field is dimension 1 
+$\partial_\mu$ is dimension 1? 
+Higgs is dimension 1. 
+
+
+Higgs mechanism directly gives the boson mass. --> W and Z mass generation through EWSB
+fermions get mass via interactions with the higgs field, not via EWSB
+
+
+\section{TO DISCUSS}
+\begin{itemize}
+    \item how the cross section is parameterized with EFT 
+    \item how events are weighted with sow and event weights from the EFT coefficients and then normalized by the cross section
+    \item color singlet vs color octet
+\end{itemize}
+
+\section{Effective Field Theory}
+- general EFT formalism, lagrangian, etc. \\
+- 5 dim - why we ignore \\
+- 6 dim - why we use \\
+- 8 dim - why we want to use but can't yet(?) \\
+
+\section{SMEFTsim topU3l Model}
+- assumptions that the model imposes \\
+
+\section{Implementation of SMEFTsim topU3l}
+- the operators that we are using and why \\
+- accompanying WCs \\
+
+
+\section{Parameteriznig Physics Using EFT}
+The Matrix Element can be separated into a Standard Model component and an EFT component like $M = M_{SM} + M_{EFT}$ where 
+$M = M_{SM} + \sum_{i}{\frac{c_i}{\Lambda_i} M_{i}}$ 
+
+Then the cross section is $\sigma \propto |M| \propto ...$ !! insert quadratic expansion with $c_i$(wilson coefficents) and $s_i$ (structure constants) !!
+
+We want to solve for the structure constants for each event such that later, we can calculate the cross section as a function of WC values. To do this, for N WCs, we have K structure constants to parameterize this 
+
+!! insert equation for K here !! 
+
+In this analysis we are considering !!X!! Wilson Coeffeicients, meaning we would need to calculate the cross section at !!K!! different combinations of WC values to then solve for the structure constants. 
+
+In general this would mean creating !!K!! different Monte Carlo samples at these different points in phase space to then solve for the structure constants. 
+
+Instead, we parameterize each event weight of our MC in the same manner. !!Kelci's thesis pg 33-35 careful to rephrase in a unique way!!
+
+\section{Parameterizing New Physics with EFT}
+
+The number of structure constants needed to fully solve for an N-dimensional quadratic is
+\begin{equation}\label{eq:K_reweight}
+    K = \frac{N(N+1)}{2} + (N+1).
+\end{equation}
+
+Since sixteen WC are present, 153 structure constants are needed to be able to parameterize the cross section as a function of WC values. 
+

@@ -1,0 +1,111 @@
+\chapter{Event Selection}\label{ch:EventSel}
+This chapter describes the object and event selection as well as the different categories used to isolate the final state topology of the dilepton \ttbar signal region (SR). 
+The SR studied in this analysis contains two opposite sign leptons, two b quarks, and two neutrinos, where the neutrinos can only be estimated from missing momentum in the event. The background processes for the SR are described in Section \Ref{sec:EventSel-bkgd}. Then, the selections to create lepton candidates are described in Section \Ref{sec:EventSel-lep}. The selections to create jet and b-tagged jet candidates are discussed in Section \Ref{sec:EventSel-jet}. 
+Finally, Section \Ref{sec:EventSel-event} discusses how events are separated into orthogonal SR channels.
+
+\section{Backgrounds}\label{sec:EventSel-bkgd}
+As discussed in Section \ref{subsec:DataMC-MC-background}, backgrounds are defined as any processes that contribute to the SR but are not strongly affected by the studied WCs. While the dilepton \ttbar SR has low contributions from backgrounds, there are some processes which mimic the final state but do not originate from the dilepton \ttbar process which need to be accounted for. Irreducible backgrounds are indistinguishable from the SR final state in particle content. Reducible backgrounds are distinguishable from the final state, but appear in the SR when objects are misidentified or misreconstructed. In this analysis, the following backgrounds are present: $tW$, $t\bar{t}Z$, $t\bar{t}\gamma$, $t\bar{t}W$, $DY$, $WZ \rightarrow l^{\pm}\nu l^+l^-$, $WW$, $ZZ \rightarrow l^+l^-l^+l^-$, and $W+$jets. Many of these processes are irreducible backgrounds when they are produced with an additional jet, e.g. $tW$+jet can have a final state of $l\nu b l\nu j$ which is indistinguishable from dilepton \ttbar if the additional jet is a b-quark jet. These processes can also contribute to reducible backgrounds if jets are misidentified as b-tagged jets, missing energy is mismeasured, or additional leptons are not correctly identified. Strict requirements are put on events to remove as much background as possible from the SR, as described below. After applying selections, the background processes account for approximately 5\% of the SR events.  
+
+\section{Lepton Selection}\label{sec:EventSel-lep}
+% Tracker is the reason for 2.4 eta
+% https://muon-wiki.docs.cern.ch/guidelines/recommendations/#high-pt-muon-id
+First, lepton candidates are selected by applying the following requirements to PF electrons and PF muons. 
+All muons in this analysis are required to be inside of the fiducial region of the detector, $|\eta|<2.4$. 
+Additionally, each muon is required to have a minimum $p_T$ of 53 GeV. 
+The recommendations from the Muon Physics Object Group (Muon POG) for analyses which aim for the best reconstruction of high $p_T$ muons, 
+where $p_T> 200$ GeV, are followed. As such, all muons are required to pass the high \pt Muon ID,  
+% ref from reza's AN page 12
+which uses the momentum reconstructed by the TuneP algorithm, as discussed in Section \ref{sec:ObjectReco-muons}.
+% The momentum correction is a multiplicative factor available in NanoAOD called tunepRelPt. 
+% Additionally, all muons are required to pass the tkIsoID, which is a relative tracker isolation ID that is calculated using the TuneP momentum. 
+To remove muons that originate from a decay inside of a jet, every muon is required to pass a tracker isolation ID which selects muons that are largely isolated from nearby charged particles. 
+All muons passing these requirements are considered muon candidates.
+% Muon isolation is calculated from a combination of factors: energy from charged hadrons, energy from neutral hadrons, and energy from photons, all in a cone of radius dR < 0.3 or 0.4 around the muon. from https://cms-opendata-guide.web.cern.ch/analysis/selection/objects/muons/
+% TuneP reconstruction: https://iopscience.iop.org/article/10.1088/1748-0221/15/02/P02027/pdf
+
+% Notes from Muon POG (https://muon-wiki.docs.cern.ch/guidelines/recommendations/#tracker-based-isolation): 
+% Note: The relative tracker isolation is usually used for analyses using high-pT muons. Therefore, the Muon_tkRelIso in NanoAOD is calculated using the tuneP muon momentum assignment. The selector values are based on the default muon pT instead.
+
+% https://cds.cern.ch/record/349375/files/ECAL_TDR.pdf page 61 has the image of the gap in the ecal
+% HEEP ID requirements:  https://twiki.cern.ch/twiki/bin/view/CMS/HEEPElectronIdentificationRun2#Selection_Cuts_HEEP_V7_0_recomme 
+Electrons are also required to be inside the fiducial region of the detector, where $|\eta|<2.4$, Additionally, all electrons in the gap between the ECAL barrel and endcap, $1.442 < |\eta| < 1.566$, are removed due to poor reconstruction of particles in this region. Electrons are required to have a minimum $p_T$ of $40$ GeV, motivated by the validity of the trigger required for the DoubleEG/EGamma datasets. 
+An electron ID designed to identify high energy electrons, called the high energy electron pairs ID (HEEP ID), is developed by the EGamma POG. The HEEP ID uses subdetector-based isolation variables instead of PF isolation since that approach has been shown to be more reliable at high energies. Additionally, the HEEP ID accounts for the possible situation where a high energy electron saturates the ECAL crystals \cite{HEEPid}. 
+All electrons passing these requirements are considered electron candidates. 
+% HEEP selection criteria: https://twiki.cern.ch/twiki/bin/view/CMS/HEEPElectronIdentificationRun2#Selection_criteria
+
+\section{Jet Selection}\label{sec:EventSel-jet}
+
+Jets are identified using the anti-$k_T$ algorithm with R=0.4. As described in Section \ref{sec:ObjectRec-jets}, jets are reconstructed with PF and CHS is applied to remove contributions from pileup. 
+Jet candidates are required to have a minimum $p_T$ of $30$ GeV and $|\eta|<2.4$. Additionally, jet candidates are required to pass the jet ID that corresponds to passing both the tight jet ID and the tight lepton veto criteria. The tight jet ID requires that the number of constituents in the jet is greater than 1, and places thresholds for the amount of energy in the jet from neutral hadrons or neutral ECAL energy deposits. The tight lepton veto criteria requires that the fraction of energy in the jet coming from electrons or muons is less than 0.8.
+% https://twiki.cern.ch/twiki/bin/viewauth/CMS/JetID13TeVUL
+
+Jets are also required to have a minimum distance from all electron and muon candidates of $\Delta R=0.4$. 
+All jets with $p_T$ less than 50 GeV are required to pass the jet pileup ID to better remove contamination from pileup. 
+Jet veto maps are provided by the JetMET POG which define geographic regions of the detector that were problematic during data taking. Events that contain jet candidates in these regions are vetoed.  
+
+B-tagged jets are identified using the DeepJet algorithm as described in Section \Ref{sec:ObjectRec-jets}. 
+The BTV POG provides multiple working points, which are thresholds on the DeepJet discriminator \cite{BTV_DeepJet_SFPres}. 
+This analysis uses the medium working point, which corresponds to a misidentifcation rate of 1\%, and a b-tagging efficiency of approximately 80\%. Jet candidates which pass the medium working point and the jet requirements listed above are considered b-tagged jets.
+% https://btv-wiki.docs.cern.ch/ScaleFactors/#ak4-working-point-definitions
+% working point defined in \cite{heavyjets} on page 24
+
+\section{Event Selection}\label{sec:EventSel-event}
+The following requirements are applied to all data and MC datasets as the minimum event selection.
+
+\begin{enumerate}
+	\item All events are required to contain exactly two charged lepton (electron or muon) candidates that have passed selections.
+	\item The two leptons in each event are required to have opposite charge.
+	\item The minimum invariant mass of the dilepton system is required to be greater than 20 GeV to suppress the DY background. 
+	\item All events are required to contain exactly two b-tagged jets that pass the medium working point. 
+	\item Events affected by detector noise are removed by applying the set of filters provided by the JetMET POG \cite{METFiltersTwiki}.
+\end{enumerate} 
+
+As mentioned in Chapter \Ref{ch:DataMC}, only the events certified as good for physics are used. This is accomplished via GoldenJson files provided by the LUM POG \cite{LumiPOG}. These are applied to experimental datasets to remove all events from bad lumisections. Additionally, experimental data events are required the pass the trigger requirements as described in Chapter \Ref{ch:DataMC}. 
+
+\subsection{Event Channels}
+This analysis studies dilepton decays of top quark pair production. First, events are separated based on the flavor of the two leptons in the final state: \ee, \emu, \mm. For the same flavor channels, \ee and \mm, the invariant mass of the dilepton system is required to not be within 15 GeV of the Z boson mass, meaning events with $76 < m_{ll} < 106$ GeV are removed. This significantly reduces the DY background events in the signal region. Events in the same flavor channel are also required to have missing transverse momentum $p_T^{miss} > 60$ GeV to further reduce DY background. Events in the \emu and \mm channels are required to pass at least one trigger from the SingleMuon dataset list in Table \Ref{tab:triggers}. No trigger requirement is placed on events in the \ee channel for MC. 
+
+
+After events are categorised based on lepton flavor, they are further split based on jet multiplicity. Here, the number of jets includes b-tagged jets. Since two b-tagged jets are required in every event, the lowest jet multiplicity channel is two jets. Events are separated into two jet multiplicities per lepton flavor: exactly two jets, and three or more jets. In total, there are six orthogonal event channels. Separating the events into these channels is particularly useful because it helps constrain various systematic uncertainties. For example, there are a number of uncertainties that only affect one type of particle - electrons, muons, b-tagged jets, or jets. By concentrating the effects of different uncertainties into a few channels they can be better constrained in the final results. A summary of the requirements for each channel is provided in Table \Ref{tab:EventChannels}. These requirements are in addition to the previously outlined minimum event selection. The number of events present in each channel after applying all selections is provided in Table \Ref{tab:catYields}. The "Others" category contains the ttX processes ($tt\gamma+ \text{jets}$, $t\bar{t}W $ and $t\bar{t}(Z/\gamma^*)$), $W^\pm + \text{jets}$, and the diboson processes ($W^+W^- $, $W^\pm Z $, $ZZ$). 
+
+\begin{table}[h!]
+	\centering
+	\caption{Event Channel Requirements}
+	\label{tab:EventChannels}
+	\fontsize{10}{12}\selectfont
+	\begin{tabular}{c|c|c|c|c|c}
+		Channel & Leptons & Number of Jets  & trigger & $(m_{ll} < 76)\bigvee(m_{ll} > 106)$ GeV & $p_T^{miss} > 60$ GeV \\
+		\hline % \Xhline{1.1pt}
+		\eeIIj & \multirow{2}{*}{\ee}  & = 2 & \multirow{2}{*}{\xmark} & \multirow{2}{*}{\cmark} & \multirow{2}{*}{\cmark} \\ 
+		\eeIIIj & & $\geq$ 3 & & &  \\
+		\hline
+		\mmIIj & \multirow{2}{*}{\mm} & = 2 & \multirow{2}{*}{\cmark} & \multirow{2}{*}{\cmark} & \multirow{2}{*}{\cmark}  \\ 
+		\mmIIIj & & $\geq$ 3 & & &  \\
+		\hline
+		\emIIj & \multirow{2}{*}{\emu}  & = 2 & \multirow{2}{*}{\cmark} & \multirow{2}{*}{\xmark} & \multirow{2}{*}{\xmark} \\ 
+		\emIIIj & & $\geq$ 3 & & &  \\
+	\end{tabular}
+\end{table}
+
+
+\begin{table}
+	\centering
+	\caption{Expected and Observed Event Yields}
+	\label{tab:catYields}
+	\fontsize{10}{12}\selectfont
+    \begin{tabular}{c| c c |c c | c c} 
+        & \eeIIj & \eeIIIj & \emIIj & \emIIIj & \mmIIj & \mmIIIj \\
+        \hline
+        \ttbar 				& 12321.24  & 13884.82 	& 44947.88 	& 46882.45 	& 10356.56 	& 12590.08 	\\
+        tW 					& 478.056 	& 474.72 	& 1696.91 	& 1509.78 	& 436.20 	& 475.59 	\\
+        DY 					& 77.03		& 45.19		& 12.16		& 17.28		& 65.63		& 85.89 	\\ 
+        Others  			& 75.42 	& 182.26 	& 234.83 	& 515.40 	& 79.32 	& 160.44 	\\ 
+        \hline
+        Sum Bkg 			& 630.50 	& 702.18 	& 1943.89 	& 2042.45 	& 581.14 	& 721.91 	\\
+        Bkg/Total MC 		& 0.0487 	& 0.0481 	& 0.0415 	& 0.0417 	& 0.0531 	& 0.0542 	\\ 
+        \hline
+        Total MC 			& 12951.74 	& 14587.00 	& 46891.77 	& 48924.90 	& 10937.71 	& 13311.99 	\\
+        Total MC Uncert 	& 1084.22	& 1320.01	& 3269.63	& 4217.08	& 890.97	& 1168.45 	\\
+        Data Observed 		& 13197		& 13300		& 46612		& 43897		& 11005		& 11987		\\ 
+	\end{tabular}
+\end{table}

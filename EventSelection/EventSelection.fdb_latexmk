@@ -1,0 +1,14 @@
+# Fdb version 4
+["pdflatex"] 1777991683.43693 "EventSelection.tex" "EventSelection.pdf" "EventSelection" 1777991683.82938 2
+  "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
+  "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm" 1136768653 1328 c834bbb027764024c09d3d2bf908b5f0 ""
+  "/usr/local/texlive/2025/texmf-dist/web2c/texmf.cnf" 1739380943 42148 61becc7c670cd061bb319c643c27fdd4 ""
+  "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1741450574 3345740 46b66fdb0378f7bf5921b5eabf1762b8 ""
+  "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
+  "EventSelection.aux" 1777991679.15027 2817 d2b337a00a33a60193655960593fcc4a "pdflatex"
+  "EventSelection.tex" 1777991668.74429 14019 af5454fe5d042c1ec7e7b95d02b8dafa ""
+  (generated)
+  "EventSelection.aux"
+  "EventSelection.log"
+  "EventSelection.pdf"
+  (rewritten before read)

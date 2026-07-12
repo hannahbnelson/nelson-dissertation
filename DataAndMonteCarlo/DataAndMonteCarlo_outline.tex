@@ -1,0 +1,56 @@
+\chapter{Data and Monte Carlo Samples}\label{ch:DataMC}
+
+\section{Data Samples}\label{sec:DataMC-data}
+\begin{enumerate}
+	\item The entirety of the Run2 CMS dataset (2016-2018) is used in this analysis.
+	\item Center of mass energy of the data is $\sqrt{13} TeV$.
+	\item The CMS collaboration has certified a portion of all collected data as good, and that is analyzed.
+	\item Total integrated luminosity of Run 2 is 137.94 fb$^{-1}$
+	\item list and explain datasets used (SingleMuon and DoubleEG datasets (EGamma for 2018 because that's how it's labeled))
+	\item list and explain triggers used
+	\item explain overlap removal for triggers (in Data only)
+\end{enumerate}
+% - ref with lumi: https://twiki.cern.ch/twiki/bin/view/CMS/LumiRecommendationsRun2
+% - ref with public results of lumi: https://twiki.cern.ch/twiki/bin/view/CMSPublic/LumiPublicResults#Run_2_charts_of_luminosity
+
+\section{Monte Carlo Samples}\label{sec:DataMC-MC}
+\begin{enumerate}
+	\item Use monte carlo datasets produced by the CMS collaboration for the simulated background datasets, which do not include EFT effects, so these are produced at the Standard Model
+	\item list of datasets 
+	\item why are these our background (or maybe this discussion goes somewhere else?)
+\end{enumerate}
+
+\section{EFT Monte Carlo Samples}\label{sec:DataMC-EFT}
+\begin{enumerate}
+	\item basic info of the SMEFTsim sample that we used
+	\item basic info of the WC that were varied and modeled in our sample
+	\item MadGraph at Leading order ttbar produced with an extra jet.
+	\item Produced in bins of mtt where mtt is calculated at the Matrix Element level such that we can artificially increase more statistics in the higher mtt regions since that is where we are more sensitive to EFT effects.
+	\item leave the door open for DCTR reweighting here?
+\end{enumerate}
+
+\subsection{Jet Matching}
+\begin{enumerate}
+	\item explain what jet matching is and why we need it 
+	\item refernce Adam and Kelci's paper
+	\item explain how it was done in this analysis with settings of xqcut and qcut
+	\item explain DJR plots and how these show the validity of our choices for jet matching
+	\item include DJR plots (maybe in appendix?)
+\end{enumerate}
+
+\subsection{Validation of EFT Samples}
+\begin{enumerate}
+	\item Statistical Power 
+	\begin{enumerate}
+		\item include derivation of Neff here?
+		\item statistical power (event weights at the SM and also at EFT points), why that's important for later
+	\end{enumerate}
+	\item Physics Validity
+	\begin{enumerate}
+		\item compare EFT@SM against an LO SM sample if available
+		\item compare EFT@SM against an NLO Standard Model sample
+		\item confirm there is good agreement (except expected differents from comparing LO to NLO sample )
+		\item compare EFT @ different EFT point against a dedicated EFT sample - the xsec and event weights of the dedicated sample is the "true" value as it was calcuated by MadGraph, not reweighiting.
+		\item 1d quadratic parameterization plots to understand the EFTFitCoefficient reweighting is accurate compared to dedicated points calculated by MadGraph
+	\end{enumerate}
+\end{enumerate}

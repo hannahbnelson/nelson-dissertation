@@ -1,0 +1,23 @@
+\chapter{MET Filters}\label{app:MetFilters}
+
+% % MET filters: https://twiki.cern.ch/twiki/bin/view/CMS/MissingETOptionalFiltersRun2#Recipe_for_BadPFMuonDz_filter_in
+
+The following filters are suggest by the JetMET POG and applied in this analysis. All filters are available in NanoAODv9. All listed filters are applied to both data and Monte Carlo. 
+\begin{table}
+	\centering
+	\caption{MET Filters}
+	\label{tab:MetFilters}
+	\fontsize{10}{12}\selectfont
+	\begin{tabular}{l|l|l}
+		Filter Name & Filter Description & Years Applied \\
+		goodVertices						& primary vertex filter 			& 2016 - 2018 \\
+		globalSuperTightHalo2016Filter	& beam halo filter 						& 2016 - 2018 \\
+		HBHENoiseFilter					& HCAL Barrel \& Endcap noise filter 	& 2016 - 2018 \\
+		HBHENoiseIsoFilter				& HBHEiso noise filter 			 		& 2016 - 2018 \\
+		EcalDeadCellTriggerPrimitiveFilter& ECAL TP filter 						& 2016 - 2018 \\
+		BadPFMuonFilter 				& Bad PF Muon Filter 					& 2016 - 2018 \\
+		BadPFMuonDzFilter 				& Bad PF Muon Dz Filter 				& 2016 - 2018 \\
+		eeBadScFilter 					& ee badSC noise Filter 				& 2016 - 2018 \\
+		ecalBadCalibFilter 				& ECAL bad calibration Filter update 	& 2017, 2018 \\
+	\end{tabular}
+\end{table}

@@ -1,0 +1,85 @@
+\graphicspath{{ObjectReconstruction/figures/}}
+\chapter{Object Reconstruction}\label{ch:ObjectReco}
+This chapter describes how signals from the CMS detector are reconstructed and identified as particles. First, the Particle Flow algorithm which creates a global event description is described in Section \Ref{sec:ObjectReco-PF}. Additional techniques to reconstruct muons with high momentum is described in Section \Ref{sec:ObjectReco-muons}. The identification of jets and b-tagged jets is described in Section \Ref{sec:ObjectRec-jets}.
+
+\section{Particle Flow}\label{sec:ObjectReco-PF}
+
+The particles produced in each collision are reconstructed to create a global description of the event. This is accomplished with the Particle Flow (PF) algorithm that correlates signals from the various sub-detectors to create final state particles \cite{ParticleFlow}. First, PF elements are identified as groupings of signals from a single subdetector (e.g. tracks from a charged particle in the inner tracker or a cluster of energy deposits in the HCAL). 
+Next, a link algorithm is used to connect the PF elements from different subdetectors that likely originate from the same particle, e.g. hits in the tracker could be linked to a deposit of energy in the ECAL. PF elements that are associated by links are called PF blocks. Typically, a single PF block contains multiple PF elements that originate from one or more particles. 
+
+The PF algorithm analyzes the PF blocks based on how different particles interact with the detector. All PF elements from reconstructed particles are removed before the next step such that the PF elements belonging to an identified particle are not incorrectly used to reconstruct another object. A visual representation of the Particle Flow algorithm is provided in Figure \Ref{fig:ParticleFlow}.
+The following reconstruction steps occur sequentially:
+\begin{enumerate}
+	\item Muons are identified by connecting tracks from the muon chambers and inner tracker hits and by requiring a lack of corresponding energy deposits in the calorimeters. Global muons refer to muons identified by standalone tracks in the muon system with matching tracks in the inner tracker. Tracker muons refer to muons that are reconstructed by starting with the inner tracker and extrapolating tracks to the muon detectors. 
+	\item Electrons are identified by inner tracker hits with corresponding energy deposits in the ECAL, and a lack of energy deposits in the HCAL. 
+	\item Isolated photons are identified using remaining ECAL energy deposits that do not have corresponding tracks or corresponding HCAL deposits. 
+	\item Hadrons and non-isolated photons are identified using the remaining PF blocks. Charged hadrons are identified as energy deposits in the HCAL which have corresponding inner tracker hits. Neutral hadrons and non-isolated photons are identified as remaining energy deposits in the ECAL and HCAL clusters that are not linked to tracks.  
+\end{enumerate}
+
+Events with artificially large missing transverse momentum, \ptmiss, can occur for a number of reasons including cosmic rays entering the detector during a collision, misreconstruction of muon momentum, or particle misidentification. A post-processing step is applied to reduce the number of events with incorrect \ptmiss. This is accomplished by identifying events with large \ptmiss and slightly modifying the reconstruction of the event. If the modified reconstruction results in a significant reduction of \ptmiss, the original reconstruction is identified as incorrect, and instead the modified reconstruction is used.
+
+After PF reconstruction, the global description of the event is obtained. The PF electrons are directly used for the analysis. However, additional momentum reconstruction is performed for muons which will be discussed in Section \ref{sec:ObjectReco-muons} and additional algorithms are used for jet identification, which will be discussed in Section \ref{sec:ObjectRec-jets}.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=0.85\columnwidth]{ParticleFlow.png}
+	\caption{Visualization of the unique signatures left by each type of particle interacting with the magnetic field and CMS sub-detectors. A diagram of signatures from a photon, electron, charged hadron, neutral hadron, and a muon are shown. This diagram illustrates the main concepts of the Particle Flow algorithm, and is taken from Ref. \cite{ParticleFlow}.}
+	\label{fig:ParticleFlow}
+\end{figure}
+
+\clearpage
+\section{Muon Momentum Reconstruction}\label{sec:ObjectReco-muons}
+The muon critical energy is where the ionization energy loss and radiative energy loss as a muon travels through a material is equal. For a muon travelling through iron, the critical energy threshold is approximately 300 GeV. As a muon above this threshold travels through the iron yokes of the muon detector chambers, a cascade of radiation is produced. This can lead to extra hits in the muon detectors which can incorrectly shift the reconstructed muon momentum. As a result, the PF muon momentum reconstruction is less accurate as the muon energy increases above the 300 GeV energy threshold, corresponding to muon \pt $\geq$ 200 GeV. To mitigate this, the muon momentum is reconstructed using multiple fitting algorithms, each with different advantages. The TuneP algorithm is used to select the best muon momentum reconstruction from the available options.
+The muon momentum derived using TuneP is used for muons with \pt $\geq 200$ GeV in this analysis. 
+% The corrected momentum derived using the TuneP algorithm is available in NanoAOD as a correction to apply on top of the PF muon momentum \cite{TuneP}.
+% TuneP decides based on chi^2/dof tail probability and the relative pt measureemnt uncertainty determined by a Kalman filter
+% In PF, the muon momentum is taken based on the inner track momentum if the \pt of the muon candidate is less than 200 GeV. 
+% If the momentum candidate has a \pt of greater than 200 GeV, the momentum is assigned also considering the corresponding tracks in teh other parts of the detector, including the muon chambers. 
+% TuneP reconstruction: https://iopscience.iop.org/article/10.1088/1748-0221/15/02/P02027/pdf
+
+\section{Jets and b-tagged Jets}\label{sec:ObjectRec-jets}
+Excluding top quarks, all quarks and gluons produce a shower of particles as they pass through the detector. PF candidates for hadrons and non-isolated photons are reconstructed as jets. 
+First, the vertex with the largest total \pt of particles originating from it is identified as the primary interaction vertex (PV) for the event. 
+All other vertices in the event are considered pileup (PU) vertices. 
+The Charged Hadron Subtraction (CHS) algorithm is applied to reduce the contribution of particles from pileup to the PV. The CHS algorithm uses tracker information to identify particles that did not not originate from the PV and removes all charged particles that are associated with a PU vertex. All neutral particles and all charged particles not associated with a PU vertex are unchanged by CHS. As a result, charged hadrons which do not originate from the PV are removed before jets are reconstructed and identified. The energy originating from neutral PU is estimated using the median energy density in the event, which is then subtracted from the jet energy \cite{PileupMitigation}. %CHS paper 
+% https://cms-jet.github.io/JMEDAS/02-Pileup_jetID
+
+Next, the \antikt algorithm is used to reconstruct jets by clustering the remaining PF candidates \cite{antikt}. %antikt paper
+First, the distances between objects are calculated using two metrics. 
+The distance between two objects $i, j$ is defined as 
+\begin{equation}
+	d_{ij} = min(p_{Ti}^{-2}p_{Tj}^{-2})\frac{\Delta_{ij}^{2}}{R^2}
+\end{equation}
+where $\Delta_{ij}^{2} = (y_i - y_j)^2 + (\phi_i - \phi_j)^2$.
+The distance between object $i$ and the beamline $B$ is defined as
+\begin{equation}
+	d_{iB} = p_{Ti}^{-2} .
+\end{equation}
+The cone size $R$ is chosen to be 0.4. 
+Using these distances, the \antikt algorithm clusters objects into jets with the following steps:  
+\begin{enumerate}
+	\item Calculate $d_{ij}$ and $d_{iB}$, looping through all objects. 
+	\item Identify the smallest calculated distance. 
+	\item If the smallest distance is between two objects, they are clustered into a single new object. 
+	If the smallest distance is instead between a object and the beamline, then the object is identified as a jet and is removed from further clustering.
+\end{enumerate}
+These steps are repeated until all objects are clustered and identified as jets. 
+Using the \antikt algorithm, particles with lower \pt tend to cluster with nearby particles with larger \pt. As a result, large \pt particles cluster with nearby particles and produce conical jets with radius $R=0.4$. 
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.7\columnwidth]{bjet.png}
+	\caption{Diagram of the components of a b-tagged jet, including the displaced secondary vertex (SV) relative to the primary vertex (PV) and the corresponding impact parameter \cite{heavyjets}.}
+	\label{fig:bjet}
+\end{figure}
+
+Jets containing b quarks have a few unique features used for identification:
+\begin{enumerate}
+	\item Hadrons containing b quarks have a long enough lifetime to travel up to one centimeter in the detector before decaying. This produces a secondary vertex that is displaced from the PV. 
+	The distance between the PV and the displaced tracks at their points of closest approach is called the impact parameter, as seen in Figure \Ref{fig:bjet}
+	\item B quarks have a larger mass than lighter quarks and gluons, and as a result, typically have larger \pt relative to the jet axis.
+	\item Approximately 20\% of hadrons containing a b quark contain an electron or muon in the decay of the hadron.
+\end{enumerate}
+These unique features of b quarks along with hundreds of variables from the event including jet kinematics, tracks, and secondary vertex kinematics are used by the DeepJet algorithm to identify jets originating from b quarks \cite{DeepJet}. All jets that contain at least one b hadron are identified as a b-tagged jet. 
+All other jets are identified as c-tagged jets, which originate from charm quarks, or as light jets, which originate from gluons or up, down, and strange quarks \cite{heavyjets}.
+

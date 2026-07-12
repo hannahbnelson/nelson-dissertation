@@ -1,0 +1,15 @@
+# Fdb version 4
+["pdflatex"] 1779385842.9523 "Introduction.tex" "Introduction.pdf" "Introduction" 1779385843.36171 2
+  "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
+  "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm" 1136768653 1328 c834bbb027764024c09d3d2bf908b5f0 ""
+  "/usr/local/texlive/2025/texmf-dist/web2c/texmf.cnf" 1739380943 42148 61becc7c670cd061bb319c643c27fdd4 ""
+  "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1741450574 3345740 46b66fdb0378f7bf5921b5eabf1762b8 ""
+  "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
+  "FeynmanDiagrams/SM_ggttbar.tex" 0 -1 0 ""
+  "Introduction.aux" 1779377112.06371 1619 6b0dc4e3be230cb1fcc58df48b66c0e4 "pdflatex"
+  "Introduction.tex" 1779384808.31916 7769 673bfee5fbad4357ec69180619c9a746 ""
+  (generated)
+  "Introduction.aux"
+  "Introduction.log"
+  "Introduction.pdf"
+  (rewritten before read)

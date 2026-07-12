@@ -1,0 +1,55 @@
+\chapter{Introduction}\label{ch:Intro}
+
+The SM has been directly tested to great precision at the Large Hadron Collider (LHC) using proton-proton collisions up to a center of mass of 13.6 TeV. While many advancements have been made at the LHC, there has not been a discover of a fundamental particle since the Higgs boson discovery in 2012. This naturally leads to the question, what if new physics is beyond the reach of direct detection at the current energy of the LHC? There is no reason a priori to think new physics is directly producible with the current experimental setup. 
+If new physics exists beyond the current energy level, it may be possible to indirectly observe the effects of physics at higher energies in current experimental data. 
+
+EFT is a framework to indirectly search for evidence of new physics beyond the reach of direct detection by looking for the effects of higher energy new physics on lower energy interactions. 
+SMEFT treats the SM Lagrangian as the lowest order in a series expansion of higher dimensional operators which are built from SM fields.
+The strength of the operators is described by the Wilson Coefficients (WCs). The energy scale for which the EFT model is valid is given by $\Lambda$. 
+By construction, if all WC equal zero, then the SM Lagrangian is recovered. 
+As will be discussed in Chapter \ref{ch:Theory}, minimal requirements are placed on the EFT operators such that they obey the same symmetries as the SM fields. In this way, the SMEFT framework assumes that the SM Lagrangian correctly describes the physics which is light enough to be produced on-shell in current experiments. 
+In general, EFT is a very versatile and powerful approach 
+% flexible? general?  
+to search for new physics as it allows the effects of new physics to be modeled without needing to define specific new particles or interactions. The mathematical formulation of the EFT framework is described in detail in Chapter \ref{ch:Theory}. 
+
+% https://atlas.cern/Updates/Briefing/Single-Top-EFT
+% https://arxiv.org/pdf/1010.6304
+% https://physics.osu.edu/news/using-top-quarks-probe-natures-secrets
+This analysis specifically focuses on the dilepton final state of top quark pair production. The top quark has the largest mass of the quarks, where its mass is close to the EW symmetry breaking scale and has the strongest coupling to the Higgs Boson. It is also the only quark which decays instead of hadronizing in the detector which makes it a very clean experimental signature. 
+Many EFT operators grow with energy, making the top quark a good candidate for EFT searches. Many new physics models predict the top quark to play a unique roll in new physics. 
+This analysis focusus on the top quark sector, specifically top quark pair production. The dielpton final state of top quark pair production is chosen since the backgrounds can be tightly constrained, resulting in a very clean final state topology. The Feynman diagrams for the main production modes of top quark pair production are shown in Figure \ref{fig:SMttbar}. 
+
+% \begin{figure}[!ht]
+%     \centering
+%     \input{FeynmanDiagrams/SM_ggttbar} 
+%     \caption{Feynman Diagrams for SM \ttbar production}
+%     \label{fig:SMttbar}
+% \end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    % add [] right after subloat to add labels (a), (b), (c) automatically 
+    % optionally add in subfigure labels there
+    \subfloat{
+        \resizebox{0.3\columnwidth}{!}{\input{FeynmanDiagrams/SM_ggttbar}}
+    }
+    \hfill
+    \subfloat{
+        \resizebox{0.3\columnwidth}{!}{\input{FeynmanDiagrams/SM_ggttbar_tchan}}
+    }
+    \subfloat{
+        \resizebox{0.3\columnwidth}{!}{\input{FeynmanDiagrams/SM_qqttbar}}
+    }
+    \caption{Example Feynman diagrams contributing to SM \ttbar production.}
+    \label{fig:SMttbar}
+\end{figure}
+
+All dimension six EFT operators which affect top quark pair production are studied, 14 operators involving a four fermion vertex, and one operator which affects the top coupling to the gluon. In total, 15 operators are studied which corresponds to 16 WC. 
+% the chromomagnetic dipole moment dipole operator of the top quark
+Ultimately, this analysis aims to measure the values of the WC which best fit the experimental data. 
+This is accomplised by choosing a kinematic distribution which is sensitive to EFT operators, and comparing the number of events in each bin predicted by the EFT model with the number of events observed in data. The predicted number of events is parameterized as a function of the WC values. After this, a likelihood fit is performed to determine the values of the WC that maximize the probability of observing the expected number of events. Additionally, the Confidence Intervals (CI) for each WC are extracted. 
+If the value of zero for the WC lies inside the CI, then the EFT model is consistent with the SM. If there is deviation from zero, there is some evidence for new physics.
+
+** determine the most likely values for the WC which match current experimental data 
+
+The thesis is organized as follows. Chapter 2 explains the theoretical concepts of the SM and the EFT Framework as well as how the the EFT coefficients are parameterized to search for new physics. Chapter 3 describes the experimental setup of the LHC and the Compact Muon Solenoid (CMS) detector. Chapter 4 describes the data and simulated Monte Carlo samples used in the analysis. Chapter 5 explains how the detector signals are identified and reconstructed as particles to produce a global reconstruction of proton-proton collision events. The particle and event selections used to identify dilepton \ttbar events is described in Chapter 6. Chapter 7 describes the corrections applied to simulated Monte Carlo datasets to improve agreement with data. The systematic uncertainties present in the analysis and how they are quantifed are described in Chapter 8. Chapter 9 explains the statistcal methods used to determine the best fit values of the WC and associated Confidence Intervals. The results of the analysis are the discussed in Chapter 10. Finally, Chapter 11 provides a summary and conclusion for the thesis.

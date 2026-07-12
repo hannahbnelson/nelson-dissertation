@@ -1,0 +1,6 @@
+DJR_largeWC values: 
+large_rwgt = {'cQd1':3, 'ctj1':4, 'cQj31':2, 'ctj8':6, 
+           'ctd1':4, 'ctd8':3, 'ctGRe':2, 'ctGIm':-2,
+           'cQj11':3, 'cQj18':2, 'ctu8':3, 'cQd8':6,
+           'ctu1':1, 'cQu1':3, 'cQj38':5, 'cQu8':8,
+            }

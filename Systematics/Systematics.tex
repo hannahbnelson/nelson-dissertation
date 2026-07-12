@@ -1,0 +1,136 @@
+\graphicspath{{Systematics/figures/}}
+\chapter{Systematics}\label{ch:Syst}
+This chapter describes the various sources of uncertainties relevant to this analysis. 
+Each correction from Chapter \Ref{ch:Corr} has an associated uncertainty. There are a number of additional systematic uncertainties from experimental and theoretical sources that are also included in this analysis. There are two different types of systematics: rate and shape. 
+Rate uncertainties only impact the overall normalization without altering the kinematic distributions. 
+Shape uncertainties instead affect not only the overall yields, but also the shape of kinematic distributions.
+Systematic uncertainties are incorporated in the statistical analysis using nuisance parameters, which will be described in Chapter \Ref{ch:Stats}. 
+
+For each shape systematic, the underlying parameter is varied to quantify the effect of the uncertainty on the distribution used for the statistical analysis. 
+The up and down variations are constructed as histograms with the same binning as the nominal distribution.
+Unless otherwise noted, all systematic uncertainties are correlated across all processes and all data-taking years. 
+The uncertainty on the EFT parameterization is neglected. This is motivated by previous studies which showed that the EFT effects on the systematic shapes are much smaller than what the statistical analysis is sensitive to, and therefore the effect is negligible \cite{JetMatchingEFT}.   
+
+\section{Rate Systematics}
+\subsection{Luminosity}
+The uncertainty on the luminosity measurement of Run 2 data (2016-2018) is applied as a constant 1.6\% \cite{LumiPOG}.
+\cite{L1Prefire}.
+\subsection{Theoretical Cross Sections}
+Each process is normalized by the most precisely calculated cross section available. The \ttbar cross section has an uncertainty of 5\%. The $tW$ cross section has an uncertainty of 10\%. The DY cross section is given a larger uncertainty of 20\% to account for the known mis-modelling of PU in these samples, which negatively impacts the normalization of these samples. The remaining processes are given a total uncertainty of 25\%.  
+
+\section{Shape Systematics from Theory}
+A number of systematic uncertainties related to theory parameters used to generate MC events are considered, as outlined below. 
+% https://arxiv.org/pdf/1510.03865 eq 10 
+% https://arxiv.org/pdf/2203.05506 section 6.3.2
+% https://cms-generators.docs.cern.ch/useful-tools-and-links/HowToPDF/?h=hessian#scale-and-pdf-information-stored-as-event-weights
+\subsection{Parton Distribution Function}
+The uncertainty for the choice of parton distribution function (PDF) used in MadGraph is derived using the NNPDF3.1PDF PDF set provided in NanoAOD. For every event, the nominal PDF value is available, along with 102 PDF variations 
+% relative to the nominal. 
+First, a histogram containing the weights for each PDF variation is produced, where the WC values are evaluated at the SM and the event weight is scaled by the PDF variation. The event weight for a PDF variation $k$ is 
+\begin{equation}
+	\text{weight} = \text{(event weight @ SM)} \times (w_k) \times \frac{sow}{sow_k}
+\end{equation}
+where $w_k$ is the PDF variation value, $sow$ is the usual sum of weights of the sample at the SM, and $sow_k$ is the sum of weights of the sample with PDF variation $k$ applied. This normalization removes the overall normalization effect from the PDF variations, leaving only the shape of the uncertainty. 
+% relative to the cross section the sample is normalized to. 
+After the histograms for the PDF variations are produced, the total uncertainty for each variation is calculated per bin as
+\begin{equation}
+	\sigma_{PDF} = \sqrt{\sum_{k=1}^{N}(Y^k-Y^0)^2}	
+\end{equation}
+where $Y^k$ is the total yield of the bin of variation $k$ and $Y^0$ is the total yield of the bin with the nominal PDF variation applied. This uncertainty per bin is then used to create a symmetric shape systematic \cite{PDF4LHC}.  
+
+\subsection{hdamp}
+% https://link.springer.com/article/10.1140/epjc/s10052-025-14097-x
+% https://cds.cern.ch/record/2800507/files/2201.03517.pdf
+The $h_{damp}$ parameter controls the matching of the Matrix Element and parton shower particles in Pythia. It is used in a damping function which modifies the first emission from the hard process and radiation at high \pt. 
+% damping function D = hdamp^2 / (pt^2 + hdamp^2)
+The default value for $h_{damp}$ is set to $1.379*m_{top}$. To find the uncertainty, the value of $h_{damp}$ is varied up and down. 
+% up: hdamp=2.305mt, down: hdamp=0.8738mt
+However, since this variation has to be done at the MC generation level and the variation effects the kinematics of an event, dedicated MC samples for the variations are typically needed to derive an uncertainty. Instead, the deep neural network using classification for tuning and reweighting (DCTR) method was performed by the CMS Collaboration. A neural network classifier is trained to distinguish between the nominal MC sample and MC samples where $h_{damp}$ has been varied. The classifier output is then converted into an event weight that reweights the original sample to match the variation \cite{DCTR}. The trained model is used in this analysis to extract the event weights which transform the \ttbar MC sample to the up and down variations of $h_{damp}$.
+
+\subsection{Parton Shower}
+The uncertainty on initial and final state radiation effects is assessed by varying the energy scale used to evaluate $\alpha_s$ in the parton shower simulation. 
+The scales are varied up by a factor of 2 and down by a factor of 0.5. Similar to the PDF uncertainty, the variations of these normalizations are adjusted by $sow/sow_{\text{variation}}$ such that the uncertainty does not include the overall change in the normalization from the variation \cite{TopSyst}. ISR and FSR variations are treated as separate systematics, and are correlated for all processes. 
+
+\subsection{Renormalization and Factorization Scales}
+% https://pdg.web.cern.ch/pdg/2020/reviews/rpp2020-rev-qcd.pdf - page 6 esp
+The renormalization ($\mu_R$) and factorization ($\mu_F$) scales are unphysical scales included in perturbative QCD calculations. 
+The renormalization scale is associated with the strong coupling constant and $\mu_F$ sets the scale at which the parton distribution function is evaluated.
+% $\mu_R$ determines the value of the running coupling $\alpha_s(\mu_R^2)$ in QCD. 
+% The factorization scale ($\mu_F$) sets the scale at which parton distribution function is evaluated. 
+The find the uncertainty on these scales, $\mu_R$ and $\mu_F$ are varied up by a factor of 2 and down by a factor of 0.5. These uncertainties are varied independently such that $\mu_R$ is varied up and down while $\mu_F$ is held constant, and separately $\mu_F$ is varied and $\mu_R$ is held constant. Similar to the PDF uncertainty, the variations of these normalizations are adjusted by $sow/sow_{\text{variation}}$ such that the uncertainty does not include the overall change in the normalization from the variation \cite{TopSyst}. 
+
+\subsection{Top $p_T$ reweighting uncertainty}
+Usually, the theory uncertainties are assumed to cover any uncertainty associated with top \pt reweighting. However, in this analysis, it was observed that even taking into account the theory uncertainties on the \ttbar EFT sample, there was disagreement between the LO EFT sample and the NLO Powheg sample for some bins in the \mllbb distribution after all top \pt reweighting was applied. To ensure that this discrepancy is covered by systematic uncertainty, an additional systematic uncertainty was derived for the \mllbb distribution. The effect of this uncertainty can be seen in Figures \ref{fig:LOtoNLO_em}, \ref{fig:LOtoNLO_ee}, and \ref{fig:LOtoNLO_mm}. The left column of plots shows the reweighted LO EFT and NLO Powheg samples where the total theory uncertainty for the LO EFT sample is denoted with the hatched error bar. The right column of plots shows the total uncertainty with the additional "LOtoNLO" uncertainty added. For the likelihood fit, this additional uncertainty is treated as separate for the 2 jet versus $\geq 3$ jet event channels. 
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.40\columnwidth]{LOtoNLOcorr/em_2b_2j_uncorrected.pdf}
+	\includegraphics[width=0.40\columnwidth]{LOtoNLOcorr/em_2b_2j_corrected.pdf} \\
+	\includegraphics[width=0.40\columnwidth]{LOtoNLOcorr/em_2b_3j_uncorrected.pdf}
+	\includegraphics[width=0.40\columnwidth]{LOtoNLOcorr/em_2b_3j_corrected.pdf}
+	\caption{The \emu channels are plotted. The EFT LO sample (blue) and the NLO Powheg sample (orange) are plotted with all top \pt reweighting applied. The left column of plots shows the total theory uncertainty for the EFT sample. The right column of plots shows the total uncertainty with the additional "LOtoNLO" uncertainty included.}
+	\label{fig:LOtoNLO_em}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.40\columnwidth]{LOtoNLOcorr/ee_2b_2j_uncorrected.pdf}
+	\includegraphics[width=0.40\columnwidth]{LOtoNLOcorr/ee_2b_3j_uncorrected.pdf}\\
+	\includegraphics[width=0.40\columnwidth]{LOtoNLOcorr/ee_2b_2j_uncorrected.pdf}
+	\includegraphics[width=0.40\columnwidth]{LOtoNLOcorr/ee_2b_3j_uncorrected.pdf}
+	\caption{The \ee channels are plotted. The EFT LO sample (blue) and the NLO Powheg sample (orange) are plotted with all top \pt reweighting applied. The left column of plots shows the total theory uncertainty for the EFT sample. The right column of plots shows the total uncertainty with the additional "LOtoNLO" uncertainty included.}
+	\label{fig:LOtoNLO_ee}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.40\columnwidth]{LOtoNLOcorr/mm_2b_2j_uncorrected.pdf}
+	\includegraphics[width=0.40\columnwidth]{LOtoNLOcorr/mm_2b_3j_uncorrected.pdf}\\
+	\includegraphics[width=0.40\columnwidth]{LOtoNLOcorr/mm_2b_2j_uncorrected.pdf}
+	\includegraphics[width=0.40\columnwidth]{LOtoNLOcorr/mm_2b_3j_uncorrected.pdf}
+	\caption{The \mm channels are plotted. The EFT LO sample (blue) and the NLO Powheg sample (orange) are plotted with all top \pt reweighting applied. The left column of plots shows the total theory uncertainty for the EFT sample. The right column of plots shows the total uncertainty with the additional "LOtoNLO" uncertainty included.}
+	\label{fig:LOtoNLO_mm}
+\end{figure}
+
+
+\FloatBarrier
+\section{Shape Systematics from Experimental Sources}
+\subsection{Pileup}
+As described in Section \ref{subsec:PUcorr}, the PU in data is calculated using the measured luminosity and the total inelastic cross section. The uncertainty on the PU correction is found by varying the total inelastic proton-proton collision cross section, which for Run 2 is 69.2 mb with an uncertainty of 4.6\% \cite{PUuncert}. 
+
+\subsection{L1 Prefire}
+The uncertainty on the L1 Prefire correction (Section \ref{subsec:L1Prefire}) is derived by varying the probabilities used to calculate the SF up and down by 20\%. This uncertainty is added in quadrature with the statistical uncertainty associated with the prefiring map which is used to identify effected regions of the detector. \cite{L1Prefire}.
+
+\subsection{Lepton ID}
+There are systematic uncertainties associated with each of the lepton ID SF discussed in Section \ref{subsec:LepIDSF}.
+The uncertainty of the electron HEEP ID is found for the ECAL barrel and endcap separately. In the ECAL barrel for an electron with \pt less than 100 GeV, the uncertainty is 1\%. In the barrel for \pt 100 GeV or greater, the uncertainty scales linearly as a function of \pt such that at 1 TeV, the uncertainty is 3\%. In the endcap for \pt less than 100 GeV, the uncertainty is 2\%. For \pt greater than 100 GeV but less than 300 GeV, the uncertainty scales linearly as a function of \pt such that at 300 GeV the uncertainty is 5\%. For \pt greater than 300 GeV, the uncertainty is a constant 5\%. The uncertainty on the electron reconstruction SF is provided by the EGamma POG \cite{EGammaSF}. The uncertainties on the electron HEEP ID SF and the electron RECO ID are treated as independent systematics as they are not correlated. The muon ID systematic is the combination of uncertainties on the muon tracking, reconstruction, and ID SFs. The muon isolation uncertainty is treated as a separate systematic as it is not correlated with the other muon uncertainties. All uncertainties for the muon SF are provided by the Muon POG \cite{MuonPOGSF}.  
+
+\subsection{Trigger}
+The uncertainty on the trigger efficiency for \ee events(Section \ref{subsec:TrigSFee}) is based on the statistical uncertainty in the measurement of the efficiency.
+The total uncertainty for the SF is calculated by propagating the error assuming the uncertainties for both electrons are uncorrelated. 
+The uncertainty on the efficiencies used to calculate the trigger SF for \emu events (Section \ref{subsec:TrigSFm}) are provided by the Muon POG. The total uncertainty for the SF is calculated by propagating the error on each efficiency in the SF calculation. For \mm events, the uncertainty for each efficiency is provided by the Muon POG. The total uncertainty for the SF is calculated by propagating the error in the following way: the uncertainties of the two MC efficiencies are treated as fully correlated, the uncertainties of the two data efficiencies are treated as fully correlated, and the MC and data efficiencies are treated as uncorrelated with respect to each other. The trigger SF systematic is treated as a single systematic uncertainty across all event channels.
+
+\subsection{Jet Energy Corrections}
+There are many uncertainties associated with the JES and JER corrections described in Section \ref{subsec:Corr-Obj-JERC}. 
+For the jet energy corrections, there are 30 systematics, each corresponding to a different source. Each systematic is constructed using variations of each uncertainty provided by the JERC POG by first calculating scaling factors 
+\begin{align}
+	c^{up}_{JES} = 1 + \text{shift} && c^{down}_{JES} = 1 - \text{shift}, 
+\end{align}
+and then applying these to the jet \pt and mass as 
+\begin{align}
+	(p_T^{var})_{JES} = c^{var}_{JES}\times(p_T)_{JES}  && m^{var}_{JES} = c^{var}_{JES}\times m_{JES}. 
+\end{align}
+
+Additionally, a systematic for JER is derived for each year by varying the smearing that is applied. In total there are 34 systematic uncertainties from jet corrections \cite{JECuncert}.
+
+\subsection{Met Unclustered Energy}
+The uncertainty on the MET unclustered energy is found using the variations stored in NanoAOD in x and y coordinates. First, the x and y components of the MET are both varied up, and the \pt and $\phi$ are calculated using the modified values. Then, the x and y components of the MET are both varied down and the \pt and $\phi$ are recalculated. These up and down variations are then used as the shape systematic for the MET unclustered energy \cite{TopJME}.
+
+\subsection{b-tagging}
+The b-tagging SFs (Section \ref{subsec:btagSF}) are different for heavy jets (b, c) and light jets so the systematic uncertainty is treated independently for these two cases.
+For both heavy jets and light jets, there is a systematic uncertainty which treats the variations across years as correlated and systematic uncertainties which treat the years as uncorrelated.
+In total, there are 10 systematics for the b-tagging SFs \cite{BTVPOG, heavyjets}.
+
+\subsection{Jet PU ID}
+The up and down variations of the jet PU ID SF (\ref{subsec:JetPUId}) account for the uncertainties on the measured MC and data efficiencies of classifying jets as pileup or non-pileup jets. The variations are provided by the JetMET POG and are applied in the same way as the nominal SF, as a product of the variation for each jet with \pt less than 50 GeV \cite{JetPUID}.
+

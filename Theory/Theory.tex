@@ -1,0 +1,180 @@
+\chapter{Theory}\label{ch:Theory}
+
+This chapter discusses the theoretical basis for the analysis. First, the basics of the Standard Model are discussed in Section \ref{sec:Theory-SM}. A general description of Effective Field Theory (EFT) and the application of EFT in this analysis are provided in Section \ref{sec:Theory-EFT}. Finally, the way EFT is used to parameterize predictions from simulation to search for new physics is described in Section \ref{sec:Theory-Param}.  
+
+%%% Refs %%%
+% https://indico.cern.ch/event/1378665/contributions/5901998/attachments/2842245/4968590/EFT_intro_2024.pdf
+% https://indico.cern.ch/event/1378665/contributions/5901998/attachments/2842245/4968579/Martin_ND_EFTintro.pdf
+% https://rahulb.web.cern.ch/SMEFTviz.html
+
+\section{The Standard Model}\label{sec:Theory-SM} 
+The Standard Model (SM) is the mathematical formulation which describes all of the known fundamental particles and their interactions, excluding gravity. This includes quarks, leptons, the gauge bosons which mediate the strong, weak, and electromagnetic interactions, and the Higgs boson.
+
+The SM is a quantum field theory which has a local $SU(3)_c \times SU(2)_L \times U(1)_Y$ gauge symmetry. 
+% The corresponding coupling constants for the symmetries are labeled $g_s$, $g_W$ and $g_Y$ respectively.
+The Lagrangian can be written as the linear combination of four terms: 
+\begin{equation}\label{eq:SMLagrangian}
+     \mathcal{L}_{SM} =  \mathcal{L}_{\text{gauge}} + \mathcal{L}_{\text{fermions}} + \mathcal{L}_{\text{Yukawa}} + \mathcal{L}_{\text{Higgs}}. 
+\end{equation}
+% https://indico.cern.ch/event/1510985/contributions/6471018/attachments/3119563/5531647/Becher_HCP2025.pdf page 24
+In this equation, $\mathcal{L}_{\text{gauge}}$ contains the kinetic terms and self-interactions for the gauge bosons and can be written as
+\begin{equation}
+    \mathcal{L}_{\text{gauge}} = -\frac{1}{4} \left( B_{\mu\nu}B^{\mu\nu} + W^i_{\mu\nu}W^{i\mu\nu} + G^a_{\mu\nu}G^{a \mu\nu} \right). 
+\end{equation}
+The first term corresponds to the $U(1)_Y$ weak hypercharge gauge field, where $B_{\mu\nu}$ is the field strength tensor. 
+The second term corresponds to the $SU(2)_L$ weak isospin gauge fields, with the field strength tensor $W^i_{\mu\nu}$ where $i=\{1,2,3\}$. 
+The third term corresponds to the $SU(3)_c$ gauge fields, with the field strength tensor $G^a_{\mu\nu}$ where $a=\{1, ... 8\}$. 
+
+The fermion fields and how they transform under the SM gauge groups is provided in Table \ref{tab:SMfields}. For example, the left-handed quarks $Q$ transform as triplets under $SU(3)_c$, doublets under $SU(2)_L$, and have weak hypercharge $Y=1/6$. The right-handed up-type quark fields transform as triplets under $SU(3)_c$, singlets under $SU(2)_L$, and have weak hypercharge $Y=2/3$. Similarly, the transformations of the right-handed down-type quark fields $d_R$, the left-handed lepton fields $L$ and the right-handed lepton fields $e_R$ are provided in Table \ref{tab:SMfields}. The left-handed quark fields can be written as the doublet $Q = (u_L, d_L)^T$, and the left handed lepton can be written as the doublet $L=(\nu_L, e_L)^T$. The term $\mathcal{L}_{\text{fermions}}$ in Equation \ref{eq:SMLagrangian} contains the kinetic terms and gauge interactions of the fermion fields. 
+
+\begin{table}[h!]
+    \centering
+    \caption{Fermion Fields and Their Transformation Properties Under the SM Gauge Groups}
+    \label{tab:SMfields}
+    \begin{tabular}{c|l|c|c|c}
+        Field & \multicolumn{1}{c|}{Description} & \textbf{$SU(3)_c$} & \textbf{$SU(2)_L$} & \textbf{$U(1)_Y$} \\
+        \hline
+        $Q$ & left-handed quarks & 3 & 2 & 1/6 \\
+        $u_R$ & right-handed up-type quark & 3 & 1 & 2/3 \\
+        $d_R$ & right-handed down-type quark & 3 & 1 & -1/3 \\
+        $L$ & left-handed leptons & 1 & 2 & -1/2 \\
+        $e_R$ & right-handed leptons & 1 & 1 & -1 \\
+    \end{tabular}
+\end{table}
+
+The Higgs term in Equation \ref{eq:SMLagrangian} contains the kinetic and potential terms of the Higgs field, 
+\begin{equation}
+    \mathcal{L}_{\text{Higgs}} = |D_{\mu}H|^2 - \lambda(|H|^2-v^2)^2 ,
+\end{equation}
+where $D_{\mu}$ is the covariant derivative and the second term is the Higgs potential. 
+The Higgs field transforms as singlet under $SU(3)_c$, a doublet under $SU(2)_L$, and has weak hypercharge of $Y=1/2$.
+After electroweak symmetry breaking, the Higgs gains a nonzero vacuum expectation value which generates the masses of the $W^{\pm}$ and $Z$ bosons. The Yukawa term, $\mathcal{L}_{\text{Yukawa}}$, describes the interactions between the fermion fields and the Higgs field. After electroweak symmetry breaking, these terms generate the quark, electron, muon, and tau masses.
+
+\FloatBarrier
+\section{Standard Model Effective Field Theory}\label{sec:Theory-EFT}
+% https://indico.cern.ch/event/1378665/contributions/5901998/attachments/2842245/4968579/Martin_ND_EFTintro.pdf
+Effective Field Theory (EFT) provides a framework to describe the behavior of new physics in a fairly model independent manner, as introduced in Chapter \ref{ch:Intro}. Standard Model Effective Field Theory (SMEFT) treats the SM Lagrangian as the lowest order term in an series expansion in $(E/\Lambda)$, where $E$ is the energy in the process and $\Lambda$ is the energy scale of new physics. The higher order terms in the expansion are constructed as products of SM fields and their derivatives. The strength of the new operators is characterized by dimensionless parameters called Wilson Coefficients (WCs). 
+The SMEFT Lagrangian can be written as 
+\begin{equation}
+    \mathcal{L}_{SMEFT} = \mathcal{L}_{SM} + \sum_{d, i} \frac{c_i^{(d)}}{\Lambda^{d-4}} O_i^{(d)}
+\end{equation}
+where $\mathcal{L}_{SM}$ is the SM Lagrangian from Equation \ref{eq:SMLagrangian}, $O_i^{(d)}$ are the EFT operators, and $c_i^{(d)}$ are the WCs. 
+
+\newpage
+Each subsequent dimension of operators is suppressed by an additional power of $\Lambda$ to ensure each term in the Lagrangian is mass-dimension four. As a consequence of this suppression, lower dimension operators are expected to produce the largest deviations compared to the SM, while higher orders are expected to contribute smaller deviations.
+The SMEFT framework assumes the that SM Lagrangian correctly describes physics at energies $E << \Lambda$. By construction, if all WC are set to zero, the SM Lagrangian is recovered.
+
+For this analysis, only operators which conserve both baryon number and lepton number are considered. Since all odd-dimension operators violate this requirement, they are excluded \cite{EFT_2013}, leaving dimension-six operators as the leading EFT contributions which are considered for this analysis. The Warsaw basis is used to represent the dimension-six operators, in which the EFT operators are invariant under the SM $SU(3)_c \times SU(2)_L \times U(1)_Y$ gauge symmetry \cite{WarsawBasis}. Using this basis, there are 2499 dimension-six operators. 
+% Only considering operators which conserve lepton and baryon number and assuming flavor universality, the number of dimension-six operators reduces to 59 \cite{NumEFTOps}. 
+
+The SMEFTsim software package is used to include the effects of EFT operators in Monte Carlo simulation \cite{SMEFTsim_package, SMEFTsim_guide}. 
+For this analysis, the topU3l model from SMEFTsim is utilized, which imposes the following requirements: 
+\begin{enumerate}
+    % \normalspacing
+    \item Operators are invariant under the $SU(3)_c \times SU(2)_L \times U(1)_Y$ gauge symmetry. 
+    \item Operators must conserve lepton and baryon number. 
+    \item The first two generations of quarks and the third generation of quarks are described by independent fields. The first two generations are denoted $(q_p, u_p, d_p)$ with $p={1,2}$ for left handed quarks, up-type right handed and down-type right handed respectively. The third generation quarks are denoted as $(Q, t, b)$ for left handed quarks, the right-handed top quark field, and the right-handed bottom quark field respectively. 
+    \item The symmetry $U(2)^3 = U(2)_q \times U(2)_u \times U(2)_d$ is imposed, under which the light quarks transform independently from the heavy quarks. Under this symmetry, the light quark fields transform as  
+        \begin{align}
+            q \longmapsto \Omega_q q, &&   u \longmapsto \Omega_u u, && d \longmapsto \Omega_d d
+        \end{align}
+    and $Q, t, b$ are unchanged.
+    \item The CKM matrix is set to unity, so quark mixing is neglected. 
+\end{enumerate}
+There is an additional symmetry imposed in the SMEFTsim topU3l model which affects the way the lepton fields transform. Since the operators considered in this analysis do not involve leptons, this symmetry is not relevant.  
+
+The dimension-six EFT operators which affect top quark pair production are studied in this analysis: fourteen operators that modify four-quark vertices and one operator that modifies the top coupling to the gluon. In total, fifteen operators are studied, corresponding to sixteen WCs. 
+All other WCs are set to their SM value of zero. The complete list of operators, their definitions, and corresponding WC names are provided in Table \ref{tab:operators}. The WC naming scheme of the frequently used dim6top model is also provided for comparison \cite{dim6top}.
+\begin{table} %[h]
+    \centering
+    \caption{Operators and Wilson Coefficients}
+    \label{tab:operators}
+    \begin{tabular}{c|c|c|c|c} %|c|c|c|c|c|
+        % \hline 
+        \textbf{Operator} & \textbf{Definition} & \textbf{WC} & \textbf{SMEFTsim} & \textbf{dim6top}\\
+        \hline %\hline 
+        \multirow{2}{*}{$Q_{tG}$} & \multirow{2}{*}{$(\bar{Q}\sigma^{\mu\nu}T^{a}u)\tilde{H}G^{a}_{\mu\nu}$} & Re $C_{tG}$ & ctGRe & -ctG\\
+        &  & Im $C_{tG}$ & ctGIm  & -ctGI\\ \hline %6a
+        $Q^{(1,1)}_{Qq}$ & $(\bar{Q}\gamma_{\mu}Q)(\bar{q}\gamma^{\mu}q)$                               & $C^{(1,1)}_{Qq}$ & cQj11 & cQq11 \\ \hline %8a
+        $Q^{(1,8)}_{Qq}$ & $(\bar{Q}T^{a}\gamma_{\mu}Q)(\bar{q}T^{a}\gamma^{\mu}q)$                     & $C^{(1,8)}_{Qq}$ & cQj18 & cQq18 \\ \hline %8a
+        $Q^{(3,1)}_{Qq}$ & $(\bar{Q}\sigma^{i}\gamma_{\mu}Q)(\bar{q}\sigma^{i}\gamma^{\mu}q)$           & $C^{(3,1)}_{Qq}$ & cQj31 & cQq13 \\ \hline %8a
+        $Q^{(3,8)}_{Qq}$ & $(\bar{Q}\sigma^{i}T^{a}\gamma_{\mu}Q)(\bar{q}\sigma^{i}T^{a}\gamma^{\mu}q)$ & $C^{(3,8)}_{Qq}$ & cQj38 & cQq83 \\ \hline %8a
+
+        $Q^{(1)}_{tu}$ & $(\bar{t}\gamma_{\mu}t)(\bar{u}\gamma^{\mu}u)$             & $C^{(1)}_{tu}$ & ctu1 & ctu1 \\ \hline %8b
+        $Q^{(1)}_{td}$ & $(\bar{t}\gamma_{\mu}t)(\bar{d}\gamma^{\mu}d)$             & $C^{(1)}_{td}$ & ctd1 & ctd1 \\ \hline %8b
+        $Q^{(1)}_{qt}$ & $(\bar{q}\gamma_{\mu}q)(\bar{t}\gamma^{\mu}t)$             & $C^{(1)}_{qt}$ & ctj1 & ctq1 \\ \hline %8c
+        $Q^{(1)}_{Qu}$ & $(\bar{Q}\gamma_{\mu}Q)(\bar{u}\gamma^{\mu}u)$             & $C^{(1)}_{Qu}$ & cQu1 & cQu1 \\ \hline %8c
+        $Q^{(1)}_{Qd}$ & $(\bar{Q}\gamma_{\mu}Q)(\bar{d}\gamma^{\mu}d)$             & $C^{(1)}_{Qd}$ & cQd1 & cQd1 \\ \hline %8c
+
+        $Q^{(8)}_{tu}$ & $(\bar{t}T^{a}\gamma_{\mu}t)(\bar{u}T^{a}\gamma^{\mu}u)$   & $C^{(8)}_{tu}$ & ctu8 & ctu8 \\ \hline %8b
+        $Q^{(8)}_{td}$ & $(\bar{t}T^{a}\gamma_{\mu}t)(\bar{d}T^{a}\gamma^{\mu}d)$   & $C^{(8)}_{td}$ & ctd8 & ctd8 \\ \hline %8b
+        $Q^{(8)}_{qt}$ & $(\bar{q}T^{a}\gamma_{\mu}q)(\bar{t}T^{a}\gamma^{\mu}t)$   & $C^{(8)}_{qt}$ & ctj8 & ctq8 \\ \hline %8c
+        $Q^{(8)}_{Qu}$ & $(\bar{Q}T^{a}\gamma_{\mu}Q)(\bar{u}T^{a}\gamma^{\mu}u)$   & $C^{(8)}_{Qu}$ & cQu8 & cQu8 \\ \hline %8c
+        $Q^{(8)}_{Qd}$ & $(\bar{Q}T^{a}\gamma_{\mu}Q)(\bar{d}T^{a}\gamma^{\mu}d)$   & $C^{(8)}_{Qd}$ & cQd8 & cQd8 \\  %8c        
+    \end{tabular}
+\end{table}
+
+These operators can modify top quark pair production in many ways. The $Q_{tG}$ operator modifies the top coupling with the gluon. Some examples of Feynman diagrams including the $Q_{tG}$ operator are provided in the top row of Figure \ref{fig:EFTttbar}. All of the remaining operators are four-quark operators, which modify a four-fermion vertex as seen in Figure \ref{fig:EFTttbar}. Additional examples of Feynman diagrams with the insertion of a four-quark EFT vertex are shown in the bottom row of Figure \ref{fig:EFTttbar}.  
+The operators containing an "8" in the superscript of the operator name are color octets, while the operators containing a "1" in the superscript are color singlets. 
+%% Color Octets %%
+% - do interfere with the qqbar \rightarrow g \rightarrow ttbar amplitude since the color structure IS the same
+%% Color singlets %%
+% - do no interfere with qqbar \rightarrow g \rightarrow ttbar amplitude since the color structure is NOT the same 
+% - can still interfere with EW top production, loop contribtuions, and NLO corrections. 
+% https://arxiv.org/pdf/1008.3869
+
+\begin{figure}[htbp]
+    \centering
+    % add [] right after subloat to add labels (a), (b), (c) automatically 
+    % optionally add in subfigure labels there
+    \subfloat{
+        \resizebox{0.25\columnwidth}{!}{\input{FeynmanDiagrams/EFT_ggttbar2}}
+    }
+    \hfill
+    \subfloat{
+        \resizebox{0.3\columnwidth}{!}{\input{FeynmanDiagrams/EFT_ggttbar}}
+    }
+    \hfill
+    \subfloat{
+        \resizebox{0.3\columnwidth}{!}{\input{FeynmanDiagrams/EFT_ggttbar_tchan}}
+    }
+    \\
+    \subfloat{
+        \resizebox{0.25\columnwidth}{!}{\input{FeynmanDiagrams/EFT_ppttbar}}
+    }
+    \hfill
+    \subfloat{
+        \resizebox{0.3\columnwidth}{!}{\input{FeynmanDiagrams/EFT_qgttbarq}}
+    }
+    \hfill
+        \subfloat{
+        \resizebox{0.3\columnwidth}{!}{\input{FeynmanDiagrams/EFT_qqttbarg}}
+    }
+    \caption{Example Feynman diagrams containing EFT vertices (shown in red) which modify \ttbar production. The top row shows diagrams with an insertion of the $Q_{tG}$ operator. The bottom row shows diagrams corresponding to the insertion of a four-quark operator.}
+    \label{fig:EFTttbar}
+\end{figure}
+
+
+\FloatBarrier
+\section{Parameterizing New Physics}\label{sec:Theory-Param}
+% https://indico.fnal.gov/event/68174/contributions/316668/attachments/189158/261143/EFT_concepts%20for_experimental_analyses_2025.pdf
+To search for new physics, the SMEFTsim topU3l model is used to generate simulated Monte Carlo samples which include the effects of the sixteen WCs being studied. The details of the production of EFT samples will be described in Chapter \ref{ch:DataMC}. The number of events predicted by the EFT model is parameterized as a function of the WCs in the following manner. 
+First, the Matrix Element (ME) can be written as the linear combination 
+\begin{equation}\label{eq:ME_SMEFT}
+    \mathcal{M} = \mathcal{M}_{SM} + \sum_{i}\frac{c_i}{\Lambda^2}\mathcal{M}_i , 
+\end{equation}
+where $\mathcal{M}_{SM}$ is the SM ME, $c_i$ are the WCs, and $\mathcal{M}_i$ are the ME terms corresponding to the EFT operators. 
+The cross section is proportional to the ME squared, meaning the cross section depends quadratically on the WCs as
+\begin{equation}\label{eq:xsec_SMEFT}
+    \sigma \propto |\mathcal{M}|^2 \propto s_0 + \sum_{j}^{N}s_{1j}\frac{c_j}{\Lambda^2} + 
+                                                 \sum_{j}^{N}s_{2j}\frac{c_j^2}{\Lambda^4} + 
+                                                 \sum_{j \neq k}^{N}s_{3jk}\frac{c_j}{\Lambda^2}\frac{c_k}{\Lambda^2},
+\end{equation}
+where $s_{i}$ are called the EFT fit coefficients, and $N$ is the number of WCs. The first term, $s_0$, is the pure SM contribution to the cross section. The second term is the interference between the SM and individual operators, and is linear in WC. The last two terms are pure EFT terms, where the third is the quadratic contribution of individual operators, and the fourth is the quadratic interference between two operators. 
+
+The number of EFT fit coefficients needed to fully parameterize the cross section calculated with $N$ operators is
+\begin{equation}\label{eq:num_reweight}
+    K = \frac{N(N+1)}{2} + (N+1).
+\end{equation}
+For this analysis studying sixteen WCs, 153 EFT fit coefficients are needed. Chapter \ref{ch:DataMC} explains in detail how the fit coefficients are calculated for the EFT Monte Carlo samples. Knowing the EFT fit coefficients, the cross section is parameterized as a function of the WC values. Then, the WCs can be varied to modify the predicted number of events in a Monte Carlo sample. This parameterization is used to find the values of the WCs which best match data, as will be described in Chapters \ref{ch:Stats} and \ref{ch:Results}. 
+

@@ -1,0 +1,24 @@
+\graphicspath{{DataAndMonteCarlo/figures/}}
+\chapter{EFT Parameterization}\label{app:EFTparam}
+
+The remaining EFT plots discussed in Section \ref{subsec:DataMC-EFTval-EFT} are shown in Figure \ref{fig:app-1dquad}. 
+The SM cross section ($\sigma_{SM}$) is calculated using the EFT sample.
+Each WC is varied independently with all other WC set to zero. The EFT sample is reweighted to each value ($\text{WC}_i=-10, -7, -4, -2, -1, 1, 2, 4, 7, 10$) and the total cross section is found by summing all of the event weights. Using MadGraph, the cross section for the SM and each WC value is calculated. The ratio of the EFT cross section, $\sigma_{SMEFT}$, and the SM cross section, $\sigma_{SM}$, for the EFT sample and the individual MadGraph points are plotted and compared. This ratio represents the change in the cross section as a function of WC value. The EFT sample has good agreement with the dedicated MadGraph points for all WC values, confirming that the EFT parameterization encoded in the sample is reliable.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=0.31\columnwidth]{quad_plots/quad_1d_ctGIm.pdf} 
+	\includegraphics[width=0.31\columnwidth]{quad_plots/quad_1d_cQj11.pdf}
+	\includegraphics[width=0.31\columnwidth]{quad_plots/quad_1d_cQj18.pdf}\\
+	\includegraphics[width=0.31\columnwidth]{quad_plots/quad_1d_cQj38.pdf}
+	\includegraphics[width=0.31\columnwidth]{quad_plots/quad_1d_ctd8.pdf}
+	\includegraphics[width=0.31\columnwidth]{quad_plots/quad_1d_ctj8.pdf}\\
+	\includegraphics[width=0.31\columnwidth]{quad_plots/quad_1d_ctu1.pdf}
+	\includegraphics[width=0.31\columnwidth]{quad_plots/quad_1d_ctd1.pdf}
+	\includegraphics[width=0.31\columnwidth]{quad_plots/quad_1d_ctj1.pdf}\\
+	\includegraphics[width=0.31\columnwidth]{quad_plots/quad_1d_cQu1.pdf}
+	\includegraphics[width=0.31\columnwidth]{quad_plots/quad_1d_cQu8.pdf}
+	\includegraphics[width=0.31\columnwidth]{quad_plots/quad_1d_cQd8.pdf}
+	\caption{EFT parameterization cross section plots. The dedicated point is calculated by MadGraph. LO (sample1) and LO (sample2) are EFT samples. LO (sample2) corresponds to the settings used for this analysis.}
+	\label{fig:app-1dquad}
+\end{figure}

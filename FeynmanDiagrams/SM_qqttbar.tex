@@ -1,0 +1,26 @@
+\begin{tikzpicture}
+  \begin{feynman}
+    % Incoming quarks
+    \vertex (q)  at (-5,  1.5) {$q$};
+    \vertex (qb) at (-5, -1.5) {$\bar{q}$};
+    
+    % s-channel gluon vertices
+    \vertex (v1) at (-3.5, 0);
+    \vertex (v2) at (-1.5, 0);
+    
+    % Outgoing tops
+    \vertex (t)  at (0,  1.5) {$t$};
+    \vertex (tb) at (0, -1.5) {$\bar{t}$};
+    
+    \diagram*{
+      % Initial state q-qbar annihilation
+      (q)  -- [fermion] (v1),
+      (v1) -- [fermion] (qb), % Arrow points into the vertex for the anti-quark
+      % Intermediate s-channel gluon
+      (v1) -- [gluon] (v2),
+      % Final state ttbar production
+      (v2) -- [fermion] (t),
+      (tb) -- [fermion] (v2),
+    };
+  \end{feynman}
+\end{tikzpicture}

@@ -1,0 +1,299 @@
+\graphicspath{{DataToMcCorrections/figures/}}
+\chapter{Data to MC Corrections}\label{ch:Corr}
+
+MC simulated samples are used to model both the dilepton \ttbar signal and the background processes which are present in the signal region (SR) channels for this analysis. In order to be able to precisely search for signs of new physics, the simulated samples need to be as accurate as possible. However, there are known differences between simulation and data which come from modeling and reconstruction. To account for these differences, a variety of corrections are applied to MC samples. Section \Ref{sec:Corr-Weights} discusses corrections that modify the event yield. Section \Ref{sec:Corr-Obj} discusses corrections that modify the kinematics of particles in the event. Event channels orthogonal to the SR channels called Control Regions (CRs) are used to validate the corrections and are discussed in Section \Ref{sec:Corr-CR}. Each correction is varied up and down to derive a systematic uncertainty for that correction. The details about these uncertainties and others considered in this analysis will be described in Chapter \Ref{ch:Syst}.
+
+% https://twiki.cern.ch/twiki/bin/view/CMSPublic/TagAndProbe
+% https://cms-opendata-workshop.github.io/workshop-lesson-tagandprobe/aio/index.html
+% https://github.com/JanFSchulte/MuonHATS/blob/main/Exercise-4-Muon-Efficiencies.ipynb
+
+\section{Event Weight Corrections}\label{sec:Corr-Weights}
+The first type of correction is an event weight multiplier that modifies the contribution of an event to the total yield. Since event weight corrections are frequently a function of one or more kinematic variables, they can change the shape of a kinematic distribution due to the modification of event weights. % as a result of event weights changing
+However, since these corrections do not modify the kinematics of an event, applying an event weight multiplier does not change which events pass selections or which bin an event belongs to. 
+Event weight corrections come in three forms: efficiencies, scale factors, and reweighting corrections. 
+
+The tag and probe method is frequently used to estimate the efficiency of various IDs, reconstructions and selections in data or MC.
+Typically, the technique uses a well understood dilepton resonance, such as a Z boson decaying to two leptons. Events with two leptons are selected where one lepton has a very tight selection requirements applied, called the tag. The other lepton has looser requirements applied, called the probe.
+ The efficiency of the selection being measured is then calculated as
+\begin{equation}
+	\epsilon = \frac{\text{number of probe leptons passing the selection}}{\text{total number of probes in the dataset}}.
+\end{equation}
+
+A scale factor (SF) is defined as the ratio of the efficiency in data divided by the efficiency in MC, $\epsilon_{data}/\epsilon_{MC}$. 
+The various event weight corrections implemented in this analysis are described below. 
+
+\subsection{Lepton ID SF}\label{subsec:LepIDSF}
+% https://twiki.cern.ch/twiki/bin/viewauth/CMS/EgammaRunIIRecommendations#E_gamma_IDs
+% https://twiki.cern.ch/twiki/bin/viewauth/CMS/EgammaRunIIRecommendations#HEEPV7_0
+% https://muon-wiki.docs.cern.ch/guidelines/corrections/?h=trigger#high-pt-pt-200-gev
+% HEEP selection criteria: https://twiki.cern.ch/twiki/bin/view/CMS/HEEPElectronIdentificationRun2#Selection_criteria
+
+% HEEP REFERENCES % 
+% TagAndProbe: https://cms-opendata-workshop.github.io/workshop-lesson-tagandprobe/aio/index.html
+The efficiency of the implemented electron HEEP ID is derived using the tag and probe method with dielectron events from DY MC and data samples. The SF for the electron HEEP ID is separated between the endcap and the barrel regions of the ECAL where the barrel region is defined as $|\eta|<1.4442$ and the endcap region is $|\eta|\geq 1.4442$. The values of the HEEP ID SF are provided in Table \ref{tab:HEEPeff}.
+
+\begin{table}
+	\centering
+	\caption{HEEP ID Efficiency}
+	\label{tab:HEEPeff}
+	\fontsize{10}{12}\selectfont
+    \begin{tabular}{c | c c c c } 
+         & 2016APV & 2016 & 2017 & 2018\\
+        \hline
+        ECAL Barrel & 0.985 & 0.985 & 0.975 & 0.973 \\
+        ECAL Endcap & 0.990 & 0.990 & 0.987 & 0.980 \\
+	\end{tabular}
+\end{table}
+
+Additionally, a SF for electron reconstruction as a function of electron \pt and $\eta$ is provided by the EGamma POG where the efficiencies are derived using the tag and probe method \cite{EGammaSF}. This SF corrects for the difference in efficiency between data and MC of reconstructing an electron from detector signals. 
+% https://twiki.cern.ch/twiki/bin/view/CMS/EgammaUL2016To2018#HEEP_ID_Scale_Factor_for_UL
+% https://twiki.cern.ch/twiki/bin/viewauth/CMS/EgammaRunIIRecommendations#HEEPV7_0
+% https://indico.cern.ch/event/1255216/contributions/5273071/attachments/2594851/4478919/HEEP%20ID%202016UL%20for%20EGamma.pdf
+% https://indico.cern.ch/event/695160/contributions/2893558/attachments/1598949/2534169/0212_RECOSFs_update.pdf
+
+There are multiple SFs to account for the different steps of muon identification: tracking, reconstruction, isolation, and the high \pt ID. 
+For each step, the SF corrects for the difference between the efficiency in data and the efficiency in MC. 
+The muon tracking efficiency is found using the tag and probe method with $Z/\gamma^* \rightarrow \mu\mu$ events, where the probe is a standalone muon that is required to match a general track.  
+% https://muon-wiki.docs.cern.ch/guidelines/corrections/#tracking-efficiency
+% https://muon-wiki.docs.cern.ch/guidelines/corrections/#high-pt-reco-efficiencies
+% https://indico.cern.ch/event/1336376/contributions/5625620/attachments/2734399/4756022/20231015_HighPtMuonEffs_HSYun.pdf
+The reconstruction SF corrects for differences in reconstructing a tracker muon as a global muon. 
+The ID SF corrects for the differences in a muon passing the high \pt ID and the isolation SF corrects for the differences in a muon passing isolation requirements. 
+The efficiencies are combined such that the final SF for each muon is calculated as 
+\begin{equation}
+	SF_{\mu} = SF_{tracking} \times SF_{reco} \times SF_{ID} \times SF_{ISO} .
+\end{equation}
+Each SF is binned in momentum and $\eta$ and can range in value from 0.85 to 1.0. 
+All muon SFs are derived by the Muon POG \cite{MuonPOGSF}.
+
+\subsection{Trigger Efficiency for \texorpdfstring{\ee}{ee} events}\label{subsec:TrigSFee}
+%  https://indico.cern.ch/event/1340058/contributions/5641410/attachments/2742841/4773250/Reza_EGamma_TriggerSF_ULrunII_v2.pdf
+%  https://mattermost.web.cern.ch/cms-exp/pl/iw9qmey86f8sbrw3x9c8fszd4e
+%  Reza: there are modeling uncertainties at high pt that become more prominent, especially between different MC generators. 
+%  So we just measure the efficiency in data and apply that instead of trying to also measure the efficiency in MC
+MC events with two electrons are not required to pass any trigger requirement, whereas the data events from the DoubleEG and EGamma datasets are required to pass the trigger requirements listed in Table \Ref{tab:triggers}. To match the trigger efficiency in data, the efficiency of the trigger in data is applied as an event weight to MC. The efficiencies in data are found using the tag and probe method where the tag is an electron passing the HEEP ID with additional \pt and trigger filter requirements, and the probe is an electron passing the HEEP ID with a minimum \pt of 35 GeV.
+The efficiency is provided in bins of electron transverse energy. 
+The total efficiency applied to the event is the combination of the efficiency of both electron candidates in the event as $\epsilon_{total} = \epsilon_{electron1} \times \epsilon_{electron2}$.
+
+
+% https://muon-wiki.docs.cern.ch/guidelines/corrections/?h=trigger#high-pt-id-and-iso-efficiencies
+\subsection{Trigger SF for \texorpdfstring{\emu}{em} and \texorpdfstring{\mm}{mm} events}\label{subsec:TrigSFm}
+The triggers recommended by the Muon POG for high \pt muons are used to select \emu and \mm events in MC. The required triggers are listed in Table \Ref{tab:triggers}. All of the muon triggers used are single muon triggers. In the \emu channels, the muon is required to pass one of the triggers. In \mm channels, both muons are required to independently pass one of the triggers. 
+
+Since the electron in an \emu event does not have any trigger requirement, the SF for \emu events is simply calculated using the trigger efficiencies of the single muon as 
+\begin{equation}
+	SF_{e\mu} = \frac{\epsilon_{\mu, data}}{\epsilon_{\mu, MC}}.
+\end{equation}
+For \mm events, the efficiencies of both muons must be accounted for. The total SF for the event is calculated as
+\begin{equation}
+	SF_{\mu\mu} = \frac{1-(1-\epsilon_{\mu1, data})(1-\epsilon_{\mu2, data})}{1-(1-\epsilon_{\mu1, MC})(1-\epsilon_{\mu2, MC})}
+\end{equation}
+where $\epsilon_{d1}$ and $\epsilon_{d2}$ are the efficiency in data for muon 1 and 2 respectively, and $\epsilon_{m1}$ and $\epsilon_{m2}$ are the efficiency in Monte Carlo for muon 1 and 2 respectively. 
+Conceptually, $(1-\epsilon_{\mu1})(1-\epsilon_{\mu2})$ is the probability that both muons were not correctly found by the trigger. Then, $1-(1-\epsilon_{\mu1})(1-\epsilon_{\mu2})$ is the probability that at least one muon triggered the SingleMuon trigger. The efficiencies for data and MC are provided as functions of \pt and $\eta$ by the Muon POG \cite{MuonPOGSF}.
+
+
+\subsection{HCAL Endcaps Minus (HEM) Correction}
+% https://indico.cern.ch/event/920157/contributions/3866209/attachments/2055030/3445708/HEM_issue_forMETXMeeting.pdf
+During the 2018 data taking period, a section of the HCAL endcaps failed in the region $-3 < \eta < -1.3$ and $-1.57 < \phi < -0.87$. Since the HCAL is crucial for detecting and measuring jet energy, this missing region creates a gap in the jet detection resulting in overestimated missing transverse energy. To account for this issue, data events starting in run 319077 that have a jet in affected region are removed. To correct for the reduced number of events in data, all 2018 MC events that contain a jet in the HEM region have an event weight multiplier of 0.35 applied to match the efficiency in MC to the efficiency in data. 
+
+
+\subsection{Pileup Reweighting}\label{subsec:PUcorr}
+% https://twiki.cern.ch/twiki/bin/view/CMS/TWikiLUM
+% https://twiki.cern.ch/twiki/bin/view/CMS/PileupJSONFileforData#Recommended_cross_section
+Pileup (PU) is defined as the total number of proton-proton collisions per bunch crossing. 
+The PU in data is estimated as 
+\begin{equation}
+	PU = L\frac{\sigma_{\text{inel}}}{f_{\text{rev}}}
+\end{equation}
+where $L$ is the measured luminosity per lumisection, $\sigma_{\text{inel}}$ is the total inelastic proton-proton collision cross section, and $f_{\text{rev}}$ is the LHC orbit frequency. 
+PU is modeled in MC simulation and contributions from PU are somewhat removed during reconstruction using CHS. Even with these techniques, the estimation of PU in simulation does not perfectly match data. An event weight reweighting is derived to match the MC PU distributions to the data PU distributions. 
+This reweighting is provided by the the CMS Physics Validation Group as a multiplicative event weight \cite{PUuncert}. 
+
+\subsection{L1 Prefiring Correction}\label{subsec:L1Prefire}
+% https://twiki.cern.ch/twiki/bin/viewauth/CMS/EgammaRunIIRecommendations#L1_Prefiring
+% https://twiki.cern.ch/twiki/bin/viewauth/CMS/L1ECALPrefiringWeightRecipe
+% https://twiki.cern.ch/twiki/bin/viewauth/CMS/L1PrefiringWeightRecipe
+% https://indico.cern.ch/event/1037022/#preview:3822432
+In experimental data from 2016 and 2017, there was a gradual shift in the timing of measurements from the ECAL which was not correctly propagated to the trigger system during data taking. As a result, a significant number of events were incorrectly associated with the previous bunch crossing, causing mismatched data. In general, the L1 trigger requires that two consecutive bunch crossings are never saved. This requirement in combination with the timing error caused some events to be incorrectly vetoed. 
+This timing error especially effects events with high $\eta$ and high \pt. 
+An event weight SF to account for the probability that an event is not affected by the prefiring is provided by the EGamma POG. The nominal SF and systematic variations are provided in NanoAOD \cite{L1Prefire}. 
+
+\subsection{Jet PU ID SF}\label{subsec:JetPUId}
+% https://twiki.cern.ch/twiki/bin/view/CMS/PileupJetIDUL#Data_MC_Efficiency_Mistag_Scale
+% https://twiki.cern.ch/twiki/bin/view/CMS/PileupJetIDUL#Working_Points_Same_as_UL17
+% https://indico.cern.ch/event/1118864/contributions/4734428/attachments/2388825/4120443/Tanmay_Slide_February_22_2022_Modified.pdf
+% The loose working point corresponds to an efficiency of 99\% of prompt jets being correctly identified. 
+Jets with \pt below 50 GeV are required to pass the jet PU ID, which discriminates between jets originating from the primary vertex versus jets originating from PU.
+The efficiency is defined as the probability that a real, non-PU jet correctly passes the PU ID. 
+The SF of the ratio of efficiency in data over the efficiency in MC is derived by the JetMET POG \cite{JetPUID}. 
+The product of the SF for each jet with \pt less than 50 GeV is applied as an event weight to correct the difference in efficiency of the ID in MC compared to data. 
+
+\subsection{b-tagging SF}\label{subsec:btagSF}
+% methods: https://twiki.cern.ch/twiki/bin/viewauth/CMS/BTagSFMethods
+% BTV docs: https://btv-wiki.docs.cern.ch/
+% BTV how to apply SFs: https://btv-wiki.docs.cern.ch/PerformanceCalibration/SFUncertaintiesAndCorrelations/#ak4-working-point-based-sfs-fixedwp-sfs
+% BTV recommendations: https://btv-wiki.docs.cern.ch/PerformanceCalibration/fixedWPSFRecommendations/#scale-factor-recommendations-for-event-reweighting
+% citations for BTV: https://btv-wiki.docs.cern.ch/PerformanceCalibration/Citations/
+
+The medium working point of the DeepJet algorithm is used to select exactly two b-tagged jets for the signal region of the analysis. However, the probability for a jet to pass this requirement is slightly different between simulation and data. To correct for this difference, an event weight is applied using b-tagging efficiencies derived for this analysis in conjunction with SFs provided by the BTV POG \cite{BTVPOG, heavyjets}.  
+
+B-tagging efficiencies are unique to each analysis since they depend on the SR and selections applied to events. They are derived for three jet flavor scenarios: light jets (jets originating from up quarks, down quarks, strange quarks or gluons), c quark jets, and b quark jets. The efficiency is calculated using the centrally produced SM dilepton \ttbar NLO Powheg dataset. First, all object and event selections excluding requirements on b-tagged jets are applied to select events in the SR.
+Then, the MC truth jet flavor is used to categorize jets as b, c, or light jets. 
+The efficiency for each jet flavor is then calculated in bins of \pt and $\eta$ as
+
+\begin{equation}
+	(b_{eff})_{flav} = \frac{\text{(number of jets passing the medium WP)}_{flav}}{\text{(total number of jets)}_{flav}} , 
+\end{equation}
+which is equivalent to the probability that a jet of specific truth flavor passed the medium working point. 
+An example of the 2D b-tagging efficiency histogram for the different jet flavors is provided in Figure \Ref{fig:btagMCEff}. The efficiency histograms for the remaining data-taking years are provided in Appendix \Ref{app:btagMCEff}.
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.9\columnwidth]{btagMCEff/btagMCEff_2018_0.pdf}
+	\includegraphics[width=0.9\columnwidth]{btagMCEff/btagMCEff_2018_4.pdf}
+	\includegraphics[width=0.9\columnwidth]{btagMCEff/btagMCEff_2018_5.pdf}
+	\caption{b-tagging MC efficiency histograms for 2018 datasets}
+	\label{fig:btagMCEff}
+\end{figure}
+
+The BTV POG provides the b-tagging SFs for light jets and b quark jets, where the b quark jet SFs are also used for c quark jets. The SFs are dependent on the jet flavor, jet \pt, and jet $\eta$. 
+For each event, the probability of that exact combination of jets occurring in MC is defined as 
+\begin{equation}\label{eq:btagPmc}
+	P(\text{MC})=\prod_{i\text{= tagged @ WP}}{\epsilon_i}\prod_{j\text{= not tagged @ WP}}{(1-\epsilon_j)}
+\end{equation}
+and the probability of that exact combination of jets occurring in data is defined as 
+\begin{equation}\label{eq:btagPdata}
+	P(\text{Data})=\prod_{i\text{= tagged @ WP}}{\text{SF}_i\epsilon_i}\prod_{j\text{= not tagged @ WP}}{(1-\text{SF}_j\epsilon_j)}.
+\end{equation}
+In these probabilities, $SF_{i,j} = \frac{\epsilon_{data}}{\epsilon_{MC}}$ as provided by the BTV POG. 
+The efficiencies $\epsilon_i$ are the efficiencies evaluated using the 2D $(b_{eff})_{flav}$ histograms of jets that passed the working point, and $\epsilon_j$ are the efficiencies evaluated using the 2D $(b_{eff})_{flav}$ histograms of jets that did not pass the working point. 
+Using these probabilities for data and MC, the event weight 
+\begin{equation}
+	w = \frac{P(\text{Data})}{P(\text{MC})}.
+\end{equation}
+is applied to each event to correct for the differences in b-tagging efficiencies in data and MC. 
+
+
+\subsection{Top \texorpdfstring{\pt}{pt} reweighting}
+
+As described in Section \Ref{sec:DataMC-EFT}, the signal samples for this analysis are produced at LO with the inclusion of one extra jet in the ME. 
+To account for the differences between LO samples and NNLO simulations, two levels of reweighting are applied. 
+
+First, a reweighting to correct the LO sample to better agree with NLO simulation is derived from the average top quark \pt at the parton level. 
+The ratio of average top \pt from the NLO Powheg dilepton \ttbar sample and the LO EFT \ttbar is calculated, and a rational function is fit to the distribution. To derive this correction, no object or event selections are applied to the MC samples. The resulting reweighting function is shown in Figure \Ref{fig:LOtoNLOrwgtfunc}.
+
+\begin{figure}
+	\centering 
+	\includegraphics[width=0.75\columnwidth]{reweight_choice.pdf}
+	\caption{Reweighting function to correct the MG LO \ttbar sample to match Powheg NLO \ttbar sample. The x-axis is the average \pt of the two top quarks and the y-axis is the ratio between the NLO distribution and the LO distribution. The error bars show the statistical uncertainty on each ratio point. The rational function fit to this distribution is shown on the plot.}
+	\label{fig:LOtoNLOrwgtfunc}
+\end{figure}
+
+This reweighting function is validated by comparing the pre-reweighting and post-reweighting distributions of a variety of kinematic variables. Some variables which are correlated with top \pt should have an improved agreement after reweighting. Other kinematic variables which are not strongly correlated with top \pt, such as the $\phi$ distributions of leptons and jets should be largely unaffected.
+For this analysis, the most important variable to be corrected is \mllbb, as that variable is used in the statistical analysis to set limits on the WC. 
+Plots showing the \mllbb distribution of the LO EFT sample before and after reweighting compared to the NLO Powheg sample are provided in Figure \Ref{fig:LOtoNLOmllbb}.
+While the agreement between the reweighted LO and NLO sample is not perfect, it is significantly improved compared to before reweighting. Additionally, the agreement of other kinematic variables only improve with the reweighting applied. As an example, Figure \Ref{fig:LOtoNLOetaphi} contains the $\eta$ and $\phi$ distributions for the leading lepton and leading jet, showing that the reweighting improves agreement between the LO and NLO samples. Additional validation plots for a variety of kinematic variables are provided in Appendix \Ref{app:LOtoNLO}.
+
+\begin{figure}
+	\centering
+	\subfloat[\eeIIj channel]{\includegraphics[width=0.4\columnwidth]{2j3j_topptrwgt/ee_2b_2j_mllbb.pdf}}
+	\subfloat[\eeIIIj channel]{\includegraphics[width=0.4\columnwidth]{2j3j_topptrwgt/ee_2b_3j_mllbb.pdf}}\\
+
+	\subfloat[\emIIj channel]{\includegraphics[width=0.4\columnwidth]{2j3j_topptrwgt/em_2b_2j_mllbb.pdf}}
+	\subfloat[\emIIIj channel]{\includegraphics[width=0.4\columnwidth]{2j3j_topptrwgt/em_2b_3j_mllbb.pdf}}\\
+
+	\subfloat[\mmIIj channel]{\includegraphics[width=0.4\columnwidth]{2j3j_topptrwgt/mm_2b_2j_mllbb.pdf}}
+	\subfloat[\mmIIIj channel]{\includegraphics[width=0.4\columnwidth]{2j3j_topptrwgt/mm_2b_3j_mllbb.pdf}}\\
+	
+	\caption{mllbb distributions for the EFT sample before (red) and after (blue) reweighting compared to the NLO Powheg sample (black). The ratio plot is LO/NLO. Uncertainty bands depict the combined systematic and statistical uncertainty for the reweighted EFT sample.}
+	\label{fig:LOtoNLOmllbb}
+\end{figure}
+
+\begin{figure}
+	\centering
+	\subfloat[Leading lepton $\eta$]{\includegraphics[width=0.5\columnwidth]{2j3j_topptrwgt/em_2b_2j_l0eta.pdf}}
+	\subfloat[Leading lepton $\phi$]{\includegraphics[width=0.5\columnwidth]{2j3j_topptrwgt/em_2b_2j_l0phi.pdf}} \\
+	\subfloat[Leading jet $\eta$]{\includegraphics[width=0.5\columnwidth]{2j3j_topptrwgt/em_2b_2j_j0eta.pdf}}
+	\subfloat[Leading jet $\phi$]{\includegraphics[width=0.5\columnwidth]{2j3j_topptrwgt/em_2b_2j_j0phi.pdf}}
+	\caption{Angular distributions for the \emIIj channel for the EFT sample before (red) and after (blue) reweighting compared to the NLO Powheg sample (black). The ratio plot is LO/NLO. Uncertainty bands depict the combined systematic and statistical uncertainty on the reweighted EFT sample.}
+	\label{fig:LOtoNLOetaphi}
+\end{figure}
+
+\FloatBarrier
+Second, a reweighting to correct an NLO MC sample to NNLO predictions is applied, based on the NNLO QCD + NLO EW predictions from Ref. \cite{toppt_NLOtoNNLO}.
+The reweighting is derived by fitting a function to the ratio between NNLO QCD + NLO EW predictions against NLO Powheg+Pythia8 predictions for the distribution. 
+The SF for each top quark is calculated as a function of top quark \pt using 
+\begin{equation}
+	SF(p_T) = 0.103 \cdot e^{-0.0118 \cdot p_T} - 0.000134 \cdot p_T + 0.973
+\end{equation}
+where the total event weight is 
+\begin{equation}
+	w = \sqrt{SF(t)*SF(\bar{t})}.
+\end{equation}
+The LO to NLO reweighting factor and the NLO to NNLO reweighting factor are applied per event to correct the MC \ttbar EFT sample.
+
+\FloatBarrier
+\section{Object Corrections}\label{sec:Corr-Obj}
+The second type of correction is a modification to the kinematics of an object. Instead of modifying the weight of the event, these correct a specific variable, such as muon momentum or jet energy. These object corrections can change which events pass selections by shifting a particle above or below a cut threshold required for that particle type. Object corrections can also change the shape of a kinematic distribution by moving events between bins. All object corrections are applied before event selections are performed to ensure selections are applied to corrected objects.
+
+\subsection{Muon Momentum Corrections}
+% https://indico.cern.ch/event/981770/contributions/4135530/attachments/2157765/3639739/roccor.pdf
+As described in Section \Ref{sec:ObjectReco-muons}, the PF muon momentum is corrected for high \pt muons using the TuneP correction available in NanoAOD. 
+Additionally, there is a known disagreement between the modeling of muon momentum in simulation compared to the muon momentum observed in data. This difference is especially visible in the $Z/\gamma^* \rightarrow \mu\mu$ invariant mass peak. To correct this issue, Rochester corrections are applied to the momentum of muons with \pt less than 200 GeV \cite{RochesterCorr}. These corrections modify the muon momentum as a function of $\eta$ and $\phi$. The Rochester and TuneP corrections are used to modify the muon momentum. The corrected momentum is used when selecting muon candidates.
+
+\subsection{Jet Energy Corrections}\label{subsec:Corr-Obj-JERC}
+% https://cms-jerc.web.cern.ch/ApplicationTutorial/#general-overview
+% https://cms-jerc.web.cern.ch/JES/
+% https://cms-jerc.web.cern.ch/JEC/ Explanation of JEC
+% JME docs: https://cms-analysis-corrections.docs.cern.ch/notes/jme/
+% https://twiki.cern.ch/twiki/bin/view/CMS/JetResolution#JER_Scaling_factors_and_Uncertai
+Quarks and gluons produced in the CMS detector quickly hadronize and produce a shower of particles. As described in Section \Ref{sec:ObjectRec-jets}, these particles are reconstructed and identified as jets. However, the interactions between the numerous particles and the detector material is not linear, and it is very difficult to correctly calculate the particle energy using detector outputs. As such, correctly calibrating jets to reconstruct the correct energy and momentum of the particle is a complicated process. To calibrate the jet energy as accurately as possible, there are multiple levels of jet energy scale corrections (JES), which are applied sequentially such that each level corrects an additional effect. The JES corrections are applied by default in NanoAOD, meaning that no additional JES corrections are needed. 
+
+% https://cms-jerc.web.cern.ch/JER/#smearing-procedures
+In addition to energy correction, the jet energy resolution (JER) in data is worse than what is simulated in MC. To account for this, a smearing procedure is performed to modify the jet \pt and mass.
+A hybrid method is used to apply JER corrections in one of two ways. %if a particle-level jet is matched, a scaling is applied; otherwise, a stochastic smearing is applied. 
+If a particle-level jet is matched to the generator level jet, a scaling method applies $c_{JER}$ to the jet four-momentum,
+\begin{equation}
+	c_{JER} = 1 + (s_{JER}-1)\frac{p_T - p_T^{ptcl}}{p_T}
+\end{equation}
+where $p_T$ is the transverse momentum of the reconstructed jet, $p_T^{ptcl}$ is the transverse momentum of generator-level particles that make up the matched particle-level jet, and $s_{JER}$ is a SF. 
+If a particle-level jet is not matched to the reconstructed jet, stochastic smearing is applied to the jet four-momentum,
+\begin{equation}
+	c_{JER} = 1 + N(0, \sigma_{JER}) \sqrt{(max(s^2_{JER}-1, 0))} , 
+\end{equation}
+where $\sigma_{JER}$ is the \pt resolution, $s_{JER}$ are scale factors, and $N(0, \sigma_{JER})$ 
+is a random number sampled from a normal distribution with a mean of zero and variance $\sigma^2$. 
+Then, the smearing factor $c_{JER}$ is applied to the jets as
+\begin{align}
+	p_T^{JER} = c_{JER} p_T^{JEC} && m^{JER} = c_{JER} m^{JEC}, 
+\end{align}
+resulting in corrected \pt and mass distributions. 
+
+\subsection{MET Corrections}\label{subsec:Corr:ObjCorr-MET}
+As described in Section \Ref{sec:ObjectReco-PF}, the construction of the MET in an event is highly dependent on the measured jet energy and jet four momenta. 
+After the jet energy corrections described above are applied, these modifications need to be propagated to the MET calculation using 
+\begin{equation}
+	p_T^{\text{miss}} = p_T^{\text{miss, raw}} - \sum_{jets}(p_{T, jet}^{\text{corr}} - p_{T, jet}), 
+\end{equation}
+where $p_T^{\text{miss, raw}}$ is the missing transverse momentum before any corrections. 
+This correction to MET is done before any event selections using MET are applied. 
+
+\section{Control Regions}\label{sec:Corr-CR}
+To validate the application of corrections, control regions (CR) are used, which are defined orthogonal to the SR. In this analysis there are three CRs, where the same electron, muon and jet requirements as the SR are applied:
+\begin{enumerate}
+	\item $ee\_0b$: Requires two opposite sign electrons, and exactly zero b-tagged jets. 
+	\item $\mu\mu\_0b$: Requires two opposite sign muons, and exactly zero b-tagged jets. 
+	\item $e\mu\_0b$: Requires two opposite sign leptons, one electron and one muon, and exactly zero b-tagged jets. 
+\end{enumerate}
+
+In the same flavor CRs, the dominant process is DY, which is especially useful to validate the lepton SF. Crucially, there is no requirement for $m_{ll}$ or $p_T^{miss}$ in the same flavor channels so that the DY process can be used to study the effect of corrections. In the $e\mu\_0b$ CR, the dominant processes are \ttbar, $tW$, Diboson and Triboson. This region is especially useful to validate SF unique to \emu, such as the trigger efficiency.  
+Since there is a known difference between the LO EFT \ttbar sample and the NLO Powheg \ttbar dilepton sample, the NLO Powheg sample is used for the \ttbar sample in the CR region checks. This way, the discrepancies between LO MC and data are not mistaken for issues with the SFs which are being validated. A variety of kinematic distributions are checked in the CR. A few examples are provided in Figure \Ref{fig:CRplots}. Additional validation plots are provided in Appendix \Ref{app:CRplots}. After applying all corrections, there is excellent agreement in the CRs between MC and data. 
+
+\begin{figure}
+	\centering
+	\subfloat[Invariant Mass of dileptons, $ee\_0b$ CR]{\includegraphics[width=0.5\columnwidth]{CR_plots/2018_Powheg0b/ee_allj_0b_mllZ_all_syst.pdf}}
+	\subfloat[Leading lepton $\eta$, $\mu\mu\_0b$ CR]{\includegraphics[width=0.5\columnwidth]{CR_plots/2018_Powheg0b/mm_allj_0b_l0eta_all_syst.pdf}} \\
+	\subfloat[Missing \pt, $e\mu\_0b$ CR]{\includegraphics[width=0.5\columnwidth]{CR_plots/2018_Powheg0b/em_allj_0b_MET_all_syst.pdf}}
+	\subfloat[Leading jet \pt, $e\mu\_0b$ CR]{\includegraphics[width=0.5\columnwidth]{CR_plots/2018_Powheg0b/em_allj_0b_j0pt_all_syst.pdf}}
+	\caption{Kinematic distributions in CRs using 2018 MC and data. The shaded band shows the statistical and systematic uncertainty on MC.}
+	\label{fig:CRplots}
+\end{figure}

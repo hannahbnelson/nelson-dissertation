@@ -1,0 +1,88 @@
+\chapter{Statistical Methods}\label{ch:Stats}
+
+After all corrections and selections are applied, the distribution of the invariant mass of the two leptons and two b-tagged jets, \mllbb, is binned for each of the event channels. A statistical model is constructed which includes the observed events from data, the predicted yields from MC parameterized by the WC values, and all systematic uncertainties. A likelihood fit is performed to determine the values of the WCs that maximize the probability of observing the number of events seen in data and the associated confidence intervals (CIs).
+ 
+First, the concept of the likelihood function is discussed in Section \ref{sec:Likelihood}. The construction of the test statistic which is used to extract the CIs is described in Section \ref{sec:teststat}. Then, the usage of the Combine software to perform the statistical analysis is described in Section \ref{sec:combine}. Finally, Section \ref{sec:CIs} describes how the results of the statistical analysis are interpreted as limits on the WCs. 
+
+% from https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/latest/what_combine_does/fitting_concepts/#maximum-likelihood-fits:  "Because the likelihood is equal to the probability of observing the data given the model, the maximum likelihood estimate finds the parameter values for which the data is most probable."
+
+\section{The Likelihood}\label{sec:Likelihood}
+First, assume there is a statistical model $\mathcal{M}$ which describes the probability for a set of observations, given input parameters $\vec{\Phi}$. The likelihood is defined as the probability for observing a specific dataset given $\vec{\Phi}$ using $\mathcal{M}$, written as 
+\begin{equation}
+	\mathcal{L_{\mathcal{M}}}(\vec{\Phi}) = p_{\mathcal{M}}(\text{data}|\vec{\Phi}) . 
+\end{equation}
+The parameters $\vec{\Phi}$ include parameters of interest (POIs), which in this analysis are the WC values, and nuisance parameters $\vec{\nu}$, which are not of interest but affect the likelihood and therefore must be fit. The nuisance parameters in this analysis are the systematic uncertainties described in Chapter \ref{ch:Syst}. 
+
+In the simple case of a single POI denoted by signal strength $\mu$, the expectation value of number of events in a single bin $i$ of a histogram is
+\begin{equation}
+	E_i = \mu s_i + b_i , 
+\end{equation}
+where $s_i$ is the number of signal events, and $b_i$ is the number of background events.
+In this case, $\mu$ is the same for all bins in a distribution. 
+
+In the EFT framework, the predicted number of events is instead a function of the WC values and is different for each bin. The predicted number of events parameterized by the WCs, $\vec{\theta}$, in bin $i$ can be written as $m(\vec{\theta})_i$. The number of events in a given bin is described by a Poisson distribution where the number of predicted events is the mean. Using this assumption, the likelihood can be written as a product of Poisson distributions for N bins as 
+\begin{equation}\label{eq:Lmain}
+	\mathcal{L} \propto \prod_i^\mathrm{N} \frac{m(\vec{\theta})_i^{n^{\mathrm{obs}}_{i}}}{n^{\mathrm{obs}}_{i}!} e^{-m(\vec{\theta})_i}, % \cdot p(\vec{y} | \vec{\nu}). 	%\mathcal{L}_{\text{primary}}
+\end{equation} 
+where $n^{\mathrm{obs}}_{i}$ is the number of observed events in the bin. 
+For multiple event channels, the total likelihood in simply the product of the likelihood of each channel.
+
+% https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/latest/what_combine_does/model_and_likelihood/#auxiliary-likelihoods
+% https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/latest/what_combine_does/model_and_likelihood/#overview-of-the-template-based-likelihood-model-in-combine
+In order to constrain the nuisance parameters, the likelihood can be factorized into primary and auxiliary components as 
+\begin{equation}
+	\mathcal{L}(\vec{\theta}, \vec{\nu}) = \mathcal{L}_{\text{primary}}(\vec{\theta}, \vec{\nu}) \cdot \mathcal{L}_{\text{auxiliary}}(\vec{\nu}).
+\end{equation}
+The primary likelihood is a function of the POIs and the nuisance parameters.  
+The auxiliary likelihood is only a function of the nuisance parameters, and takes the form 
+\begin{equation}
+	\mathcal{L}_{\text{auxiliary}}(\vec{\nu}) = \prod_e p(y_e; \nu_e)
+\end{equation}
+where $e$ indexes the nuisance parameters. The probability $p(y_e; \nu_e)$ encodes the uncertainty on the nominal value of the nuisance parameter. For this analysis, all $p$ are modeled as Gaussian.  
+The construction of the auxiliary likelihood term in combination with the primary likelihood allows the nuisance parameters to be additionally constrained such that the measurement of the POIs can be improved. 
+This likelihood can then be maximized to find the values of the POIs and nuisance parameters for which the data is most probable. 
+
+\section{The Test Statistic}\label{sec:teststat}
+In order to set limits on the best fit WC, first construct the profiled likelihood 
+\begin{equation}\label{eq:Lprofiled}
+	\mathcal{L}_p(\vec{\theta}) = \mathcal{L}(\vec{\theta}, \hat{\hat{\vec{\nu}}}(\vec{\theta})),
+\end{equation}
+where $\hat{\hat{\vec{\nu}}}(\vec{\theta})$ are the values of $\vec{\nu}$ that maximize the likelihood for a given $\vec{\theta}$. 
+The profiled likelihood is only a function of $\vec{\theta}$ and not a function of $\vec{\nu}$ since the nuisances are fixed to their values that maximize $\mathcal{L}$. 
+Then, we construct the profiled likelihood ratio, 
+\begin{equation}
+	\lambda_p(\vec{\theta}) = \frac{\mathcal{L}(\vec{\theta}, \hat{\hat{\vec{\nu}}}(\vec{\theta}))}{\mathcal{L}(\hat{\vec{\theta}}, \hat{\vec{\nu}}(\hat{\vec{\theta}}))},
+\end{equation}
+where the numerator is the profiled likelihood and the denominator is the maximum likelihood. 
+To create the maximum likelihood, $\hat{\vec{\theta}}$ are the values of $\vec{\theta}$ that maximize $\mathcal{L}$ and $\hat{\vec{\nu}}(\hat{\vec{\theta}})$ are the values of the nuisance parameters that maximize $\mathcal{L}$ given the best fit values of the POIs ($\hat{\vec{\theta}}$).
+
+Using this profiled likelihood ratio, we then construct the test statistic 
+\begin{equation}
+	q_{\vec{\theta}} = -2 \ln \lambda_p(\vec{\theta}), 
+\end{equation}
+which is called \dnll. It is constructed such that minimizing \dnll is mathematically equivalent to maximizing the likelihood. 
+
+\section{The Statistical Framework}\label{sec:combine}
+The Combine software \cite{Combine} is used to create a statistical model for this analysis, where the discriminating variable \mllbb is used to bin data and MC with all event selections and corrections applied. For each bin of \mllbb, the EFT quadratic containing the dependence of the event yield as function of WC values is provided to Combine. The shape uncertainties are included in the model as template histograms, where there is a histogram saved for each systematic containing the varied up and down event yields. All systematic uncertainties are treated as nuisance parameters in the statistical model. 
+
+To understand how changing the values of the WC affects the likelihood, scans are performed to calculate $q_{\theta}$ at many points in the parameter space. 
+Ideally, all 16 WCs would be scanned simultaneously. However, this is not computationally feasible, as the number of points to scan increases as $n^{16}$, where $n$ is the granularity of scan points. For example, if 300 points are scanned for a single WC, then $4.3 \times 10^{39}$ points would need to be scanned to achieve the same granularity for all 16 WC simultaneously. Instead, a one-dimensional scan is performed for each WC.
+
+To complete a one-dimensional scan, the test statistic is calculated for a number of points for some defined range of WC values. For example, the test statistic might be calculated for 300 different values of $c^{1}_{tu}$ between -10 and 10. During the scan, all other WCs and nuisance parameters are profiled, meaning they are set to their values that maximize the likelihood for that point. Additionally, one-dimensional scans are performed with other WCs frozen to their SM value of zero, while the nuisance parameters are profiled. As a result, profiled and frozen one-dimensional scans for each WC are performed. A series of two-dimensional scans is also performed, where two WC are scanned simultaneously while the rest of the WC are profiled. The two-dimensional scans are useful to see the correlations between different WCs.  
+
+
+\section{Confidence Intervals}\label{sec:CIs}
+% https://www.reid.ai/2012/09/chi-squared-distribution-table-with.html
+% 1 sigma => CL = 0.68     https://en.wikipedia.org/wiki/68%E2%80%9395%E2%80%9399.7_rule
+% 2 sigma => CL = 0.95
+% 3 sigma => CL = 0.997
+% In general, the value of the test statistic corresponding to a confidence level (CL) can be calculated as 
+% \begin{equation}
+% 	\int_{t^{'}}^{\inf} p(t_{\mu}\mathrm{d}t_{\mu}) = (1-CL)
+% \end{equation}
+% where $t_{\mu}$ is the test statistic, and $t^{'}$ is the critical value of the test statistic. 
+
+The $1\sigma$ confidence interval (CI) is defined as the range of values of a parameter in which upon repeated experiments, the CI will contain the true value of the parameter 68\% of the time. Similarly, the $2\sigma$ CI corresponds to the parameter range in which upon repeated experiments the CI contains the true value of the parameter 95\% of the time. 
+
+The one dimensional scans are then interpreted as confidence intervals in the following manner. 
+Wilks' theorem states that for a large set of data, the test statistic $-2 \ln \lambda_p(\vec{\theta})$ approaches a $\chi^2$ distribution where the degrees of freedom are the number of free parameters \cite{Wilks}. Thus, for a one-dimensional scan there is one degree of freedom, and two degrees of freedom for a two-dimensional scan. Using this theorem, the value of the test statistic can be directly related to a CI. For a one-dimensional scan, the $1\sigma$ CI corresponds to the values of the WC for which $q_{\theta}=1.0$, and $2\sigma$ CI corresponds to $q_{\theta}=4.0$. For a two-dimensional scan, $1\sigma$ confidence region contours correspond to $q_{\vec{\theta}}=2.30$, and the $2\sigma$ confidence region contours correspond to $q_{\vec{\theta}}=6.18$.

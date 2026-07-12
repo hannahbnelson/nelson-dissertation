@@ -1,0 +1,162 @@
+\graphicspath{{AcceleratorAndDetector/figures/}}
+\chapter{Accelerator and Detector}\label{ch:Detector}
+This chapter discusses the experimental setup, including the the Large Hadron Collider (LHC) which produces proton-proton collisions, as well as the Compact Muon Solenoid (CMS) detector, which is one of the general purpose detectors on the LHC ring. First, the LHC is described in Section \ref{sec:Det-LHC}. The different subdetectors of CMS are described in Section \ref{sec:Det-CMS} including the inner tracker, the calorimeters, and the muon chambers. Finally, the trigger system used in CMS data-taking is described in Section \ref{sec:Det-Trigger}.
+
+% \cite{TheCMSpaper}
+\section{The Large Hadron Collider}\label{sec:Det-LHC}
+% https://cds.cern.ch/images/CERN-GRAPHICS-2022-001-1
+% https://home.cern/science/accelerators/the-accelerator-complex/
+% https://home.cern/science/accelerators/proton-synchrotron-booster/
+% https://home.cern/science/accelerators/large-hadron-collider/
+% https://home.cern/science/engineering/pulling-together-superconducting-electromagnets/
+The LHC is the world's largest and most powerful particle accelerator ever built \cite{LHC_2008}. The accelerator ring is 27 km in circumference and is located 100 meters underground at CERN on the border of France and Switzerland. During the data-taking period from 2016-2018, the LHC produced proton-proton collisions at a center of mass energy of 13 TeV. 
+% For Run3, LINAC goes to 160 MeV and PSB goes to 2 GeV 
+A schematic of the CERN accelerator complex including the booster rings and the LHC is provided in Figure \ref{fig:LHC}. First, hydrogen ions are accelerated to 50 MeV in the linear accelerator before they are injected into the Proton Synchrotron Booster (PSB). The ions are stripped of their electrons as they enter the PSB, and the remaining protons are accelerated to 1.4 GeV. Two subsequent synchrotrons accelerate the protons to 450 GeV before they are injected into the LHC beam pipes.  
+
+The LHC has two proton beam pipes traveling in opposite directions which accelerate each proton beam to an energy of 6.5 TeV in approximately twenty minutes. This is accomplished using thousands of superconducting magnets, including dipole magnets to bend the beam and quadripole magnets to focus the beam. 
+Additional magnets are then used to collide the two proton beams inside the detectors 40 million times per second.
+% https://cds.cern.ch/record/2750272/files/1835544_7-14.pdf
+% https://twiki.cern.ch/twiki/bin/view/CMSPublic/LumiPublicResults#Multi_year_summary_proton_pr_AN1
+During the Run 2 data-taking period from 2016-2018, the LHC delivered a total integrated luminosity of 160 fb$^{-1}$. The pileup is the number of simultaneous proton-proton collisions per bunch crossing. In 2016, 2017, and 2018 the average pileup was 27, 38, and 37 respectively, at times reaching over 60 pileup. The most recent Run 3 data taking period from 2022-2026 collided protons at a center of mass energy of 13.6 TeV and reached an average pileup of 46-60 over the years. 
+
+\begin{figure}
+	\centering
+	\includegraphics[width=1.0\columnwidth]{LHC2.jpg}
+	\caption{Schematic of the LHC accelerator complex \cite{LHCschematic}.}
+	\label{fig:LHC}
+\end{figure}
+
+\FloatBarrier
+\section{The Compact Muon Solenoid Detector}\label{sec:Det-CMS}
+% SUPER USEFUL: https://arxiv.org/pdf/2309.05466
+The CMS Detector is one of the two general purpose detectors at the LHC \cite{TheCMSpaper}. It is located in France at one of the four LHC proton-proton collision points. CMS is cylindrical in shape, 15 meters in diameter and 28.7 meters long. The LHC beam travels through CMS and collides protons at the center of the detector. CMS consists of four sub-detectors: the inner tracker, the electromagnetic calorimeter (ECAL), the hadronic calorimeter (HCAL), and the muon system. Between the HCAL and the muon system is the superconducting solenoid, which produces a 3.8 Tesla magnetic field inside the detector. This magnetic field bends the paths of charged particles as they pass through the detector, making it possible to identify and precisely measure the momentum of charged particles. Interspersed between the various muon chambers is the steel return yoke which redirects the magnetic field and acts as absorbing layers for any remaining particles produced in the collision. A schematic of the CMS detector is provided in Figure \ref{fig:CMS}. 
+
+The most recent CMS data taking period for CMS was Run 3, which took place from 2022-2026. Compared to Run 2, CMS operated at a slightly higher center of mass energy of 13.6 TeV, a higher instantaneous luminosity, and a higher average pileup. A number of detector upgrades were installed between Run 2 and Run 3, including but not limited to replaced and upgraded electronics, new muon detectors, and improved trigger computing systems. However, since the data used for this analysis was collected during Run 2, the CMS detector during Run 2 is described in the following sections. 
+
+\begin{figure} %[t]
+	\centering
+	\includegraphics[width=1.0\columnwidth]{CMSschematic.pdf}
+	\caption{Schematic of the CMS detector \cite{CMSschematic}.}
+	\label{fig:CMS}
+\end{figure}
+
+\subsection{The CMS Coordinate System}
+% https://www.lhc-closer.es/taking_a_closer_look_at_lhc/0.momentum
+The geometry of CMS is defined using a right-handed coordinate system, as shown in Figure \ref{fig:CMScoordiantes}. The z-axis is defined as the LHC beamline, with the positive direction pointing toward the Jura mountains. The x-axis is defined as pointing radially inward towards the center of the LHC ring, and the y-axis is defined as pointing vertically upward. The azimuthal angle $\phi$ is measured from the x-axis in the $xy$ plane, and the polar angle $\theta$ is measured from the z-axis. The $xy$ plane is defined as the transverse direction. 
+% (Pseudo)rapidity
+Rapidity is defined as $\frac{1}{2}\ln \left(\frac{E+p_z}{E-p_z}\right)$ where $E$ is the energy of a particle and $p_z$ is momentum along the beam axis. Differences in rapidity are invariant under a boost in the z-direction. 
+Pseudorapidity is defined as $\eta = -\ln\left(\tan\left(\frac{\theta}{2}\right)\right)$ such that $\eta=0$ corresponds to perpendicular to the z-axis, and $\eta=\infty$ corresponds to parallel the z-axis.
+Under the condition $|\vec{p}|>>m$, pseudorapidity is equal to rapidity so $\eta$ is frequently used instead of $\theta$. 
+% Transverse
+The transverse momentum, $p_T$, defined as the momentum in the $xy$ plane is an especially useful quantity since the transverse momentum in an event is conserved assuming the collision is head-on in the z-direction. Similarly, the transverse energy, $E_T$ is defined as the energy in the $xy$ plane. The angular separation between two objects in the detector is frequently defined as $\Delta R = \sqrt{\Delta(\eta)^2 + \Delta(\phi^2)}$.
+
+\begin{figure} %[t]
+	\centering
+	\includegraphics[width=0.80\columnwidth]{xyz_CMS.pdf}
+	\caption{Schematic of the CMS coordinate system \cite{tikz_vphi}.}
+	\label{fig:CMScoordiantes}
+\end{figure}
+
+% POGs and PAGs definition
+
+\FloatBarrier
+\subsection{The Inner Tracker}\label{sec:Det-Track}
+% https://cms.cern/detector/identifying-tracks/silicon-pixels
+% https://cms.cern/detector/identifying-tracks/silicon-strips
+% 4 barrel pixel BPIX layers, 6 forward pixel FPIX disks
+% 10 barrel strip (TIB+TOB) layers, 24 forward strip (TID+TEC) disks
+The inner tracker is the innermost subdetector of CMS, located closest to the collision point \cite{TheCMSpaper, Tracker_TDR, Tracker_Run2,Tracker_slice}. Its main purpose is to measure the trajectories of charged particles as they travel outward from the interaction point. As charged particles pass through the detector, the magnetic field produced by the solenoid bends their trajectories, allowing the momentum and sign of electric charge to be measured. When a charged particle passes through a silicon detector, it interacts with the semiconducting material and produces a small electric current. This is amplified and recorded as a hit in the tracker. 
+The inner tracker consists of two main components: the pixel tracker and the strip tracker. A schematic of the tracker is shown in Figure \ref{fig:TrackerSlice}. Closest to the center of the detector is the pixel tracker, which is made of 66 million $100 \times 150 \mu\mathrm{m}^2$ silicon sensors. The strip tracker consists of over 9 million silicon strip sensors using 10 layers in the barrel and 12 layers in each endcap. Both the pixel and strip trackers provide coverage for the region $|\eta|<2.5$.
+
+\begin{figure}[h!] %[t]
+	\centering
+	\includegraphics[width=1.0\columnwidth]{tracker_slice.png}
+	\caption{Schematic of the CMS Tracker \cite{Tracker_slice}.}
+	\label{fig:TrackerSlice}
+\end{figure}
+
+\subsection{The Electromagnetic Calorimeter}\label{sec:Det-ECAL}
+% https://www.sciencedirect.com/science/article/pii/S0168900200012432
+% from TDR, EB: The crystal length is 230 mm corresponding to 25.8 X0
+After the tracker, the next subdetector is the ECAL, a homogeneous calorimeter made of 75,848 lead tungstate (PbWO$_4$) crystals \cite{TheCMSpaper, ECAL_TDR, ECAL_run2, ECAL_preshower}. The purpose of the ECAL is to precisely measure the energy of electrons and photons through absorption. When an electron or photon hits an ECAL crystal, it interacts electromagnetically and produces a cascade of particles through bremsstrahlung and pair production, 
+% cascade comes from pair production and bremsstrahlung
+generating a shower of more electrons and photons with lower energies. 
+% The electron shower is primarily generated through bremsstrahlung while the photon shower is generated primarily through electron pair production. 
+Photodetectors are used to detect the scintillation light. PbWO$_4$ crystals were chosen for their short radiation length and small Moliere radius, which result in excellent energy resolution and the containment of the majority of the electromagnetic shower within the ECAL. 
+
+The ECAL consists of the ECAL barrel (EB), the two ECAL endcaps (EE), and the preshower detector (ES) which is located in front of the EE, as shown in Figure \ref{fig:ECAL}. The EB covers the region of $|\eta|<1.479$ and the EE cover the range $1.479 < |\eta|<3.0$. The ES covers the region $1.653 < |\eta| < 2.6$ and is primarily used to identify pairs of photos originating from $\pi^0$ decays \cite{ECAL_preshower}. The EB-EE gap is defined as the region between $1.4442 < |\eta| < 1.556$ where there is sub-optimal energy reconstruction as a result of the physical transition between the different geometries of the EB and EE. As a result, electrons and photons in this region are typically omitted from analyses. 
+
+\begin{figure} %[t]
+	\centering
+	\includegraphics[width=0.75\columnwidth]{ecal.png}
+	\caption{Schematic of the CMS ECAL \cite{TheCMSpaper}.}
+	\label{fig:ECAL}
+\end{figure}
+
+\subsection{The Hadronic Calorimeter}\label{sec:Det-HCAL}
+% https://arxiv.org/pdf/2309.05466
+After the ECAL, the next subdetector is the HCAL, a sampling calorimeter made of alternating layers of brass absorber and plastic scintillator \cite{TheCMSpaper, HCAL_TDR, HCAL_Run2}. The purpose of the HCAL is to measure the energy of both charged and neutral hadrons through absorption. Incoming particles interact with the brass to produce hadronic showers through inelastic strong interactions between the incoming particles and the nuclei in the detector material. The particles produced in the shower deposit energy in the scintillators where the produced light is used to reconstruct the hadron energy. 
+
+A schematic of the components of the HCAL is shown in Figure \ref{fig:HCAL}. The HCAL barrel (HB) covers the region $|\eta|<1.3$ and the HCAL endcaps (HE) cover the region $1.3 < |\eta|< 3$. The interaction length $\lambda_l$ in the HCAL is defined as the average length traveled by a hadron before it interacts with the detector material. The thickness of the HB corresponds to 5.82 $\lambda_l$ at $\eta=0$ and 10.6 $\lambda_l$ at $|\eta|=1.3$. The ECAL in front of HB contributes an additional 1.1 $\lambda_l$. The size of the HB is limited by the inner radius of the solenoid. Between the outer radius of the solenoid and the inner radius of the muon detectors, lies the HCAL outer (HO), which uses the solenoid as an absorber and extends the HCAL depth to a minimum of 11.8 $\lambda_l$. The HO provides coverage for $|\eta|<1.26$. The HCAL forward (HF) is positioned 11.15m down the beamline, and covers the region $3.0 < |\eta|< 5.2$. The HF is made to withstand even more extreme levels of radiation compared to the other components of the HCAL due to its position relative to the beam. Unlike the HB, HE, and HO, the HF is made of alternating layers of steel and quartz fibers. The steel acts as the absorber, and the quartz fibers produce Cherenkov light. 
+Two different lengths of fibers used, where the long fibers extend the length of the HF and the short fibers start 12.5 radiation lengths into the HF. 
+Since the majority of the shower from electrons and photons is complete before reaching the short fibers, the difference in the energy in the long and short fibers is used to differentiate electrons or photons from hadrons. 
+
+\begin{figure} %[t]
+	% From 2309.05466:
+	% "The layers marked in blue are grouped together as “depth 1,”
+	% i.e., the signals from these layers of a given tower are optically summed and read out by a single photodetector. }
+	\centering
+	\includegraphics[width=0.9\columnwidth]{HCAL.pdf}
+	\caption{Schematic of the CMS HCAL \cite{HCAL_Run2}.}
+	\label{fig:HCAL}
+\end{figure}
+
+\subsection{The Muon System}\label{sec:Det-Muon}
+% https://arxiv.org/pdf/2309.05466 pg 61 for DTs
+% Run2: https://arxiv.org/pdf/1306.6905
+% https://arxiv.org/pdf/2309.05466
+The outermost subdetector of CMS is the muon system, which is designed for muon identification, precise momentum measurement, and triggering \cite{TheCMSpaper, CMS_muonsRun2}. The muon system is made of three main components: drift tubes (DTs), cathode strip chambers (CSCs) and resistive plate chambers (RPCs). A schematic of the muon system is provided in Figure \ref{fig:MUONS}.
+Four layers of DT stations cover the region $|\eta|< 1.2$. There are 250 DT chambers, each containing many DT cells. Each cell is filled with a mixture of Ar and CO$_2$ and contains an anode wire. When a muon passes through the cell, it ionizes the gas and the resulting electrons drift toward the wire, producing a signal. 
+
+The CSCs cover the region $0.9<|\eta|< 2.4$ where the magnetic field is stronger and less uniform, and there are a larger number of additional particles from the collision. CSCs have a shorter drift path than DTs and therefore have a fast response time and good spatial resolution. The chambers are filled with a mixture of gases and use cathode strips positioned radially outward along with perpendicular wires. The CSCs provide good resolution for both reconstruction and triggering of muons. RPCs are interspersed between the DTs and CSCs in both the barrel and endcap and cover the region $|\eta|< 1.9$. Each RPC consists of two gaseous chambers that provide very precise timing resolution, which is especially useful for the muon triggers. 
+
+\begin{figure} %[t]
+	\centering
+	\includegraphics[width=0.9\columnwidth]{Muons.pdf}
+	\caption{Schematic of the CMS Muon Chambers \cite{CMS_muonsRun2}.}
+	\label{fig:MUONS}
+\end{figure}
+
+
+\subsection{The Trigger}\label{sec:Det-Trigger}
+% https://bib-pubdb1.desy.de/record/637993/files/Repurposing_of_the_Run_2_CMS_High_Level_Trigger_In.pdf
+% https://indico.cern.ch/event/1344500/
+% https://indico.cern.ch/event/1344499/
+% from Kelci: The detector is capable of buffering data from 160 collisions
+The LHC collides bunches of protons every 25ns, which corresponds to a 40 MHz event rate. If all data produced at CMS were stored, this would equate to approximately 40 TB of data per second. Keeping this amount of data is not feasible, and most events that occur in CMS are not interesting and do not need to be kept. To handle the large amounts of data, CMS uses a two-tiered trigger system which decides which events are deleted, and which events are kept and written to disk. 
+
+The first tier is the Level 1 trigger (L1), which is hardware-based, and reduces the event rate from 40 MHz to 100 kHz with a latency of 4 $\mu$s \cite{TheCMSpaper, L1_Run2}. 
+A schematic of the L1 architecture is provided in Figure \ref{fig:L1}. The L1 receives coarse information from the muon system and the calorimeters. Clusters of energy deposits from the ECAL and HCAL are known as "trigger primitives" (TP) and are sent to the Layer 1 Calorimeter Trigger, which calibrates and sorts the energy deposits before sending the TP to the Layer 2 Calorimeter Trigger. Layer 2 then performs additional calibration and reconstruction of objects which are then sent to the L1 Global Trigger. 
+
+In parallel, the muon systems also create trigger primitives which identify and reconstruct muons and their \pt. The muon TPs go through a series of reconstructions, including track finder algorithms which combine hits in all muon systems to reconstruct muon tracks. The global muon trigger receives all of the muon candidates, sorts them, removes duplicates, applies initial corrections, and sends a maximum of eight muon candidates to the L1 Global Trigger. The L1 Global Trigger evaluates each event using a menu of algorithms, where each algorithm is called a "seed". In a simple case, a seed might identify a single particle, such as a muon with a minimum \pt of 22 GeV with at least three hits in the muon system. The seeds can put requirements on multiple objects, such as muon and electron with minimum \pt and $\eta$ requirements. Generally, if an event satisfies the requirements from at least one seed, it is sent to the next stage for evaluation.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=0.8\columnwidth]{L1.pdf}
+	\caption{Schematic of the CMS Level 1 Trigger \cite{L1_Run2}.}
+	\label{fig:L1}
+\end{figure}
+
+The second tier is the High Level Trigger (HLT), which is software-based, runs on over 30,000 CPU cores, and reduces the event rate from 100 kHz to 1 kHz with a latency of 300 ms \cite{TheCMSpaper, HLT_Run2}. 
+The data acquisition system sends all detector data to the HLT for events which pass the L1. Similar to the L1, the HLT uses a series of algorithms to evaluate an event. Each algorithm is called an HLT path. The HLT performs a simplified version of global event reconstruction to identify particles. 
+Each path performs a series of reconstruction and filtering steps to place minimum requirements on particle candidates, such as energy, isolation, or angular requirements. 
+If at any stage the event does not satisfy the filtering requirement, the event fails that HLT path and the remaining steps for that path are skipped. This allows events which will not pass the HLT to be rejected as quickly as possible. 
+If an event passes the requirements of at least one HLT path, the event is accepted and full detector information is saved to disk. 
+
+
+
+
+
+
+
+

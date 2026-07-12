@@ -1,0 +1,259 @@
+\graphicspath{{DataAndMonteCarlo/figures/}}
+\newcommand{\ttPowheg}{TT\_Powheg\xspace}		% TTTo2L2Nu_TuneCP5_13TeV-powheg-pythia8
+\newcommand{\ttjetsLO}{TTJets\_LO\xspace}	% TTJets_DiLept_TuneCP5_13TeV-madgraphMLM-pythia8
+\newcommand{\ttjetsNLO}{TTJets\_NLO\xspace}				% TTJets_TuneCP5_13TeV-amcatnloFXFX-pythia8/
+
+\chapter{Data and Monte Carlo Samples}\label{ch:DataMC}
+The experimental data used for this analysis is discussed in Section \ref{sec:DataMC-data}. 
+The general process of Monte Carlo (MC) dataset generation is outlined in Section \ref{sec:DataMC-MC}. 
+The MC simulated samples used to model the different background processes in this analysis are discussed in Section \ref{subsec:DataMC-MC-background}.
+The EFT MC samples used to model the dilepton \ttbar signal in this analysis are discussed in Section \ref{sec:DataMC-EFT}. 
+The validation of the MC EFT samples is discussed in Section \ref{sec:DataMC-EFTval}. 
+
+\section{Data Samples}\label{sec:DataMC-data}
+This analysis uses the CMS Run 2 dataset, which consists of proton-proton collision data collected from  2016 to 2018 at a center of mass energy of $\sqrt{s}=$ 13 TeV. The CMS collaboration certifies a subset of collected data as good for physics analysis, the entirety of which is used in this analysis. The total integrated luminosity for Run 2 is 137.94 $\pm$ 2.2 fb$^{-1}$ \cite{LumiPOG}.
+% ref with lumi: https://twiki.cern.ch/twiki/bin/view/CMS/LumiRecommendationsRun2 
+% internal ref: https://twiki.cern.ch/twiki/bin/view/CMS/LumiRecommendationsRun2#Luminosity_for_pp_13_TeV_data_20
+% ref with public results of lumi: https://twiki.cern.ch/twiki/bin/view/CMSPublic/LumiPublicResults#Run_2_charts_of_luminosity{}
+
+Data collected by CMS is organized into primary datasets where events are grouped together based on similar particle content. 
+The datasets are defined as a set of HLT trigger paths, such that any event passing at least one HLT path for the dataset is recorded. 
+Since an event could pass multiple HLT paths, it is possible that the same event is saved in multiple datasets \cite{CMSDatasets}. 
+Because of this, an overlap removal procedure will be described in Section \ref{subsec:DataMC-data-overlap} is performed to ensure each data event is only counted once. 
+% https://cms-opendata-workshop.github.io/workshopqcd-2024-lesson-dataset-scouting/instructor/03-what-data-is-available.html
+
+In this analysis, the dilepton final state of \ttbar is studied. Therefore, events which contain muons or electrons are required. 
+To accomplish this, the datasets for each year that contain at least one muon and the datasets that contain at least two electrons are used. 
+For 2016-2017, this corresponds to the SingleMuon and DoubleEG datasets. 
+For 2018, this corresponds to the SingleMuon and EGamma datasets. 
+For this analysis, each event from a given dataset is required to pass at least one HLT trigger path from a subset of the triggers used to create the dataset, meaning not all events in the CMS dataset will pass the trigger requirements for this analysis. 
+The required triggers are chosen to distinguish dilepton \ttbar events from background processes. The muon triggers require a single muon with a minimum \pt of 50 GeV, while the electron triggers require two electrons each with a minimum \pt of 25 GeV or 33 GeV. 
+The triggers required for each dataset are listed in Table \ref{tab:triggers}.
+
+% https://indico.cern.ch/event/662751/contributions/2778365/attachments/1561439/2458438/egamma_workshop_triggerTalk.pdf
+% https://muon-wiki.docs.cern.ch/guidelines/corrections/ : For year 2016, Scale Factors are provided for (IsoMu24 or IsoTkMu24) and (Mu50 or TkMu50). For the first one the probe is passing tight ID and PFIso < 0.15. For the second one the probe is passing High pT ID and tracker isolation < 0.10. For years 2017 and 2018, Scale Factors are provided for IsoMu27 and (Mu50 or OldMu100 or TkMu100). For the first one the probe is passing tight ID and PFIso < 0.15. For the second one the probe is passing High pT ID and tracker isolation < 0.10. For completeness please refer to the associated presentations below. 
+\begin{table}
+	\centering
+	\caption{HLT Trigger Paths Required by Dataset}
+	\label{tab:triggers}
+	\begin{threeparttable}
+		\begin{tabular}{c|c|l}
+			% \fontsize{10}{12}\selectfont
+			\textbf{Year} & \textbf{Dataset} & \multicolumn{1}{c}{\textbf{Trigger Paths\tnote{a}}} \\ 
+			\hline % \hline
+			\multirow{4}{*}{2016APV} 	& \multirow{2}{*}{SingleMuon} 	& Mu50 \\
+										& 							 	& TkMu50 \\
+										\cline{2-3}
+										& DoubleEG, run $<$ 2674543		& DoubleEle33\_CaloIdL\_MW \\ 
+										& DoubleEG, run $\geq 2674543$	& DoubleEle33\_CaloIdL\_GsfTrkIdVL \\
+			\hline 
+			\multirow{3}{*}{2016} 		& \multirow{2}{*}{SingleMuon} 	& Mu50 \\
+										& 							 	& TkMu50 \\
+										\cline{2-3}
+										& DoubleEG						& DoubleEle33\_CaloIdL\_GsfTrkIdVL\_MW\\
+			\hline
+			\multirow{4}{*}{2017} 		& \multirow{3}{*}{SingleMuon} 	& Mu50 \\
+										& 							 	& TkMu100 \\
+										& 							 	& OldMu100 \\
+										\cline{2-3}
+										& DoubleEG						& DoubleEle33\_CaloIdL\_MW\\
+			\hline
+			\multirow{3}{*}{2018} 		& \multirow{3}{*}{SingleMuon} 	& Mu50 \\
+										& 							 	& TkMu100 \\
+										& 							 	& OldMu100 \\
+										\cline{2-3}
+										& EGamma						& DoubleEle25\_CaloIdL\_MW \\
+		\end{tabular}
+		\begin{tablenotes}
+			\fontsize{10}{12}\selectfont
+			\item[a] The official CMS HLT trigger names are all prepended by "HLT\_" (e.g. HLT\_Mu50) \\
+			Note: In 2016APV, the DoubleEG HLT trigger is changed due to the original trigger being prescaled starting in run 2674543.
+		\end{tablenotes}
+	\end{threeparttable}
+\end{table} 
+
+
+\subsection{Data Overlap Removal}\label{subsec:DataMC-data-overlap}
+The overlap removal procedure is only applied to experimental data as follows. 
+\begin{enumerate}
+	\item All events accepted from the SingleMuon dataset are required to pass at least one of the listed trigger paths.
+	\item All events accepted from the DoubleEG/EGamma dataset are required to pass the listed trigger path.
+	\item If an event from the DoubleEG/EGamma dataset also passes any of the SingleMuon dataset triggers, it is removed. 
+\end{enumerate}
+
+In effect, this removes the overlap between the SingleMuon and DoubleEG/EGamma datasets by vetoing events from the DoubleEG/EGamma datasets that are already present from the SingleMuon dataset. 
+
+% \clearpage %flushes the float queues - produces images etc before starting a new page
+\section{Monte Carlo Samples}\label{sec:DataMC-MC}
+% https://opendata.cern.ch/docs/cms-mc-production-overview
+% http://www.scholarpedia.org/article/Parton_shower_Monte_Carlo_event_generators#Parton_showers
+% https://pdgweb.lbl.gov/2024/reviews/rpp2024-rev-mc-event-gen.pdf
+Monte Carlo production for the CMS collaboration consists of four main steps which occur sequentially to model various physics and detector effects.
+\begin{enumerate}
+	\item \textbf{Generation}: The hard scatter process is produced using Monte Carlo software where the Matrix Element (ME) for each event is calculated. The Powheg software \cite{powheg} is frequently used for next-to-leading order (NLO) samples produced by the CMS Collaboration and MADGRAPH5\_aMC@NLO \cite{MadGraph} is typically used to produce leading order (LO) samples. 
+	After the hard scattering process, the PYTHIA software \cite{PYTHIA} is used to simulate the parton shower (PS), which models the emission of QCD radiation through initial state radiation (ISR) and final state radiation (FSR).
+	PYTHIA is also used to simulate hadronization, the process by which quarks and gluons form color-neutral hadrons. 
+	If additional jets are produced in the ME, jet matching is performed in this step (the details of jet matching will be discussed in Section \ref{sec:DataMC-EFT}).
+	\item \textbf{Simulation}: This step models the CMS detector, including the magnetic field and how the detector material affects the particles.
+	\item \textbf{Digitization}: This steps performs the simulation of pileup in the detector, calibration, and applies the L1 and HLT trigger menus. It mimics the steps that data events undergo when being digitized and saved after an event is accepted. At this stage, simulated events look like raw data from the CMS detector. 
+	\item \textbf{Reconstruction}: This step applies algorithms which identify and reconstruct particles using data from each subdetector. The details of global event reconstruction will be discussed in Chapter \ref{ch:ObjectReco}. This step is the same for both simulated and real CMS data. 
+	\item \textbf{miniAOD-nanoAOD}: Particle information is converted to and saved in the standard CMS data format called NanoAOD. These steps are the same for both simulated and real CMS data.
+\end{enumerate}
+
+
+\subsection{Background Samples}\label{subsec:DataMC-MC-background}
+The SM datasets produced by the CMS collaboration are used for the necessary background samples. 
+The background with the largest contribution to the dilepton \ttbar final state is single top production in association with a W boson, denoted $tW$. In the case where the sole $W$ and the $W$ from the top quark both decay leptonically, the resulting topology is $l\nu$$l\nu$$b$. 
+Another contribution to background is the Drell-Yan (DY) process, where a quark and antiquark pair annihilate to form either a virtual photon or Z boson and then decay into an $l^+l^-$ pair. 
+Additionally, diboson and triboson processes provide a small contribution to the background.
+The complete list of background processes and the theoretical cross sections used for normalization is provided in Table \ref{tab:backgroundMC}. 
+\begin{table}[h!]
+	\centering
+	\caption{Background Monte Carlo processes}
+	\label{tab:backgroundMC}
+	\fontsize{10}{12}\selectfont
+	\begin{tabular}{l|c} %|l}
+		\textbf{Physics Process} & \textbf{Cross Section (pb)} \\ %& Cross Section Precision \\ 
+		\hline
+		$pp \rightarrow Z/\gamma^* + \text{jets} \rightarrow \ell^{+}\ell^{-}$ & 24635.2 \\ 
+		$pp \rightarrow t\bar{t}\gamma + \text{jets}$ & 3.697	\\
+		$pp \rightarrow t\bar{t}W \rightarrow t\bar{t}(\ell\nu)$ & 0.2043 \\
+		$pp \rightarrow t\bar{t}(Z/\gamma^*) \rightarrow t\bar{t}(\ell^{+}\ell^{-} /\nu\bar{\nu})$ & 0.281	\\
+		$pp \rightarrow \bar{t}W^+ \rightarrow \bar{b}W^-W^+ \text{ with at least one } W \rightarrow \ell\nu$ & 19.47	\\
+		$pp \rightarrow tW^- \rightarrow b W^+ W^- \text{ with at least one }W \rightarrow \ell \nu $ & 19.47	\\
+		$pp \rightarrow W^\pm \rightarrow \ell^\pm \nu + \text{jets}$ & 61526.7 \\
+		$pp \rightarrow W^+W^- \rightarrow \ell^+\nu\, \ell^- \bar{\nu} $ & 12.178 \\
+		$pp \rightarrow W^+W^-W^\pm$ & 0.2086 \\
+		$pp \rightarrow W^+W^- Z$ & 0.1651 \\
+		$pp \rightarrow W^\pm Z \rightarrow \ell^\pm \nu\, \ell^+\ell^-$ & 5.2843 \\
+		$pp \rightarrow W^\pm ZZ$ & 0.05565 \\
+		$pp \rightarrow ZZ \rightarrow \ell^{+}\ell^{-} \ell^{+}\ell^{-}$ & 1.256 \\
+		$pp \rightarrow ZZZ$ & 0.01398 \\
+	\end{tabular}
+\end{table}
+
+\subsection{Signal Samples}\label{sec:DataMC-EFT}
+Monte Carlo samples for the dilepton \ttbar signal were produced at leading order (LO) using {MADGRAPH5\_aMC@NLO}
+version 2.6.5 (refereed to as MadGraph) with the SMEFTsim topU3l model to include the effects of the EFT operators as discussed in Chapter \ref{ch:Theory}. The parton showering (PS) and hadronization are modeled using PYTHIA.
+Ideally, \ttbar samples would be simulated at next-to-leading order (NLO) to include higher order corrections. Given the abundance of \ttbar events in LHC data, the statistical uncertainties are small so the differences between LO simulation and data are noticeable. However, many problems arise when attempting to include EFT effects with NLO modeling, including high computation time, events with very large weights that can incorrectly skew statistics, and a non-negligible number of events with negative weights. Therefore, the EFT sample is produced at LO. An NLO sample would include contributions from loops and from soft or collinear particles. As an approximation of the soft or collinear contributions, the EFT signal sample is produced at LO with an additional jet in the Matrix Element (ME) calculation. The top quark decays are included in MadGraph such that the top quarks are produced on-shell. 
+
+The inclusion of an extra jet in the ME requires the use of a jet matching and merging procedure at the generation level, after MadGraph has calculated the ME and PYTHIA has modeled the PS. Without a matching and merging procedure, there would be an excess of events of \ttbar+1 jet produced 
+because of double counting between ME and PS contributions. 
+The MLM matching scheme is an event-rejection technique used to prevent double counting of events with an extra jet. First, the harder jet emissions are produced by MadGraph, where EFT effects can be included. A cutoff scale (xqcut) is specified such that only events with a jet passing the xqcut are passed on to PYTHIA. After PS and before hadronization, using a cutoff scale (qCut), 
+final state jets are matched to the partons that were produced by the ME. If all of the jets are matched to partons, the event is saved. This way, the ME and PS are used together to produce a MC sample at LO of \ttbar + jets that correctly includes some higher order contributions from the PS without double counting events. 
+
+
+EFT effects are included in the ME calculation but not in the PS calculation, so there could be discrepancies when jet matching is used to produce an EFT sample. There could be events from the ME that included EFT effects but were removed by jet matching without being replaced. 
+However, it was shown in Ref. \cite{JetMatchingEFT} that for the operators included in this sample, this effect is negligible. Additional checks to confirm the validity of the EFT parameterization in relation to the MLM matching are described in Section \ref{subsec:DataMC-EFTval-DJR}.
+
+
+\subsection{EFT sample production}\label{subsc:DataMC-EFT-MCprod}
+
+As discussed in Chapter \ref{ch:Theory}, 
+153 EFT fit coefficients are needed in order to parameterize the cross section as a function of the 16 WCs considered in this analysis. In order to solve for the EFT fit coefficients, the cross section at 153 distinct sets of WC values must be calculated. Hypothetically, this could be accomplished by producing 153 different MC samples where each sample is produced at a different set of WC values. However, this is extremely computationally expensive and not feasible. Instead, the reweighting feature in MadGraph is utilized to produce a single sample that includes all of the necessary information. % \cite{MG_reweighting} 
+Every event from MadGraph has an associated event weight, where each event weight ($w_i$) represents how much that event contributes to the total cross section of the process being produced ($\sigma_{\text{process}}$), such that for $N$ events produced,
+\begin{equation}
+	\sigma_{\text{process}} \propto \sum_{i=1}^{N}w_i
+\end{equation}
+
+First, an initial value for each WC is provided to MadGraph, referred to as the starting point. The events are initially produced with the WC set to this starting point. The user also provides MadGraph with a set of alternative values for the WCs, called reweight points. MadGraph reweights each event to all of the different reweight points, recalculating the event weight for each set of reweight values. The result is a sample where the original event kinematics are unchanged, but the event weight at many reweight points is available. In this case, at least 153 reweight points are calculated by MadGraph, and used to solve for the EFT fit coefficients for each event. The values of the EFT fit coefficients are saved per event in the NanoAOD data format. As a result, the weight for each event in the EFT sample is parameterized as a function of the WCs. 
+
+Many EFT effects scale with energy, so this analysis is the most sensitive to EFT effects in the high energy tail of \ttbar events. However, the number of events in this region is much smaller than in the lower energy region. MC samples mimic this distribution of statistics, making it likely that the produced sample would be statistically limited in the high energy region where the analysis is most sensitive. To mitigate this problem, the \ttbar EFT sample was generated in three \mtt intervals: $m_{tt}<700$ GeV, $700 \leq m_{tt} < 900$ GeV and $m_{tt} \geq 900$ GeV. This was achieved by applying a filter during the production of each sample where only events within the given \mtt region were kept. This method was used to produce extra events in the two higher \mtt regions compared to the $m_{tt}<700$ GeV region. Producing extra events reduces the MC statistical uncertainty in the higher \mtt intervals. 
+
+
+\section{Validation of EFT Samples}\label{sec:DataMC-EFTval}
+The event weights of the EFT sample are used to validate the statistical power of the sample. 
+Additionally, the physics validity of the EFT sample is validated to confirm that the EFT sample accurately reproduces the SM distributions and that the EFT parameterization (the event weight dependence on the WC values) is accurate.
+
+\subsection{Event Weights}\label{subsec:DataMC-EFTval-weights}
+The initial event weights are produced at the starting point of the sample, so the choice of WC values at the starting point directly affects the distribution of event weights at other points in WC space. 
+If there is a substantial number of events with either very small or very large event weights, this could reduce the statistical power of the sample at different points in WC space. Additionally if there is a small number of events with weights that are many orders of magnitude larger than the rest of the sample, this can introduce a bias. Distributions of the event weights of the sample at a variety of WC values were checked to examine the statistical power at different values of WCs to confirm the sample is not skewed from very small or very large weights. An example of this check is shown in Figure \ref{fig:EventWeights}. 
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.7\columnwidth]{EventWeights.pdf}
+	\caption{Event weight distributions at multiple EFT reweight points. The log of the event weight is plotted on the x-axis. The number of simulated events with that event weight is plotted on the y-axis. The SM distribution corresponds to all WCs set to zero. EFT Reweight 1 corresponds to the all four quark operators set to 3.0 and the $c_{tG}$ operators set to 1.0. EFT Reweight 2 and EFT Reweight 3 set the WC values to larger values ranging from 3 to 12.}
+	\label{fig:EventWeights}
+\end{figure}
+% st_pt = {"ctGIm": -0.5, "ctGRe":-0.5, "cQj38": 1.5, "cQj18": 1.5,
+%           "cQu8": 1.5, "cQd8": 1.5, "ctj8": 1.5, "ctu8": 1.5,
+%           "ctd8": 1.5, "cQj31": 1.5, "cQj11": 1.5, "cQu1": 1.5,
+%           "cQd1": 1.5, "ctj1": 1.5, "ctu1": 1.5, "ctd1": 1.5}
+% rwgt_pt1 = {"ctGIm": 1.0, "ctGRe":1.0, "cQj38": 3.0, "cQj18": 3.0,
+%           "cQu8": 3.0, "cQd8": 3.0, "ctj8": 3.0, "ctu8": 3.0,
+%           "ctd8": 3.0, "cQj31": 3.0, "cQj11": 3.0, "cQu1": 3.0,
+%           "cQd1": 3.0, "ctj1": 3.0, "ctu1": 3.0, "ctd1": 3.0}
+% rwgt_pt2 = {'ctGIm': 3, 'ctGRe':3, 'cQj38':12.0, 'cQj18':10.0,
+%             'cQu8':8.0, 'cQd8':18.0, 'ctj8':6.0, 'ctu8':9,
+%             'ctd8':18.0, 'cQj31':6.0, 'cQj11':6.0, 'cQu1':6.0,
+%             'cQd1':9, 'ctj1':5, 'ctu1':7, 'ctd1':9}
+% rwgt_pt3 = {'ctGIm': 4, 'ctGRe':4, 'cQj38':12.0, 'cQj18':12.0,
+%             'cQu8':12.0, 'cQd8':12.0, 'ctj8':12.0, 'ctu8':12,
+%             'ctd8':12.0, 'cQj31':12.0, 'cQj11':12.0, 'cQu1':12.0,
+%             'cQd1':12, 'ctj1':12, 'ctu1':12, 'ctd1':12}
+
+\subsection{Standard Model Validation}\label{subsec:DataMC-EFTval-SM} 
+To validate the EFT sample at the SM, the EFT sample was compared to multiple SM samples produced and approved by the CMS collaboration:
+\begin{enumerate}
+	\item \textbf{\ttPowheg}: NLO Powheg sample, dilepton \ttbar decays 
+	\item \textbf{\ttjetsLO}: LO MadGraph sample produced with +0123 jets using MLM matching, dilepton \ttbar decays
+	\item \textbf{\ttjetsNLO}: NLO MadGraph sample, inclusive \ttbar decays
+\end{enumerate}
+
+The \ttPowheg sample is the most accurate and precise \ttbar model available for use within CMS. Comparison between the EFT sample and the \ttPowheg sample provides insight into the discrepancy between the LO and NLO sample generation. 
+The \ttjetsNLO sample is also an NLO sample, but it is produced using MadGraph. Comparisons between \ttPowheg, \ttjetsNLO, and the EFT sample provides insight into the differences that arise from the usage of MadGraph versus Powheg.
+The goal is for the \ttbar EFT sample to match the \ttjetsLO sample as closely as possible since that sample is also produced at LO with additional jets using the MLM technique. Noticeable differences in the distributions could point to problems in the EFT sample not accurately reproducing the SM scenario. However, some differences are expected since the \ttjetsLO is produced with two more additional jets than the \ttbar EFT sample.
+
+The following kinematic variables were used to validate the \ttbar EFT samples: invariant mass of the top quarks ($m_{tt}$), invariant mass of the leptons ($m_{ll}$), transverse momentum of the leading lepton ($p_T(l_0)$), $\Delta R$ separation between the leptons ($\Delta R(ll)$), and number of jets (njets). 
+Figure \ref{fig:SM_validation}, shows the comparison between the the EFT sample and the three SM samples. 
+Since the EFT sample will be normalized to the NNLO \ttbar cross section, the importance here is that the shape of the distributions matches as closely as possible. Each sample in Figure \ref{fig:SM_validation} is normalized to unity for this comparison. 
+
+\begin{figure}
+	% \centering
+	\subfloat[$\Delta R$ between the two leading leptons.]{\includegraphics[width=0.5\columnwidth]{TT01j2l_norm1_SMrwgt_dr_leps.pdf}}
+	\hfill
+	\subfloat[$p_T$ of the leading lepton.]{\includegraphics[width=0.5\columnwidth]{TT01j2l_norm1_SMrwgt_l0pt.pdf}}\\
+	\hfill 
+	\subfloat[Invariant mass of the leading 2 leptons.]{\includegraphics[width=0.5\columnwidth]{TT01j2l_norm1_SMrwgt_mll.pdf}}
+	\hfill 
+	\subfloat[Invariant mass of the 2 top quarks.]{\includegraphics[width=0.5\columnwidth]{TT01j2l_norm1_SMrwgt_mtt.pdf}}
+	\caption{Validation plots of the EFT sample reweighted to the SM. TT01j2l is the EFT sample, TTJets\_Dilep\_mgMLM is the \ttjetsLO sample, TTJets\_centralUL17 is the \ttjetsNLO sample, and TTTo2L2Nu\_powheg is the \ttPowheg sample. }
+	\label{fig:SM_validation}
+\end{figure}
+
+\subsection{DJR Validation}\label{subsec:DataMC-EFTval-DJR}
+As previously discussed, the MLM jet matching procedure is applied to the \ttbar dilepton sample. The choice of xqcut = 20 and qCut = 30 must be validated at the SM and at a variety of points in WC space to confirm that the jet matching is correctly filling the phase space and double counting is prevented. To check this, the differential jet rate (DJR) is plotted. This variable directly corresponds to the choice of xqcut and qCut. 
+% \begin{equation}
+% 	k_T = \sqrt{2 \mathrm{min}(p_{Ti}, p_{Tj})[\cosh(\eta_i-\eta_j)-\cos(\phi_i-\phi_j)]}
+% \end{equation}
+The $k_T$ is a measure of separation between two particles, taking into account their momenta and angular separation. The DJR distribution represents the $k_T$ values where an event with $n$ jets transitions to an $n+1$ event \cite{JetMatchingEFT}. The goal for a sample with one additional jet is that total DJR distribution combining the DJR values for 0 and 1 partons is smooth, showing that the settings of MadGraph and Pythia are correctly filling the phase space and not double counting events. 
+
+For this EFT sample, the DJR distribution is checked at the starting point of the sample, the SM point where all WC are set to zero, and another EFT point where all coefficients are set to nonzero values. 
+Figure \ref{fig:DJR} contains these three scenarios, with no cuts or selections applied such that all events in the sample are included in the DJR plots. All three plots show a smooth DJR curve, confirming that the MLM jet matching procedure for the EFT sample is working correctly.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=0.31\columnwidth]{TT01j2lCARef_sm_djr01.pdf}
+	\includegraphics[width=0.31\columnwidth]{TT01j2lCARef_rwgt_djr01.pdf}
+	\includegraphics[width=0.275\columnwidth]{DJR_largeWC.pdf}
+	\caption{DJR plots reweighted to the SM (left), the starting point of the EFT sample (center), and a set of WC values larger than the starting point (right).}
+	\label{fig:DJR}
+\end{figure}
+
+\subsection{Validation of the EFT Parameterization}\label{subsec:DataMC-EFTval-EFT}
+The validity of the EFT parameterization in the sample is checked by comparing the cross section calculated using the sample with a dedicated MadGraph calculation. 
+Since the dedicated MadGraph cross section calculation does not rely on the reweighting procedure, it is considered the correct value to compare against. 
+The plots in Figure \ref{fig:1dquad} show this comparison. First, the SM cross section ($\sigma_{SM}$) is calculated using the EFT sample.
+Each WC is varied independently with all other WC set to zero. The EFT sample is the reweighted to each value ($\text{WC}_i=-10, -7, -4, -2, -1, 1, 2, 4, 7, 10$) and the total cross section is found by summing all of the event weights. Using MadGraph, the cross section for the SM and each WC value is calculated. The ratio of the EFT cross section, $\sigma_{SMEFT}$, and the SM cross section, $\sigma_{SM}$, for the EFT sample and the individual MadGraph points are plotted and compared. This ratio represents the change in the cross section as a function of WC value. The EFT sample has good agreement with the dedicated MadGraph points for all WC values, confirming that the EFT parameterization encoded in the sample is reliable. The quadratic parameterization plots for the remaining WCs are provided in Appendix \ref{app:EFTparam}.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=0.48\columnwidth]{quad_plots/quad_1d_ctGRe.pdf} 
+	\includegraphics[width=0.48\columnwidth]{quad_plots/quad_1d_cQd1.pdf}\\
+	\includegraphics[width=0.48\columnwidth]{quad_plots/quad_1d_ctu8.pdf}
+	\includegraphics[width=0.48\columnwidth]{quad_plots/quad_1d_cQj31.pdf}\\
+	\caption{EFT Parameterization cross section plots, showing the change of the cross section compared to the SM cross section as a function of the WC value. The "Dedicated Point" is calculated directly by MadGraph, while "LO(sample1)" and "LO(sample2)" are EFT samples. LO (sample2) corresponds to the settings used for this analysis. }
+	\label{fig:1dquad}
+\end{figure}
+
+The validity of the EFT parameterization when multiple WCs are set to nonzero values is validated using an additional EFT sample. A second EFT sample is produced at a different starting point. Since the starting point of a sample is calculated by MadGraph and does not rely on the reweighting procedure, the distribution of an EFT sample at its own starting point is considered the correct distribution. Then, the main EFT sample is reweighted to the starting point of the second sample to confirm that the distributions agree within statistical uncertainty. This check was performed for the EFT sample used in this analysis, validating the EFT parameterization is correct.   

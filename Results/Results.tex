@@ -1,0 +1,133 @@
+%%% References 
+% ATLAS EFT summary incl CMS: https://cds.cern.ch/record/2935536/files/ATL-PHYS-PUB-2025-028.pdf
+% webpage with pdfs of plots: https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PUBNOTES/ATL-PHYS-PUB-2025-028/
+% ATLAS measurement of ctG and ctq8 full Run2: https://arxiv.org/pdf/2202.12134
+% CMS physics results: https://twiki.cern.ch/twiki/bin/view/CMSPublic/PhysicsResultsCombined
+% TOP EFT summary: https://twiki.cern.ch/twiki/bin/view/CMSPublic/PhysicsResultsTOPSummaryFigures#Summary_of_EFT_measurements_with
+
+%%% SMP Results %%%
+% https://www.hepdata.net/record/ins2835035 -- FROZEN
+% https://arxiv.org/pdf/2504.02958
+
+\graphicspath{{Results/figures/}}
+\chapter{Results}\label{ch:Results}
+This chapter discusses the results of this analysis. First, fits are performed using an Asimov dataset, which is constructed such that the prediction matches the SM prediction of all WCs equal to zero. These fits are used to validate the statistical model and are described in Section \ref{sec:Results-SMexp}. The unblinded results of the analysis are presented and discussed in Section \ref{sec:Results-SMobs}. All results are consistent with the SM at the 95\% Confidence Level. Section \ref{sec:Results-syst} discusses the impacts of the systematic uncertainties on the results. 
+
+\section{SM Expected Limits}\label{sec:Results-SMexp}
+The one-dimensional \dnll scans for each WC are provided in Figures \ref{fig:Exp1Dscans_ctG}, \ref{fig:Exp1Dscans_singlet}, and \ref{fig:Exp1Dscans_octet}. The red line shows \dnll for the frozen case, where all other WCs are set to their SM value of zero. The black line shows \dnll where all other WCs are profiled. The $1\sigma$ and $2\sigma$ CI can be defined from these plots as the values of the WC for which \dnll equals 1 and 4, respectively. The CIs are also provided in Table \ref{tab:ExpCI} and Figure \ref{fig:ExpBestScan}. These scans are performed using an Asimov dataset, which is constructed such that the fit agrees with the SM expectation of all WCs equal to zero. These CIs indicate the expected sensitivity of the analysis. 
+
+The CIs reported in Table \ref{tab:ExpCI} can be thought of as the total uncertainty on the best fit value of the WCs, which includes the systematic and statistical uncertainties. Additional one-dimensional scans using Asimov data are performed where all nuisance parameters are frozen, meaning the only uncertainties contributing to the fit are statistical. The CIs obtained with all nuisance parameters frozen are significantly tighter, indicating that the measurement is primarily limited by systematic rather than statistical uncertainties. When the nuisance parameters are frozen, the profiled limit on \ctGRe improves by 85\%, the profiled limit on \ctGIm improves by 44\%, and the profiled limits of the four quark operators improve on average by 28\%. For the measurement of \ctGRe, the dominant obstacle to improve precision are the systematic uncertainties. However, for the four quark operators, additional data would still be useful in improving the limits.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.3\columnwidth]{asimov/OverlayctGRe1DNLL_prelim.pdf}
+	\includegraphics[width=0.3\columnwidth]{asimov/OverlayctGIm1DNLL_prelim.pdf}
+	\caption{Expected \dnll values from one-dimensional scans of \ctGRe and \ctGIm. The red line shows the \dnll values where all other WC are set to their SM value of zero. The black line shows the \dnll values where all other WC are profiled.}
+	\label{fig:Exp1Dscans_ctG}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.3\columnwidth]{asimov/OverlaycQj111DNLL_prelim.pdf}
+	\includegraphics[width=0.3\columnwidth]{asimov/OverlaycQj311DNLL_prelim.pdf} \\
+	\includegraphics[width=0.3\columnwidth]{asimov/OverlaycQu11DNLL_prelim.pdf}
+	\includegraphics[width=0.3\columnwidth]{asimov/OverlaycQd11DNLL_prelim.pdf}  \\
+	\includegraphics[width=0.3\columnwidth]{asimov/Overlayctu11DNLL_prelim.pdf}
+	\includegraphics[width=0.3\columnwidth]{asimov/Overlayctd11DNLL_prelim.pdf}
+	\includegraphics[width=0.3\columnwidth]{asimov/Overlayctj11DNLL_prelim.pdf}
+	\caption{Expected \dnll values from one-dimensional scans of color singlet WCs. The red line shows the \dnll values where all other WC are set to their SM value of zero. The black line shows the \dnll values where all other WC are profiled.}
+	\label{fig:Exp1Dscans_singlet}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.3\columnwidth]{asimov/OverlaycQj181DNLL_prelim.pdf}
+	\includegraphics[width=0.3\columnwidth]{asimov/OverlaycQj381DNLL_prelim.pdf} \\
+	\includegraphics[width=0.3\columnwidth]{asimov/OverlaycQu81DNLL_prelim.pdf}
+	\includegraphics[width=0.3\columnwidth]{asimov/OverlaycQd81DNLL_prelim.pdf}  \\
+	\includegraphics[width=0.3\columnwidth]{asimov/Overlayctu81DNLL_prelim.pdf}
+	\includegraphics[width=0.3\columnwidth]{asimov/Overlayctd81DNLL_prelim.pdf}
+	\includegraphics[width=0.3\columnwidth]{asimov/Overlayctj81DNLL_prelim.pdf}
+	\caption{Expected \dnll values from one-dimensional scans of color octet WCs. The red line shows the \dnll values where all other WC are set to their SM value of zero. The black line shows the \dnll values where all other WC are profiled.}
+	\label{fig:Exp1Dscans_octet}
+\end{figure}
+
+\begin{table}[h!]
+    \centering
+    \caption{Expected $2\sigma$ Confidence Intervals from 1D Scans}
+    \label{tab:ExpCI}
+    \begin{tabular}{c|c|c}
+        WC/$\Lambda^2$ [TeV$^{-2}$]& $2\sigma$ CI (Others Profiled) & $2\sigma$ CI (Others Fixed to SM) \\
+        \hline
+	    ctGRe & [-0.34, 0.34] & [-0.33, 0.32] \\
+	    ctGIm & [-1.00, 0.99] & [-0.84, 0.81] \\
+	    cQj11 & [-0.45, 0.47] & [-0.4, 0.42]  \\
+	    cQj31 & [-0.48, 0.44] & [-0.44, 0.38] \\
+	    ctu1 & [-0.46, 0.47] & [-0.44, 0.44]  \\
+	    ctd1 & [-0.60, 0.62] & [-0.54, 0.58]  \\
+	    ctj1 & [-0.41, 0.38] & [-0.38, 0.34]  \\
+	    cQu1 & [-0.58, 0.56] & [-0.55, 0.52]  \\
+	    cQd1 & [-0.77, 0.76] & [-0.71, 0.69]  \\
+	    cQj18 & [-1.27, 0.92] & [-1.08, 0.6]  \\
+		cQj38 & [-1.16, 1.16] & [-1.07, 0.88] \\
+		ctu8 & [-1.18, 0.96] & [-1.06, 0.64]  \\
+		ctd8 & [-1.52, 1.31] & [-1.45, 0.87]  \\
+	    ctj8 & [-0.89, 0.69] & [-0.67, 0.45]  \\ 
+	    cQu8 & [-1.39, 1.12] & [-1.33, 0.89]  \\
+	    cQd8 & [-1.82, 1.54] & [-1.78, 1.2]   \\
+    \end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.75\columnwidth]{asimov/BestScanPlot260520_FINAL_asimov_fixedtitles.pdf}
+	\caption{Expected Confidence Intervals from 1D Scans. The $1\sigma$ CIs (thick line) and $2\sigma$ (thin line) CIs are shown for the case where other WCs are fixed to zero (red), and the case where other WCs are profiled (black).}
+	\label{fig:ExpBestScan}
+\end{figure}
+
+
+\FloatBarrier
+\section{Systematic Uncertainties}\label{sec:Results-syst}
+% https://hep-physics.rockefeller.edu/luc/technical_reports/cdf5776_pulls.pdf
+% https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/latest/part3/nonstandard/?h=pull#fit-parameter-uncertainties
+% https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/latest/tutorial2023/parametric_exercise/?h=impact#impacts
+
+% TOP-17-001 fits{}
+% https://indico.cern.ch/event/747850/contributions/3104499/attachments/1700096/2740543/2018_08_16_approval_TOP-17-001_v3.pdf
+The effects of the various uncertainties in the analysis are checked using impact plots, which show the best fit value for each nuisance parameter in the fit, an associated uncertainty, and the impact of varying the best fit value to $\pm 1\sigma$ on the WC fit. 
+The left-hand side of the impact plots shows the pull defined as
+\begin{equation}\label{eq:ImpactsPullDef}
+	\frac{\nu-\nu_0}{\sigma_0}
+\end{equation}
+where $\nu$ is the postfit nuisance parameter value, $\nu_0$ is the prefit nuisance parameter value, and $\sigma_0$ is the prefit uncertainty. The error bars are calculated as the post-fit uncertainty divided by the prefit uncertainty. 
+Therefore, if the postfit and prefit uncertainty are identical, the error bars are plotted at $\pm 1$. If the post-fit uncertainty is constrained compared to the prefit uncertainty, then the error bars are less than $\pm 1$. 
+A second type of pull is denoted on the plot with a blue "X", and is defined as 
+\begin{equation}
+	\frac{\nu-\nu_0}{\sqrt{\sigma_0^2 - \sigma^2}}
+\end{equation}
+using the same notation as Equation \ref{eq:ImpactsPullDef}, and $\sigma$ is the post-fit uncertainty \cite{PullsDoc}. 
+
+The right hand side of the plot shows the impact of each nuisance parameter, which is defined as the change of the parameter of interest as the nuisance parameter is shifted to its $\pm 1\sigma$ values. So in this case, the right hand side of the plot shows the impact of varying the nuisance parameter on the best fit value for the WC. All impact plots are produced with all other WC values set to zero. 
+
+The impacts are first created using the Asimov dataset, to check the expectation for how each uncertainty impacts the fit. Examples of the impact plots for Re$c_{tG}$, a color singlet WC and a color octet WC are shown in Figures \ref{fig:ExpImpactsctGRe}, \ref{fig:ExpImpactsctu1}, \ref{fig:ExpImpactsctu8}, respectively. These plots show a few of the theory nuisance parameters (FSR, ISR, hdamp, LOtoNLO) being constrained by the fit. This is largely consistent with previous dilepton \ttbar analysis which also saw constraints on theory parameters in the Asimov fits \cite{TOP-17-001}. 
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.7\columnwidth]{asimov/impactsctGRe.pdf}
+	\caption{Expected impact plot for ctGRe.}
+	\label{fig:ExpImpactsctGRe}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.7\columnwidth]{asimov/impactsctu1.pdf}
+	\caption{Expected impact plot for ctu1.}
+	\label{fig:ExpImpactsctu1}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.7\columnwidth]{asimov/impactsctu8.pdf}
+	\caption{Expected impact plot for ctu8.}
+	\label{fig:ExpImpactsctu8}
+\end{figure}

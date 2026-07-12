@@ -1,0 +1,468 @@
+\begin{thebibliography}{56}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Alwall et~al.(2014)Alwall, Frederix, Frixione, Hirschi, Maltoni,
+  Mattelaer, Shao, Stelzer, Torrielli, and Zaro]{MadGraph}
+J.~Alwall, R.~Frederix, S.~Frixione, V.~Hirschi, F.~Maltoni, O.~Mattelaer,
+  H.-S. Shao, T.~Stelzer, P.~Torrielli, and M.~Zaro.
+\newblock The automated computation of tree-level and next-to-leading order
+  differential cross sections, and their matching to parton shower simulations.
+\newblock \emph{Journal of High Energy Physics}, 2014\penalty0 (7), July 2014.
+\newblock ISSN 1029-8479.
+\newblock \doi{10.1007/jhep07(2014)079}.
+\newblock URL \url{http://dx.doi.org/10.1007/JHEP07(2014)079}.
+
+\bibitem[Bierlich et~al.(2022)Bierlich, Chakraborty, Desai, Gellersen,
+  Helenius, Ilten, Lönnblad, Mrenna, Prestel, Preuss, Sjöstrand, Skands,
+  Utheim, and Verheyen]{PYTHIA}
+C.~Bierlich, S.~Chakraborty, N.~Desai, L.~Gellersen, I.~Helenius, P.~Ilten,
+  L.~Lönnblad, S.~Mrenna, S.~Prestel, C.~T. Preuss, T.~Sjöstrand, P.~Skands,
+  M.~Utheim, and R.~Verheyen.
+\newblock A comprehensive guide to the physics and usage of pythia 8.3, 2022.
+\newblock URL \url{https://arxiv.org/abs/2203.11601}.
+
+\bibitem[Bodek et~al.(2012)Bodek, van Dyne, Han, Sakumoto, and
+  Strelnikov]{RochesterCorr}
+A.~Bodek, A.~van Dyne, J.~Y. Han, W.~Sakumoto, and A.~Strelnikov.
+\newblock Extracting muon momentum scale corrections for hadron collider
+  experiments.
+\newblock \emph{The European Physical Journal C}, 72\penalty0 (10), Oct. 2012.
+\newblock ISSN 1434-6052.
+\newblock \doi{10.1140/epjc/s10052-012-2194-8}.
+\newblock URL \url{http://dx.doi.org/10.1140/epjc/s10052-012-2194-8}.
+
+\bibitem[Bols et~al.(2020)Bols, Kieseler, Verzetti, Stoye, and Stakia]{DeepJet}
+E.~Bols, J.~Kieseler, M.~Verzetti, M.~Stoye, and A.~Stakia.
+\newblock Jet flavour classification using deepjet.
+\newblock \emph{Journal of Instrumentation}, 15\penalty0 (12):\penalty0
+  P12012–P12012, Dec. 2020.
+\newblock ISSN 1748-0221.
+\newblock \doi{10.1088/1748-0221/15/12/p12012}.
+\newblock URL \url{http://dx.doi.org/10.1088/1748-0221/15/12/P12012}.
+
+\bibitem[Brivio(2021)]{SMEFTsim_guide}
+I.~Brivio.
+\newblock Smeftsim 3.0 — a practical guide.
+\newblock \emph{Journal of High Energy Physics}, 2021\penalty0 (4), Apr. 2021.
+\newblock ISSN 1029-8479.
+\newblock \doi{10.1007/jhep04(2021)073}.
+\newblock URL \url{http://dx.doi.org/10.1007/JHEP04(2021)073}.
+
+\bibitem[Brivio et~al.(2017)Brivio, Jiang, and Trott]{SMEFTsim_package}
+I.~Brivio, Y.~Jiang, and M.~Trott.
+\newblock {The SMEFTsim package, theory and tools}.
+\newblock \emph{Journal of High Energy Physics}, 2017\penalty0 (12), Dec. 2017.
+\newblock ISSN 1029-8479.
+\newblock \doi{10.1007/jhep12(2017)070}.
+\newblock URL \url{http://dx.doi.org/10.1007/JHEP12(2017)070}.
+
+\bibitem[Butterworth et~al.(2016)Butterworth, Carrazza, Cooper-Sarkar, Roeck,
+  Feltesse, Forte, Gao, Glazov, Huston, Kassabov, McNulty, Morsch, Nadolsky,
+  Radescu, Rojo, and Thorne]{PDF4LHC}
+J.~Butterworth, S.~Carrazza, A.~Cooper-Sarkar, A.~D. Roeck, J.~Feltesse,
+  S.~Forte, J.~Gao, S.~Glazov, J.~Huston, Z.~Kassabov, R.~McNulty, A.~Morsch,
+  P.~Nadolsky, V.~Radescu, J.~Rojo, and R.~Thorne.
+\newblock Pdf4lhc recommendations for lhc run ii.
+\newblock \emph{Journal of Physics G: Nuclear and Particle Physics},
+  43\penalty0 (2):\penalty0 023001, Jan. 2016.
+\newblock ISSN 1361-6471.
+\newblock \doi{10.1088/0954-3899/43/2/023001}.
+\newblock URL \url{http://dx.doi.org/10.1088/0954-3899/43/2/023001}.
+
+\bibitem[Cacciari et~al.(2008)Cacciari, Salam, and Soyez]{antikt}
+M.~Cacciari, G.~P. Salam, and G.~Soyez.
+\newblock The anti-$k_t$ jet clustering algorithm.
+\newblock \emph{Journal of High Energy Physics}, 2008\penalty0 (04):\penalty0
+  063–063, Apr. 2008.
+\newblock ISSN 1029-8479.
+\newblock \doi{10.1088/1126-6708/2008/04/063}.
+\newblock URL \url{http://dx.doi.org/10.1088/1126-6708/2008/04/063}.
+
+\bibitem[{CMS Collaboration}(1997{\natexlab{a}})]{ECAL_TDR}
+{CMS Collaboration}.
+\newblock {The CMS electromagnetic calorimeter project}.
+\newblock 1997{\natexlab{a}}.
+\newblock URL \url{https://cds.cern.ch/record/349375}.
+
+\bibitem[{CMS Collaboration}(1997{\natexlab{b}})]{HCAL_TDR}
+{CMS Collaboration}.
+\newblock {The CMS hadron calorimeter project}.
+\newblock 1997{\natexlab{b}}.
+\newblock URL \url{https://cds.cern.ch/record/357153}.
+
+\bibitem[{CMS Collaboration}(1997{\natexlab{c}})]{Tracker_TDR}
+{CMS Collaboration}.
+\newblock {The CMS tracker system project}.
+\newblock 1997{\natexlab{c}}.
+\newblock URL \url{https://cds.cern.ch/record/368412}.
+
+\bibitem[{CMS Collaboration}(2008)]{TheCMSpaper}
+{CMS Collaboration}.
+\newblock {The CMS experiment at the CERN LHC}.
+\newblock \emph{JINST}, 3:\penalty0 S08004, 2008.
+\newblock \doi{10.1088/1748-0221/3/08/S08004}.
+\newblock URL \url{https://cds.cern.ch/record/1129810}.
+\newblock Also published by CERN Geneva in 2010.
+
+\bibitem[{CMS Collaboration}(2014)]{Tracker_slice}
+{CMS Collaboration}.
+\newblock Alignment of the cms tracker with lhc and cosmic ray data.
+\newblock \emph{Journal of Instrumentation}, 9\penalty0 (06):\penalty0
+  P06009–P06009, 2014.
+\newblock ISSN 1748-0221.
+\newblock \doi{10.1088/1748-0221/9/06/p06009}.
+\newblock URL \url{http://dx.doi.org/10.1088/1748-0221/9/06/P06009}.
+
+\bibitem[{CMS Collaboration}(2017)]{ParticleFlow}
+{CMS Collaboration}.
+\newblock Particle-flow reconstruction and global event description with the
+  cms detector.
+\newblock \emph{Journal of Instrumentation}, 12\penalty0 (10):\penalty0 P10003,
+  oct 2017.
+\newblock \doi{10.1088/1748-0221/12/10/P10003}.
+\newblock URL \url{https://doi.org/10.1088/1748-0221/12/10/P10003}.
+
+\bibitem[{CMS Collaboration}(2018{\natexlab{a}})]{CMS_muonsRun2}
+{CMS Collaboration}.
+\newblock Performance of the cms muon detector and muon reconstruction with
+  proton-proton collisions at $\sqrt{s}=$ 13 tev.
+\newblock \emph{Journal of Instrumentation}, 13\penalty0 (06):\penalty0
+  P06015–P06015, 2018{\natexlab{a}}.
+\newblock ISSN 1748-0221.
+\newblock \doi{10.1088/1748-0221/13/06/p06015}.
+\newblock URL \url{http://dx.doi.org/10.1088/1748-0221/13/06/P06015}.
+
+\bibitem[{CMS Collaboration}(2018{\natexlab{b}})]{heavyjets}
+{CMS Collaboration}.
+\newblock Identification of heavy-flavour jets with the cms detector in pp
+  collisions at 13 tev.
+\newblock \emph{Journal of Instrumentation}, 13\penalty0 (05):\penalty0
+  P05011–P05011, May 2018{\natexlab{b}}.
+\newblock ISSN 1748-0221.
+\newblock \doi{10.1088/1748-0221/13/05/p05011}.
+\newblock URL \url{http://dx.doi.org/10.1088/1748-0221/13/05/P05011}.
+
+\bibitem[{{CMS Collaboration}}(2019)]{TOP-17-001}
+{{CMS Collaboration}}.
+\newblock Measurement of the $t\bar{t}$ production cross section, the top quark
+  mass, and the strong coupling constant using dilepton events in pp collisions
+  at $\sqrt{s}=13$ tev.
+\newblock \emph{The European Physical Journal C}, 79\penalty0 (5), Apr. 2019.
+\newblock ISSN 1434-6052.
+\newblock \doi{10.1140/epjc/s10052-019-6863-8}.
+\newblock URL \url{http://dx.doi.org/10.1140/epjc/s10052-019-6863-8}.
+
+\bibitem[{CMS Collaboration}(2020{\natexlab{a}})]{HCAL_Run2}
+{CMS Collaboration}.
+\newblock Calibration of the cms hadron calorimeters using proton-proton
+  collision data at $\sqrt{s}=$ 13 tev.
+\newblock \emph{Journal of Instrumentation}, 15\penalty0 (05):\penalty0
+  P05002–P05002, May 2020{\natexlab{a}}.
+\newblock ISSN 1748-0221.
+\newblock \doi{10.1088/1748-0221/15/05/p05002}.
+\newblock URL \url{http://dx.doi.org/10.1088/1748-0221/15/05/P05002}.
+
+\bibitem[{CMS Collaboration}(2020{\natexlab{b}})]{L1_Run2}
+{CMS Collaboration}.
+\newblock Performance of the cms level-1 trigger in proton-proton collisions at
+  $\sqrt{s}=$ 13 tev.
+\newblock \emph{Journal of Instrumentation}, 15\penalty0 (10):\penalty0
+  P10017–P10017, Oct. 2020{\natexlab{b}}.
+\newblock ISSN 1748-0221.
+\newblock \doi{10.1088/1748-0221/15/10/p10017}.
+\newblock URL \url{http://dx.doi.org/10.1088/1748-0221/15/10/P10017}.
+
+\bibitem[{CMS Collaboration}(2020{\natexlab{c}})]{PileupMitigation}
+{CMS Collaboration}.
+\newblock Pileup mitigation at cms in 13 tev data.
+\newblock \emph{Journal of Instrumentation}, 15\penalty0 (09):\penalty0
+  P09018–P09018, Sept. 2020{\natexlab{c}}.
+\newblock ISSN 1748-0221.
+\newblock \doi{10.1088/1748-0221/15/09/p09018}.
+\newblock URL \url{http://dx.doi.org/10.1088/1748-0221/15/09/P09018}.
+
+\bibitem[{CMS Collaboration}(2021)]{HEEPid}
+{CMS Collaboration}.
+\newblock Electron and photon reconstruction and identification with the cms
+  experiment at the cern lhc.
+\newblock \emph{Journal of Instrumentation}, 16\penalty0 (05):\penalty0 P05014,
+  May 2021.
+\newblock ISSN 1748-0221.
+\newblock \doi{10.1088/1748-0221/16/05/p05014}.
+\newblock URL \url{http://dx.doi.org/10.1088/1748-0221/16/05/P05014}.
+
+\bibitem[{CMS Collaboration}(2022)]{Tracker_Run2}
+{CMS Collaboration}.
+\newblock Strategies and performance of the cms silicon tracker alignment
+  during lhc run 2.
+\newblock \emph{Nuclear Instruments and Methods in Physics Research Section A:
+  Accelerators, Spectrometers, Detectors and Associated Equipment},
+  1037:\penalty0 166795, 2022.
+\newblock ISSN 0168-9002.
+\newblock \doi{https://doi.org/10.1016/j.nima.2022.166795}.
+\newblock URL
+  \url{https://www.sciencedirect.com/science/article/pii/S0168900222002960}.
+
+\bibitem[{CMS Collaboration}(2023)]{BTV_DeepJet_SFPres}
+{CMS Collaboration}.
+\newblock {Performance summary of AK4 jet b tagging with data from
+  proton-proton collisions at 13 TeV with the CMS detector}, 2023.
+\newblock URL \url{https://cds.cern.ch/record/2854609}.
+
+\bibitem[{CMS Collaboration}(2024{\natexlab{a}})]{Combine}
+{CMS Collaboration}.
+\newblock The cms statistical analysis and combination tool: Combine.
+\newblock \emph{Computing and Software for Big Science}, 8\penalty0 (1), Nov.
+  2024{\natexlab{a}}.
+\newblock ISSN 2510-2044.
+\newblock \doi{10.1007/s41781-024-00121-4}.
+\newblock URL \url{http://dx.doi.org/10.1007/s41781-024-00121-4}.
+
+\bibitem[{CMS Collaboration}(2024{\natexlab{b}})]{ECAL_run2}
+{CMS Collaboration}.
+\newblock Performance of the cms electromagnetic calorimeter in pp collisions
+  at $\sqrt{s}=$ 13 tev.
+\newblock \emph{Journal of Instrumentation}, 19\penalty0 (09):\penalty0 P09004,
+  2024{\natexlab{b}}.
+\newblock ISSN 1748-0221.
+\newblock \doi{10.1088/1748-0221/19/09/p09004}.
+\newblock URL \url{http://dx.doi.org/10.1088/1748-0221/19/09/P09004}.
+
+\bibitem[{CMS Collaboration}(2024{\natexlab{c}})]{HLT_Run2}
+{CMS Collaboration}.
+\newblock Performance of the cms high-level trigger during lhc run 2.
+\newblock \emph{Journal of Instrumentation}, 19\penalty0 (11):\penalty0 P11021,
+  Nov. 2024{\natexlab{c}}.
+\newblock ISSN 1748-0221.
+\newblock \doi{10.1088/1748-0221/19/11/p11021}.
+\newblock URL \url{http://dx.doi.org/10.1088/1748-0221/19/11/P11021}.
+
+\bibitem[{CMS Collaboration}(2025)]{DCTR}
+{CMS Collaboration}.
+\newblock Reweighting simulated events using machine-learning techniques in the
+  cms experiment.
+\newblock \emph{The European Physical Journal C}, 85\penalty0 (5), May 2025.
+\newblock ISSN 1434-6052.
+\newblock \doi{10.1140/epjc/s10052-025-14097-x}.
+\newblock URL \url{http://dx.doi.org/10.1140/epjc/s10052-025-14097-x}.
+
+\bibitem[{{CMS Collaboration}}(2026)]{L1Prefire}
+{{CMS Collaboration}}.
+\newblock {L1 Prefiring Weight Recipe}, 2026.
+\newblock URL
+  \url{https://twiki.cern.ch/twiki/bin/viewauth/CMS/L1PrefiringWeightRecipe}.
+
+\bibitem[{{CMS Collaboration, BTV POG}}(2026)]{BTVPOG}
+{{CMS Collaboration, BTV POG}}.
+\newblock {TOP JetMET Analysis (Run2) }, 2026.
+\newblock URL \url{https://btv-wiki.docs.cern.ch/}.
+
+\bibitem[{{CMS Collaboration, EGamma POG}}(2026)]{EGammaSF}
+{{CMS Collaboration, EGamma POG}}.
+\newblock {EgammaUL2016To2018}, 2026.
+\newblock URL
+  \url{https://twiki.cern.ch/twiki/bin/viewauth/CMS/EgammaUL2016To2018}.
+
+\bibitem[{{CMS Collaboration, JERC POG}}(2026)]{JECuncert}
+{{CMS Collaboration, JERC POG}}.
+\newblock {Jet Energy Resolution and Corrections Uncertainty Sources}, 2026.
+\newblock URL \url{https://cms-jerc.web.cern.ch/JECUncertaintySources/}.
+
+\bibitem[{{CMS Collaboration, JetMET POG}}(2026)]{JetPUID}
+{{CMS Collaboration, JetMET POG}}.
+\newblock {Jet identification in high pile-up environment (PileupJetID) for
+  Ultra Legacy Data}, 2026.
+\newblock URL \url{https://twiki.cern.ch/twiki/bin/view/CMS/PileupJetIDUL}.
+
+\bibitem[{{CMS Collaboration, Muon POG}}(2026)]{MuonPOGSF}
+{{CMS Collaboration, Muon POG}}.
+\newblock {CMS Muon POG Wiki}, 2026.
+\newblock URL \url{https://muon-wiki.docs.cern.ch/guidelines/corrections/}.
+
+\bibitem[{{CMS Collaboration, Physics Validation Group}}(2026)]{PUuncert}
+{{CMS Collaboration, Physics Validation Group}}.
+\newblock {Utilities for Accessing Pileup Information for Data }, 2026.
+\newblock URL
+  \url{https://twiki.cern.ch/twiki/bin/viewauth/CMS/PileupJSONFileforData}.
+
+\bibitem[{{CMS Collaboration, TOP PAG}}(2026{\natexlab{a}})]{TopJME}
+{{CMS Collaboration, TOP PAG}}.
+\newblock {TOP JetMET Analysis (Run2) }, 2026{\natexlab{a}}.
+\newblock URL \url{https://twiki.cern.ch/twiki/bin/view/CMS/TopJME}.
+
+\bibitem[{{CMS Collaboration, TOP PAG}}(2026{\natexlab{b}})]{TopSyst}
+{{CMS Collaboration, TOP PAG}}.
+\newblock {TOP Systematic Uncertainties (Run2)}, 2026{\natexlab{b}}.
+\newblock URL \url{wiki.cern.ch/twiki/bin/viewauth/CMS/TopSystematics}.
+
+\bibitem[{CMS JetMET POG}(2026)]{METFiltersTwiki}
+{CMS JetMET POG}.
+\newblock Noise filter recommendations for runii \& run iii, 2026.
+\newblock URL
+  \url{https://twiki.cern.ch/twiki/bin/view/CMS/MissingETOptionalFiltersRun2}.
+
+\bibitem[{CMS LUM POG}(2025)]{LumiPOG}
+{CMS LUM POG}.
+\newblock Luminosity physics object group (lum pog), 2025.
+\newblock URL \url{https://twiki.cern.ch/twiki/bin/viewauth/CMS/TWikiLUM}.
+
+\bibitem[Czakon et~al.(2017)Czakon, Heymes, Mitov, Pagani, Tsinikos, and
+  Zaro]{toppt_NLOtoNNLO}
+M.~Czakon, D.~Heymes, A.~Mitov, D.~Pagani, I.~Tsinikos, and M.~Zaro.
+\newblock Top-pair production at the lhc through nnlo qcd and nlo ew.
+\newblock \emph{Journal of High Energy Physics}, 2017\penalty0 (10), Oct. 2017.
+\newblock ISSN 1029-8479.
+\newblock \doi{10.1007/jhep10(2017)186}.
+\newblock URL \url{http://dx.doi.org/10.1007/JHEP10(2017)186}.
+
+\bibitem[Degrande et~al.(2013)Degrande, Greiner, Kilian, Mattelaer, Mebane,
+  Stelzer, Willenbrock, and Zhang]{EFT_2013}
+C.~Degrande, N.~Greiner, W.~Kilian, O.~Mattelaer, H.~Mebane, T.~Stelzer,
+  S.~Willenbrock, and C.~Zhang.
+\newblock Effective field theory: A modern approach to anomalous couplings.
+\newblock \emph{Annals of Physics}, 335:\penalty0 21–32, Aug. 2013.
+\newblock ISSN 0003-4916.
+\newblock \doi{10.1016/j.aop.2013.04.016}.
+\newblock URL \url{http://dx.doi.org/10.1016/j.aop.2013.04.016}.
+
+\bibitem[Demortier and Lyons(2002)]{PullsDoc}
+L.~Demortier and L.~Lyons.
+\newblock Everything you always wanted to know about pulls, Aug. 2002.
+\newblock URL
+  \url{https://hep-physics.rockefeller.edu/luc/technical_reports/cdf5776_pulls.pdf}.
+\newblock Internal note.
+
+\bibitem[Evans and Bryant(2008)]{LHC_2008}
+L.~Evans and P.~Bryant.
+\newblock {LHC} machine.
+\newblock \emph{Journal of Instrumentation}, 3\penalty0 (08):\penalty0 S08001,
+  aug 2008.
+\newblock \doi{10.1088/1748-0221/3/08/S08001}.
+\newblock URL \url{https://doi.org/10.1088/1748-0221/3/08/S08001}.
+
+\bibitem[Feng(2010)]{Feng_2010}
+J.~L. Feng.
+\newblock Dark matter candidates from particle physics and methods of
+  detection.
+\newblock \emph{Annual Review of Astronomy and Astrophysics}, 48\penalty0
+  (1):\penalty0 495–545, Aug. 2010.
+\newblock ISSN 1545-4282.
+\newblock \doi{10.1146/annurev-astro-082708-101659}.
+\newblock URL \url{http://dx.doi.org/10.1146/annurev-astro-082708-101659}.
+
+\bibitem[Franzoni(2016)]{CMSDatasets}
+G.~Franzoni.
+\newblock {Dataset definition for CMS operations and physics analyses}.
+\newblock \emph{Nuclear and Particle Physics Proceedings}, 273-275:\penalty0
+  929--933, 2016.
+\newblock ISSN 2405-6014.
+\newblock \doi{https://doi.org/10.1016/j.nuclphysbps.2015.09.144}.
+\newblock URL
+  \url{https://www.sciencedirect.com/science/article/pii/S2405601415006331}.
+\newblock 37th International Conference on High Energy Physics (ICHEP).
+
+\bibitem[Frixione et~al.(2007)Frixione, Nason, and Ridolfi]{powheg}
+S.~Frixione, P.~Nason, and G.~Ridolfi.
+\newblock The powheg-hvq manual version 1.0, 2007.
+\newblock URL \url{https://arxiv.org/abs/0707.3081}.
+
+\bibitem[Goldouzian et~al.(2021)Goldouzian, Kim, Lannon, Martin, Mohrman, and
+  Wightman]{JetMatchingEFT}
+R.~Goldouzian, J.~H. Kim, K.~Lannon, A.~Martin, K.~Mohrman, and A.~Wightman.
+\newblock {Matching in $pp\to t\overline{t}W/Z/h+$ jet SMEFT studies}.
+\newblock \emph{Journal of High Energy Physics}, 2021\penalty0 (6), June 2021.
+\newblock ISSN 1029-8479.
+\newblock \doi{10.1007/jhep06(2021)151}.
+\newblock URL \url{http://dx.doi.org/10.1007/JHEP06(2021)151}.
+
+\bibitem[Grzadkowski et~al.(2010)Grzadkowski, Iskrzyński, Misiak, and
+  Rosiek]{WarsawBasis}
+B.~Grzadkowski, M.~Iskrzyński, M.~Misiak, and J.~Rosiek.
+\newblock Dimension-six terms in the standard model lagrangian.
+\newblock \emph{Journal of High Energy Physics}, 2010\penalty0 (10), Oct. 2010.
+\newblock ISSN 1029-8479.
+\newblock \doi{10.1007/jhep10(2010)085}.
+\newblock URL \url{http://dx.doi.org/10.1007/JHEP10(2010)085}.
+
+\bibitem[Haffner(2013)]{LHCschematic}
+J.~Haffner.
+\newblock {The CERN accelerator complex}.
+\newblock 2013.
+\newblock URL \url{https://cds.cern.ch/record/1621894}.
+\newblock General Photo.
+
+\bibitem[Navas et~al.(2024)]{PDG}
+S.~Navas et~al.
+\newblock {Review of particle physics}.
+\newblock \emph{Phys. Rev. D}, 110\penalty0 (3):\penalty0 030001, 2024.
+\newblock \doi{10.1103/PhysRevD.110.030001}.
+
+\bibitem[Peebles and Ratra(2003)]{Peebles_2003}
+P.~J.~E. Peebles and B.~Ratra.
+\newblock The cosmological constant and dark energy.
+\newblock \emph{Reviews of Modern Physics}, 75\penalty0 (2):\penalty0
+  559–606, Apr. 2003.
+\newblock ISSN 1539-0756.
+\newblock \doi{10.1103/revmodphys.75.559}.
+\newblock URL \url{http://dx.doi.org/10.1103/RevModPhys.75.559}.
+
+\bibitem[Porter et~al.(2011)Porter, Johnson, and Graham]{Porter_2011}
+T.~A. Porter, R.~P. Johnson, and P.~W. Graham.
+\newblock Dark matter searches with astroparticle data.
+\newblock \emph{Annual Review of Astronomy and Astrophysics}, 49\penalty0
+  (1):\penalty0 155–194, 2011.
+\newblock ISSN 1545-4282.
+\newblock \doi{10.1146/annurev-astro-081710-102528}.
+\newblock URL \url{http://dx.doi.org/10.1146/annurev-astro-081710-102528}.
+
+\bibitem[Riebesell et~al.(2022)Riebesell, Bringuier, Koza, and
+  Hernández~Peralta]{tikz_vphi}
+J.~Riebesell, S.~Bringuier, C.~Koza, and S.~A. Hernández~Peralta.
+\newblock {Scientific Diagrams}, Dec. 2022.
+\newblock URL \url{https://github.com/janosh/diagrams}.
+
+\bibitem[Saavedra et~al.(2018)Saavedra, Degrande, Durieux, Maltoni, Vryonidou,
+  Zhang, Barducci, Brivio, Cirigliano, Dekens, de~Vries, Englert, Fabbrichesi,
+  Grojean, Haisch, Jiang, Kamenik, Mangano, Marzocca, Mereghetti, Mimasu,
+  Moore, Perez, Plehn, Riva, Russell, Santiago, Schulze, Soreq, Tonero, Trott,
+  Westhoff, White, Wulzer, and Zupan]{dim6top}
+J.~A.~A. Saavedra, C.~Degrande, G.~Durieux, F.~Maltoni, E.~Vryonidou, C.~Zhang,
+  D.~Barducci, I.~Brivio, V.~Cirigliano, W.~Dekens, J.~de~Vries, C.~Englert,
+  M.~Fabbrichesi, C.~Grojean, U.~Haisch, Y.~Jiang, J.~Kamenik, M.~Mangano,
+  D.~Marzocca, E.~Mereghetti, K.~Mimasu, L.~Moore, G.~Perez, T.~Plehn, F.~Riva,
+  M.~Russell, J.~Santiago, M.~Schulze, Y.~Soreq, A.~Tonero, M.~Trott,
+  S.~Westhoff, C.~White, A.~Wulzer, and J.~Zupan.
+\newblock Interpreting top-quark lhc measurements in the standard-model
+  effective field theory, 2018.
+\newblock URL \url{https://arxiv.org/abs/1802.07237}.
+
+\bibitem[Sakuma(2019)]{CMSschematic}
+T.~Sakuma.
+\newblock {Cutaway diagrams of CMS detector}.
+\newblock 2019.
+\newblock URL \url{https://cds.cern.ch/record/2665537}.
+
+\bibitem[Tournefier(2001)]{ECAL_preshower}
+E.~Tournefier.
+\newblock The preshower detector of cms at lhc.
+\newblock \emph{Nuclear Instruments and Methods in Physics Research Section A:
+  Accelerators, Spectrometers, Detectors and Associated Equipment},
+  461\penalty0 (1):\penalty0 355--360, 2001.
+\newblock ISSN 0168-9002.
+\newblock \doi{https://doi.org/10.1016/S0168-9002(00)01243-2}.
+\newblock URL
+  \url{https://www.sciencedirect.com/science/article/pii/S0168900200012432}.
+\newblock 8th Pisa Meeting on Advanced Detectors.
+
+\bibitem[Wilks(1938)]{Wilks}
+S.~S. Wilks.
+\newblock {The Large-Sample Distribution of the Likelihood Ratio for Testing
+  Composite Hypotheses}.
+\newblock \emph{Annals Math. Statist.}, 9\penalty0 (1):\penalty0 60--62, 1938.
+\newblock \doi{10.1214/aoms/1177732360}.
+
+\end{thebibliography}

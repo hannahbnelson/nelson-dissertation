@@ -1,0 +1,32 @@
+\begin{tikzpicture}
+  \begin{feynman}
+    % Incoming gluons
+    \vertex (g1) at (-5,  1.5) {$g$};
+    \vertex (g2) at (-5, -1.5) {$g$};
+    
+    % Internal t-channel vertices
+    \vertex [
+        draw=red!75!black,
+        fill=red!75!black,
+        circle,
+        inner sep=2.5pt % dot size
+    ] (v1) at (-2.5,  1.5) {};
+    % \vertex (v1) at (-2.5,  1.5);
+    \vertex (v2) at (-2.5, -1.5);
+    
+    % Outgoing tops
+    \vertex (t)  at (0,  1.5) {$t$};
+    \vertex (tb) at (0, -1.5) {$\bar{t}$};
+    
+    \diagram*{
+      % Incoming gluons to the internal vertices
+      (g1) -- [gluon] (v1),
+      (g2) -- [gluon] (v2),
+      % Internal propagating top quark (t-channel exchange)
+      (v2) -- [fermion, edge label=$t$] (v1), 
+      % Outgoing top and antitop
+      (v1) -- [fermion] (t),
+      (tb) -- [fermion] (v2),
+    };
+  \end{feynman}
+\end{tikzpicture}
